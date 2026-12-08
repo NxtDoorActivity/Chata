@@ -33,8 +33,8 @@ Every finding also shows a text label. Colour is never the only signal (§32); e
 
 ## Typography
 
-- Headings (`displaySmall` … `titleLarge`): serif. Fallback list `Source Serif 4, Georgia, Noto Serif, Times New Roman, serif`. **No font files are bundled yet**, so devices use whichever listed serif they have (Georgia on iOS, Noto Serif on Android). Proposal: bundle Source Serif 4 and Inter (SIL Open Font License, permits commercial use); pending approval (DECISIONS Q-05).
-- Body, navigation, questions, documentation: platform sans-serif (SF Pro / Roboto) until Inter is approved.
+- Headings (`displaySmall` … `titleLarge`) and the logo placeholder: **Source Serif 4**, Regular (400), bundled in `assets/fonts/source_serif_4/` (Adobe release 4.5.1, unmodified static TTFs: Regular, Italic, Semibold, Bold). Licence: SIL Open Font License 1.1 (`OFL.txt` alongside), which permits bundling in a commercial app; the files must not be modified or renamed under the reserved name "Source". Source Serif 4 has no CJK glyphs, so Japanese and Chinese headings fall back through `Georgia, Noto Serif, Times New Roman, serif` to the platform's CJK serif.
+- Body, navigation, questions, documentation: platform sans-serif (SF Pro / Roboto). A bundled body font (e.g. Inter) is still open (DECISIONS Q-05).
 - All sizes come from the Material type scale so they follow system text scaling.
 
 ## Logo

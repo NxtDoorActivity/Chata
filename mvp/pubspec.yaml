@@ -33,3 +33,14 @@ flutter:
   assets:
     - assets/content/demo/
     - assets/content/config/
+  # Source Serif 4 4.5.1 (Adobe, SIL OFL 1.1), unmodified static TTFs.
+  fonts:
+    - family: Source Serif 4
+      fonts:
+        - asset: assets/fonts/source_serif_4/SourceSerif4-Regular.ttf
+        - asset: assets/fonts/source_serif_4/SourceSerif4-It.ttf
+          style: italic
+        - asset: assets/fonts/source_serif_4/SourceSerif4-Semibold.ttf
+          weight: 600
+        - asset: assets/fonts/source_serif_4/SourceSerif4-Bold.ttf
+          weight: 700

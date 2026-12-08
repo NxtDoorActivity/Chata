@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'mvp_colors.dart';
 import 'mvp_tokens.dart';
 
-/// Serif headings complement the logo; body text uses the platform sans
-/// (SF Pro / Roboto) until licensed font files are bundled (DESIGN_SYSTEM.md).
+/// Serif headings use the bundled Source Serif 4; the rest of the list covers
+/// glyphs it lacks (e.g. CJK). Body text uses the platform sans (SF Pro /
+/// Roboto) until a body font is chosen (DESIGN_SYSTEM.md).
 const serifFamilyFallback = <String>[
   'Source Serif 4',
   'Georgia',
@@ -52,7 +53,7 @@ abstract final class AppTheme {
     TextStyle? serif(TextStyle? s) => s?.copyWith(
       fontFamilyFallback: serifFamilyFallback,
       fontFamily: serifFamilyFallback.first,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w400,
       letterSpacing: -0.2,
     );
 

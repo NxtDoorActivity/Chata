@@ -36,6 +36,10 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 
 **D-010 Case intro holds no hidden facts.** The `clinicalCaseIntro` content type carries only presenting information, so nothing hidden can leak to the UI. Full case facts will be a separate type loaded only by the simulator engine.
 
+**D-011 Heading font.** Source Serif 4 (approved by the owner), bundled from Adobe's official release 4.5.1 under the SIL OFL 1.1. Only Regular, Italic, Semibold and Bold are bundled (about 1 MB) to limit app size; headings use Regular.
+
+**D-012 Logo placeholder kept.** The owner chose to keep the text placeholder (`MvpWordmark`, now set in Source Serif 4) until the approved logo file is supplied.
+
 ## Open questions
 
 | ID | Question | Recommendation |
@@ -44,8 +48,8 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 | Q-02 | Purchase verification service | Direct App Store Server API / Google Play Developer API from our backend (no fee) vs RevenueCat (free tier, then revenue share). |
 | Q-03 | Speech recognition | On-device platform recognizers via `speech_to_text`; verify medical vocabulary accuracy per locale. |
 | Q-04 | Natural-language question interpretation for the simulator | Start with a deterministic local intent matcher (synonym dictionaries per case). Optional LLM interpretation later, schema-validated, only mapping to existing intents. |
-| Q-05 | Fonts | Source Serif 4 (headings) and Inter (body), both SIL OFL, bundled. Needs approval and licence check. |
-| Q-06 | Approved logo and dashboard renders | Not present in the repo; please add the files (SVG preferred) under `mvp/assets/brand/`. |
+| Q-05 | Body font | Headings decided (D-011). Body: platform sans for now; Inter (SIL OFL) if a bundled body font is wanted. |
+| Q-06 | Approved logo and dashboard renders | Placeholder kept for now (D-012). Add the files (SVG preferred) under `mvp/assets/brand/` when ready. |
 | Q-07 | Bundle identifier / organisation | Placeholder `com.mvpsportsmedicine`. Replace with the publishing entity's ID. |
 | Q-08 | Is a free trial with no store involvement acceptable to Apple/Google, or must it be a store "free trial" offer on a non-consumable? | Verify current policies before milestone 8. |
 | Q-09 | Partial credit for multiple-select | Content-team rubric decision. |

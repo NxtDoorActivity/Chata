@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Added
+- Source Serif 4 (Adobe 4.5.1, SIL OFL 1.1) bundled for headings and the logo placeholder, with its licence file.
+
+Changed
+- Serif headings and the logo placeholder use Regular weight (Source Serif 4 has no Medium file in the bundled set).
+
 ## 0.1.0 — Milestone 1: foundation (2026-12-08)
 
 Added

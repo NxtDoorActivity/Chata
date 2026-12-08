@@ -25,7 +25,7 @@ class MvpWordmark extends StatelessWidget {
       fontSize: s,
       height: 1,
       color: c,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w400,
     );
     return Semantics(
       label: 'MVP',

@@ -11,7 +11,7 @@ Last updated: milestone 1 (foundation), 2026-12-08.
 | # | Requirement | Status | Source | Tests | Known limitations / dependencies | Review needed |
 |---|---|---|---|---|---|---|
 | 1 | Flutter foundation | Tested | `lib/main.dart`, `lib/app/` | `test/widget/app_flow_test.dart` | Not yet built for iOS/Android: no Android SDK or Xcode in the dev container | Device testing |
-| 2 | Light and dark themes | Tested | `lib/core/theme/` | `theme_contrast_test.dart`, dark-mode widget test | Serif font is a fallback list; licensed font files not bundled (DESIGN_SYSTEM.md) | Design sign-off against approved renders |
+| 2 | Light and dark themes | Tested | `lib/core/theme/` | `theme_contrast_test.dart`, dark-mode widget test | Source Serif 4 bundled for headings; body font is the platform sans | Design sign-off against approved renders |
 | 3 | Approved dashboard | Implemented | `lib/features/dashboard/` | `app_flow_test.dart` | Approved renders were not available in the repo; layout follows spec §9 text | Compare with approved renders |
 | 4 | Main navigation (5 tabs, deep-link routes) | Tested | `lib/app/router.dart`, `lib/app/app_shell.dart` | `app_flow_test.dart` | Deep links are routes only; OS link registration and notification taps not wired | — |
 | 5 | Onboarding and profession selection | Tested | `lib/features/onboarding/` | `onboarding_controller_test.dart`, `app_flow_test.dart` | Region names English-only; separate content/speech language preferences not yet in onboarding | — |
@@ -59,7 +59,8 @@ Last updated: milestone 1 (foundation), 2026-12-08.
 | §5 | Trial preserves data at expiry | Tested | Expiry routes to `AccessScreen`; nothing is deleted |
 | §6 | Layered feature architecture, DI, repositories | Implemented | See ARCHITECTURE.md |
 | §6 | Responsive tablet layouts | Tested | Navigation rail ≥600 dp; content width capped at 720 dp |
-| §7 | Logo | In progress | Text stand-in (`mvp_wordmark.dart`); approved asset not in repo |
+| §7 | Logo | In progress | Text placeholder in Source Serif 4 (`mvp_wordmark.dart`), kept by owner's choice until the approved asset is supplied |
+| §7 | Typography and font licensing | Implemented | Source Serif 4 (SIL OFL 1.1) bundled with its licence; body font open (Q-05) |
 | §7 | Semantic colour tokens | Tested | WCAG AA contrast enforced by tests |
 | §8 | Onboarding 13-step sequence | Tested | Splash + 11 steps + dashboard |
 | §9 | Adaptive dashboard by learner type | In progress | Subtitle varies; recommendations need milestone 7 |

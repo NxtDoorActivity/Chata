@@ -1,0 +1,1309 @@
+{
+  "packageId": "demo.core",
+  "version": 1,
+  "channel": "demo",
+  "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Not professionally reviewed. Must not ship in production builds.",
+  "items": [
+    {
+      "id": "subject.human_anatomy",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "human_anatomy",
+        "title": "Human Anatomy",
+        "regionOrganized": true,
+        "icon": "anatomy",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.human_physiology",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "human_physiology",
+        "title": "Human Physiology",
+        "regionOrganized": false,
+        "icon": "physiology",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.biomechanics_kinesiology",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "biomechanics_kinesiology",
+        "title": "Biomechanics & Kinesiology",
+        "regionOrganized": true,
+        "icon": "biomechanics",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.pathophysiology",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "pathophysiology",
+        "title": "Pathophysiology",
+        "regionOrganized": false,
+        "icon": "pathology",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.orthopedic_evaluation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "orthopedic_evaluation",
+        "title": "Orthopedic Evaluation",
+        "regionOrganized": true,
+        "icon": "evaluation",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.general_medical_conditions",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "general_medical_conditions",
+        "title": "General Medical Conditions",
+        "regionOrganized": false,
+        "icon": "medical",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.pharmacology",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "pharmacology",
+        "title": "Pharmacology",
+        "regionOrganized": false,
+        "icon": "pharmacology",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.therapeutic_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "therapeutic_rehabilitation",
+        "title": "Therapeutic Rehabilitation",
+        "regionOrganized": true,
+        "icon": "rehabilitation",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.therapeutic_modalities",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "therapeutic_modalities",
+        "title": "Therapeutic Modalities",
+        "regionOrganized": false,
+        "icon": "modalities",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.emergency_medicine",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "emergency_medicine",
+        "title": "Emergency Medicine",
+        "regionOrganized": false,
+        "icon": "emergency",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.injury_prevention",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "injury_prevention",
+        "title": "Injury Prevention",
+        "regionOrganized": false,
+        "icon": "prevention",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.taping_bracing_equipment",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "taping_bracing_equipment",
+        "title": "Taping, Bracing & Protective Equipment",
+        "regionOrganized": true,
+        "icon": "taping",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.sports_nutrition",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "sports_nutrition",
+        "title": "Sports Nutrition",
+        "regionOrganized": false,
+        "icon": "nutrition",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.strength_conditioning",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "strength_conditioning",
+        "title": "Strength & Conditioning",
+        "regionOrganized": false,
+        "icon": "strength",
+        "professions": [
+          "athletic_training"
+        ]
+      }
+    },
+    {
+      "id": "subject.psychosocial_aspects",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "psychosocial_aspects",
+        "title": "Psychosocial Aspects",
+        "regionOrganized": false,
+        "icon": "psychosocial",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.healthcare_administration",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "healthcare_administration",
+        "title": "Healthcare Administration",
+        "regionOrganized": false,
+        "icon": "administration",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.research_ebp",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "research_ebp",
+        "title": "Research & Evidence-Based Practice",
+        "regionOrganized": false,
+        "icon": "research",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.clinical_scenarios",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "clinical_scenarios",
+        "title": "Clinical Scenarios",
+        "regionOrganized": true,
+        "icon": "scenarios",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.therapeutic_exercise",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "therapeutic_exercise",
+        "title": "Therapeutic Exercise",
+        "regionOrganized": true,
+        "icon": "exercise",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.nutrition",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "nutrition",
+        "title": "Nutrition",
+        "regionOrganized": false,
+        "icon": "nutrition",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.musculoskeletal_evaluation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "musculoskeletal_evaluation",
+        "title": "Musculoskeletal Evaluation",
+        "regionOrganized": true,
+        "icon": "evaluation",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.orthopedic_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "orthopedic_rehabilitation",
+        "title": "Orthopedic Rehabilitation",
+        "regionOrganized": true,
+        "icon": "rehabilitation",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.neurological_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "neurological_rehabilitation",
+        "title": "Neurological Rehabilitation",
+        "regionOrganized": false,
+        "icon": "neuro",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.cardiopulmonary_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "cardiopulmonary_rehabilitation",
+        "title": "Cardiopulmonary Rehabilitation",
+        "regionOrganized": false,
+        "icon": "cardio",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.pediatric_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "pediatric_rehabilitation",
+        "title": "Pediatric Rehabilitation",
+        "regionOrganized": false,
+        "icon": "pediatric",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.geriatric_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "geriatric_rehabilitation",
+        "title": "Geriatric Rehabilitation",
+        "regionOrganized": false,
+        "icon": "geriatric",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.manual_therapy",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "manual_therapy",
+        "title": "Manual Therapy",
+        "regionOrganized": true,
+        "icon": "manual",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.gait_functional_movement",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "gait_functional_movement",
+        "title": "Gait Analysis & Functional Movement",
+        "regionOrganized": false,
+        "icon": "gait",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.pain_science",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "pain_science",
+        "title": "Pain Science",
+        "regionOrganized": false,
+        "icon": "pain",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.prosthetics_orthotics",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "prosthetics_orthotics",
+        "title": "Prosthetics & Orthotics",
+        "regionOrganized": false,
+        "icon": "orthotics",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.acute_care_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "acute_care_rehabilitation",
+        "title": "Acute Care Rehabilitation",
+        "regionOrganized": false,
+        "icon": "acute",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.integumentary_wound_care",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "integumentary_wound_care",
+        "title": "Integumentary & Wound Care",
+        "regionOrganized": false,
+        "icon": "wound",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.pelvic_health",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "pelvic_health",
+        "title": "Pelvic Health",
+        "regionOrganized": false,
+        "icon": "pelvic",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.vestibular_rehabilitation",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "vestibular_rehabilitation",
+        "title": "Vestibular Rehabilitation",
+        "regionOrganized": false,
+        "icon": "vestibular",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.exercise_prescription",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "exercise_prescription",
+        "title": "Exercise Prescription",
+        "regionOrganized": false,
+        "icon": "prescription",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "subject.professional_ethics",
+      "type": "subject",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "professional_ethics",
+        "title": "Professional Ethics & Responsibilities",
+        "regionOrganized": false,
+        "icon": "ethics",
+        "professions": [
+          "physiotherapy"
+        ]
+      }
+    },
+    {
+      "id": "curriculum.athletic_training",
+      "type": "curriculum",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "profession": "athletic_training",
+        "subjectIds": [
+          "human_anatomy",
+          "human_physiology",
+          "biomechanics_kinesiology",
+          "pathophysiology",
+          "orthopedic_evaluation",
+          "general_medical_conditions",
+          "pharmacology",
+          "therapeutic_rehabilitation",
+          "therapeutic_modalities",
+          "emergency_medicine",
+          "injury_prevention",
+          "taping_bracing_equipment",
+          "sports_nutrition",
+          "strength_conditioning",
+          "psychosocial_aspects",
+          "healthcare_administration",
+          "research_ebp",
+          "clinical_scenarios"
+        ]
+      }
+    },
+    {
+      "id": "curriculum.physiotherapy",
+      "type": "curriculum",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "profession": "physiotherapy",
+        "subjectIds": [
+          "human_anatomy",
+          "human_physiology",
+          "biomechanics_kinesiology",
+          "pathophysiology",
+          "pharmacology",
+          "general_medical_conditions",
+          "therapeutic_exercise",
+          "therapeutic_modalities",
+          "nutrition",
+          "psychosocial_aspects",
+          "healthcare_administration",
+          "research_ebp",
+          "clinical_scenarios",
+          "musculoskeletal_evaluation",
+          "orthopedic_rehabilitation",
+          "neurological_rehabilitation",
+          "cardiopulmonary_rehabilitation",
+          "pediatric_rehabilitation",
+          "geriatric_rehabilitation",
+          "manual_therapy",
+          "gait_functional_movement",
+          "pain_science",
+          "prosthetics_orthotics",
+          "acute_care_rehabilitation",
+          "integumentary_wound_care",
+          "pelvic_health",
+          "vestibular_rehabilitation",
+          "exercise_prescription",
+          "professional_ethics"
+        ]
+      }
+    },
+    {
+      "id": "lesson.anatomy.shoulder.rotator_cuff",
+      "type": "lesson",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "human_anatomy",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ],
+        "unit": "Upper Extremity",
+        "chapter": "Shoulder Complex",
+        "region": "shoulder",
+        "title": "The Rotator Cuff",
+        "estimatedMinutes": 6,
+        "stage": "recognize",
+        "introduction": "Four muscles form the rotator cuff: supraspinatus, infraspinatus, teres minor and subscapularis. Together they compress the humeral head into the glenoid fossa and contribute to shoulder rotation and abduction.",
+        "objectives": [
+          {
+            "id": "lo.anatomy.rc.actions",
+            "text": "Identify the primary actions of each rotator cuff muscle."
+          },
+          {
+            "id": "lo.anatomy.rc.innervation",
+            "text": "Identify the innervation of each rotator cuff muscle."
+          },
+          {
+            "id": "lo.anatomy.rc.attachments",
+            "text": "Identify the humeral attachments of the rotator cuff."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ex.rc.supraspinatus_action",
+            "kind": "multipleChoice",
+            "prompt": "Which rotator cuff muscle passes beneath the acromion and assists the deltoid in shoulder abduction?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Supraspinatus"
+              },
+              {
+                "id": "b",
+                "text": "Infraspinatus"
+              },
+              {
+                "id": "c",
+                "text": "Teres minor"
+              },
+              {
+                "id": "d",
+                "text": "Subscapularis"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Supraspinatus runs from the supraspinous fossa beneath the acromion to the greater tubercle and assists the deltoid in abduction.",
+            "misconceptions": {
+              "b": "Infraspinatus lies below the scapular spine and is a primary external rotator.",
+              "d": "Subscapularis lies on the anterior scapula and is a primary internal rotator."
+            },
+            "clinicalApplication": "Its course beneath the acromion is why supraspinatus is frequently involved in subacromial pain presentations.",
+            "objectiveIds": [
+              "lo.anatomy.rc.actions"
+            ]
+          },
+          {
+            "id": "ex.rc.infraspinatus_nerve",
+            "kind": "multipleChoice",
+            "prompt": "Which nerve innervates the infraspinatus?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Axillary nerve"
+              },
+              {
+                "id": "b",
+                "text": "Suprascapular nerve"
+              },
+              {
+                "id": "c",
+                "text": "Upper subscapular nerve"
+              },
+              {
+                "id": "d",
+                "text": "Long thoracic nerve"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "The suprascapular nerve innervates both supraspinatus and infraspinatus.",
+            "misconceptions": {
+              "a": "The axillary nerve innervates teres minor and the deltoid.",
+              "d": "The long thoracic nerve innervates serratus anterior."
+            },
+            "clinicalApplication": "Isolated infraspinatus wasting with external rotation weakness can point toward suprascapular nerve involvement at the spinoglenoid notch.",
+            "objectiveIds": [
+              "lo.anatomy.rc.innervation"
+            ]
+          },
+          {
+            "id": "ex.rc.external_rotators",
+            "kind": "multipleSelect",
+            "prompt": "Select every rotator cuff muscle that is a primary external rotator of the shoulder.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Infraspinatus"
+              },
+              {
+                "id": "b",
+                "text": "Teres minor"
+              },
+              {
+                "id": "c",
+                "text": "Subscapularis"
+              },
+              {
+                "id": "d",
+                "text": "Teres major"
+              }
+            ],
+            "correctOptionIds": [
+              "a",
+              "b"
+            ],
+            "explanation": "Infraspinatus and teres minor are the primary external rotators among the rotator cuff muscles.",
+            "misconceptions": {
+              "c": "Subscapularis is the primary internal rotator of the rotator cuff.",
+              "d": "Teres major is not a rotator cuff muscle and it internally rotates the shoulder."
+            },
+            "clinicalApplication": "Resisted external rotation testing is commonly used to assess infraspinatus and teres minor function.",
+            "objectiveIds": [
+              "lo.anatomy.rc.actions"
+            ]
+          },
+          {
+            "id": "ex.rc.subscapularis_insertion",
+            "kind": "multipleChoice",
+            "prompt": "Where does the subscapularis insert?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Greater tubercle"
+              },
+              {
+                "id": "b",
+                "text": "Lesser tubercle"
+              },
+              {
+                "id": "c",
+                "text": "Coracoid process"
+              },
+              {
+                "id": "d",
+                "text": "Deltoid tuberosity"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "Subscapularis is the only rotator cuff muscle that inserts on the lesser tubercle; the other three insert on the greater tubercle.",
+            "misconceptions": {
+              "a": "Supraspinatus, infraspinatus and teres minor insert on the greater tubercle.",
+              "c": "The coracoid process is an attachment for pectoralis minor, coracobrachialis and the short head of biceps."
+            },
+            "clinicalApplication": "Palpation near the lesser tubercle is relevant when anterior shoulder pain may involve subscapularis.",
+            "objectiveIds": [
+              "lo.anatomy.rc.attachments"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson.biomechanics.levers",
+      "type": "lesson",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "biomechanics_kinesiology",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ],
+        "unit": "Mechanical Principles",
+        "chapter": "Levers",
+        "region": null,
+        "title": "Lever Systems of the Body",
+        "estimatedMinutes": 6,
+        "stage": "associate",
+        "introduction": "A lever has an axis, an effort and a load. Their arrangement determines the lever class and whether the system favours force or range of motion and speed.",
+        "objectives": [
+          {
+            "id": "lo.biomech.lever_class",
+            "text": "Classify common joint movements by lever class."
+          },
+          {
+            "id": "lo.biomech.mechanical_advantage",
+            "text": "Explain the trade-off between force and range of motion in lever systems."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ex.lever.elbow_flexion",
+            "kind": "multipleChoice",
+            "prompt": "The biceps brachii flexes the elbow while the hand holds a weight. Which lever class is this?",
+            "options": [
+              {
+                "id": "a",
+                "text": "First class"
+              },
+              {
+                "id": "b",
+                "text": "Second class"
+              },
+              {
+                "id": "c",
+                "text": "Third class"
+              }
+            ],
+            "correctOptionIds": [
+              "c"
+            ],
+            "explanation": "The effort (biceps insertion) lies between the axis (elbow) and the load (weight in the hand), which defines a third-class lever.",
+            "misconceptions": {
+              "a": "In a first-class lever the axis lies between the effort and the load.",
+              "b": "In a second-class lever the load lies between the axis and the effort."
+            },
+            "clinicalApplication": "Most limb muscles work as third-class levers, so small changes in muscle length produce large, fast movements at the hand or foot.",
+            "objectiveIds": [
+              "lo.biomech.lever_class"
+            ]
+          },
+          {
+            "id": "ex.lever.heel_raise",
+            "kind": "multipleChoice",
+            "prompt": "During a heel raise, the foot is commonly modelled with the axis at the metatarsophalangeal joints, body weight acting through the ankle and the calf pulling on the calcaneus. Which lever class does this model describe?",
+            "options": [
+              {
+                "id": "a",
+                "text": "First class"
+              },
+              {
+                "id": "b",
+                "text": "Second class"
+              },
+              {
+                "id": "c",
+                "text": "Third class"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "With the load between the axis and the effort, the model is a second-class lever.",
+            "misconceptions": {
+              "c": "In a third-class lever the effort, not the load, lies between the axis and the load."
+            },
+            "clinicalApplication": "Understanding this model helps explain the high forces the Achilles tendon tolerates during push-off.",
+            "objectiveIds": [
+              "lo.biomech.lever_class"
+            ]
+          },
+          {
+            "id": "ex.lever.head_nod",
+            "kind": "multipleChoice",
+            "prompt": "Extending the head at the atlanto-occipital joint is often given as an example of which lever class?",
+            "options": [
+              {
+                "id": "a",
+                "text": "First class"
+              },
+              {
+                "id": "b",
+                "text": "Second class"
+              },
+              {
+                "id": "c",
+                "text": "Third class"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "The axis (atlanto-occipital joint) lies between the effort (posterior neck extensors) and the load (weight of the head anterior to the joint).",
+            "misconceptions": {},
+            "clinicalApplication": "Forward head posture moves the head's centre of mass further anterior, increasing the demand on the posterior neck muscles.",
+            "objectiveIds": [
+              "lo.biomech.lever_class"
+            ]
+          },
+          {
+            "id": "ex.lever.third_class_tradeoff",
+            "kind": "multipleChoice",
+            "prompt": "What do third-class levers in the body generally favour?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Force output, at the expense of range of motion"
+              },
+              {
+                "id": "b",
+                "text": "Range of motion and speed, at the expense of force"
+              },
+              {
+                "id": "c",
+                "text": "Neither; they are mechanically neutral"
+              }
+            ],
+            "correctOptionIds": [
+              "b"
+            ],
+            "explanation": "The effort arm is shorter than the load arm, so the muscle must produce more force than the load, but the distal segment moves through a larger range at higher speed.",
+            "misconceptions": {
+              "a": "Favouring force over range of motion describes a mechanical advantage greater than one, typical of second-class levers."
+            },
+            "clinicalApplication": "This trade-off is one reason muscle and tendon forces can be several times greater than the external load being lifted.",
+            "objectiveIds": [
+              "lo.biomech.mechanical_advantage"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson.pharmacology.nsaids",
+      "type": "lesson",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "pharmacology",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ],
+        "unit": "Analgesic and Anti-inflammatory Medications",
+        "chapter": "NSAIDs and Acetaminophen",
+        "region": null,
+        "title": "NSAIDs: Mechanism and Adverse Effects",
+        "estimatedMinutes": 7,
+        "stage": "recall",
+        "introduction": "Non-steroidal anti-inflammatory drugs (NSAIDs) are widely used by athletes and patients. Clinicians should understand how they work, their adverse effects and how they differ from acetaminophen, while staying within their professional scope regarding medication advice.",
+        "objectives": [
+          {
+            "id": "lo.pharm.nsaid.mechanism",
+            "text": "Describe the mechanism of action of NSAIDs."
+          },
+          {
+            "id": "lo.pharm.nsaid.adverse",
+            "text": "Recognize common adverse effects of NSAIDs."
+          },
+          {
+            "id": "lo.pharm.acetaminophen",
+            "text": "Distinguish acetaminophen from NSAIDs."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ex.nsaid.mechanism",
+            "kind": "multipleChoice",
+            "prompt": "What is the primary mechanism of action of NSAIDs?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Inhibition of cyclooxygenase (COX) enzymes, reducing prostaglandin synthesis"
+              },
+              {
+                "id": "b",
+                "text": "Agonism at opioid receptors"
+              },
+              {
+                "id": "c",
+                "text": "Blockade of histamine H1 receptors"
+              },
+              {
+                "id": "d",
+                "text": "Inhibition of acetylcholinesterase"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "NSAIDs inhibit COX-1 and/or COX-2, reducing prostaglandin production, which lowers inflammation, pain and fever.",
+            "misconceptions": {
+              "b": "Opioid receptor agonism describes opioid analgesics.",
+              "c": "H1 blockade describes antihistamines."
+            },
+            "clinicalApplication": "Because prostaglandins also protect the gastric mucosa and support renal blood flow, COX inhibition explains several NSAID adverse effects.",
+            "objectiveIds": [
+              "lo.pharm.nsaid.mechanism"
+            ]
+          },
+          {
+            "id": "ex.nsaid.adverse",
+            "kind": "multipleSelect",
+            "prompt": "Select every recognized adverse effect of NSAIDs.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Gastrointestinal irritation and bleeding"
+              },
+              {
+                "id": "b",
+                "text": "Impaired kidney function"
+              },
+              {
+                "id": "c",
+                "text": "Increased cardiovascular risk"
+              },
+              {
+                "id": "d",
+                "text": "Respiratory depression"
+              }
+            ],
+            "correctOptionIds": [
+              "a",
+              "b",
+              "c"
+            ],
+            "explanation": "Gastrointestinal injury, renal impairment and increased cardiovascular risk are recognized NSAID adverse effects.",
+            "misconceptions": {
+              "d": "Respiratory depression is a hallmark risk of opioids, not NSAIDs."
+            },
+            "clinicalApplication": "Dehydration during endurance events can increase the risk of NSAID-related kidney injury.",
+            "objectiveIds": [
+              "lo.pharm.nsaid.adverse"
+            ]
+          },
+          {
+            "id": "ex.nsaid.acetaminophen",
+            "kind": "multipleChoice",
+            "prompt": "How does acetaminophen (paracetamol) differ from NSAIDs?",
+            "options": [
+              {
+                "id": "a",
+                "text": "It has analgesic and antipyretic effects with minimal anti-inflammatory activity"
+              },
+              {
+                "id": "b",
+                "text": "It is a stronger anti-inflammatory than NSAIDs"
+              },
+              {
+                "id": "c",
+                "text": "It acts mainly by blocking sodium channels in peripheral nerves"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Acetaminophen relieves pain and reduces fever but has little anti-inflammatory effect at usual doses.",
+            "misconceptions": {
+              "b": "Acetaminophen is not considered a meaningful anti-inflammatory agent.",
+              "c": "Sodium channel blockade describes local anaesthetics."
+            },
+            "clinicalApplication": "Excessive acetaminophen intake can cause liver injury, so total daily intake from all products matters.",
+            "objectiveIds": [
+              "lo.pharm.acetaminophen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lesson.research.statistical_vs_clinical",
+      "type": "lesson",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "subjectId": "research_ebp",
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ],
+        "unit": "Critical Appraisal",
+        "chapter": "Interpreting Results",
+        "region": null,
+        "title": "Statistical vs. Clinical Significance",
+        "estimatedMinutes": 5,
+        "stage": "apply",
+        "introduction": "A statistically significant result is not automatically a clinically important one. This lesson uses general appraisal principles and does not summarize any specific publication.",
+        "objectives": [
+          {
+            "id": "lo.ebp.p_value",
+            "text": "Interpret a p-value correctly."
+          },
+          {
+            "id": "lo.ebp.mcid",
+            "text": "Define the minimal clinically important difference."
+          },
+          {
+            "id": "lo.ebp.clinical_significance",
+            "text": "Distinguish statistical significance from clinical significance."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ex.ebp.p_value",
+            "kind": "multipleChoice",
+            "prompt": "A trial reports p = 0.03 for its primary outcome. Which interpretation is correct?",
+            "options": [
+              {
+                "id": "a",
+                "text": "If there were truly no effect, data at least this extreme would be unlikely"
+              },
+              {
+                "id": "b",
+                "text": "There is a 97% probability that the treatment works"
+              },
+              {
+                "id": "c",
+                "text": "The effect is large enough to matter to patients"
+              },
+              {
+                "id": "d",
+                "text": "The study is free of bias"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "A p-value describes how compatible the data are with the null hypothesis. It is not the probability that a hypothesis is true and says nothing about effect size or bias.",
+            "misconceptions": {
+              "b": "A p-value is not the probability that the hypothesis is true.",
+              "c": "Effect size and clinical importance are separate questions."
+            },
+            "clinicalApplication": "When reading a study, look at the effect size and its confidence interval, not only the p-value.",
+            "objectiveIds": [
+              "lo.ebp.p_value"
+            ]
+          },
+          {
+            "id": "ex.ebp.mcid",
+            "kind": "multipleChoice",
+            "prompt": "What does the minimal clinically important difference (MCID) represent?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The smallest change in an outcome that patients perceive as beneficial"
+              },
+              {
+                "id": "b",
+                "text": "The smallest sample size needed for statistical significance"
+              },
+              {
+                "id": "c",
+                "text": "The measurement error of an outcome instrument"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "The MCID is the smallest change in an outcome that patients perceive as beneficial and that would justify a change in management.",
+            "misconceptions": {
+              "c": "Measurement error is described by values such as the minimal detectable change, which is a different concept."
+            },
+            "clinicalApplication": "Compare reported between-group differences with the MCID of the outcome measure used.",
+            "objectiveIds": [
+              "lo.ebp.mcid"
+            ]
+          },
+          {
+            "id": "ex.ebp.interpretation",
+            "kind": "multipleChoice",
+            "prompt": "A large trial reports a statistically significant 2-point improvement on a 100-point function scale. The scale's MCID in this population is 10 points. What is the best interpretation?",
+            "options": [
+              {
+                "id": "a",
+                "text": "The result is statistically significant but may not be clinically meaningful"
+              },
+              {
+                "id": "b",
+                "text": "The intervention should be adopted because p < 0.05"
+              },
+              {
+                "id": "c",
+                "text": "The result is clinically meaningful but not statistically significant"
+              }
+            ],
+            "correctOptionIds": [
+              "a"
+            ],
+            "explanation": "Large samples can detect very small differences. A 2-point change is well below the 10-point MCID, so its clinical importance is doubtful.",
+            "misconceptions": {
+              "b": "Statistical significance alone does not justify a change in practice."
+            },
+            "clinicalApplication": "Integrate the size of the effect with clinical expertise and patient values before changing practice.",
+            "objectiveIds": [
+              "lo.ebp.clinical_significance"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "case.demo.shoulder_volleyball",
+      "type": "clinicalCaseIntro",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "professions": [
+          "athletic_training",
+          "physiotherapy"
+        ],
+        "title": "Shoulder pain in a volleyball athlete",
+        "topic": "Orthopedic evaluation · Shoulder",
+        "region": "shoulder",
+        "difficulty": "beginner",
+        "estimatedMinutes": 15,
+        "patient": {
+          "label": "Fictional patient",
+          "ageYears": 20,
+          "activity": "Collegiate volleyball",
+          "setting": "Athletic training room"
+        },
+        "chiefComplaint": "Right shoulder pain",
+        "introduction": "A 20-year-old collegiate volleyball athlete enters the athletic training room complaining of right shoulder pain."
+      }
+    },
+    {
+      "id": "daily.schedule",
+      "type": "dailySchedule",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "clinicalCaseIds": [
+          "case.demo.shoulder_volleyball"
+        ],
+        "evidenceLessonIds": [
+          "lesson.research.statistical_vs_clinical"
+        ],
+        "evidenceTopic": "Research & EBP · Critical appraisal"
+      }
+    }
+  ]
+}

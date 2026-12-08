@@ -1,0 +1,1160 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_zh.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('es', 'ES'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('pt'),
+    Locale('zh'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MVP: Sports Medicine'**
+  String get appTitle;
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Better knowledge. Better care.'**
+  String get tagline;
+
+  /// No description provided for @navLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get navLearn;
+
+  /// No description provided for @navPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get navPractice;
+
+  /// No description provided for @navExams.
+  ///
+  /// In en, this message translates to:
+  /// **'Exams'**
+  String get navExams;
+
+  /// No description provided for @navResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get navResearch;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @commonContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get commonContinue;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
+  /// No description provided for @commonSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get commonSkip;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Your progress is saved.'**
+  String get errorGeneric;
+
+  /// No description provided for @demoContentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo content · not professionally reviewed'**
+  String get demoContentLabel;
+
+  /// No description provided for @inDevelopment.
+  ///
+  /// In en, this message translates to:
+  /// **'In development'**
+  String get inDevelopment;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to MVP'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The most valuable player is your patient. Build the knowledge, reasoning and skills to care for them well.'**
+  String get welcomeBody;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get welcomeStart;
+
+  /// No description provided for @onbStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onbStepOf(int current, int total);
+
+  /// No description provided for @onbLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get onbLanguageTitle;
+
+  /// No description provided for @onbLanguageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set interface, content and speech languages separately later.'**
+  String get onbLanguageBody;
+
+  /// No description provided for @onbRegionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you study or practice?'**
+  String get onbRegionTitle;
+
+  /// No description provided for @onbRegionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for certification pathways and regional terminology.'**
+  String get onbRegionBody;
+
+  /// No description provided for @onbProfessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your profession'**
+  String get onbProfessionTitle;
+
+  /// No description provided for @onbProfessionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can switch at any time. Both professions are included.'**
+  String get onbProfessionBody;
+
+  /// No description provided for @professionAthleticTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Athletic Training'**
+  String get professionAthleticTraining;
+
+  /// No description provided for @professionPhysiotherapy.
+  ///
+  /// In en, this message translates to:
+  /// **'Physiotherapy / Physical Therapy'**
+  String get professionPhysiotherapy;
+
+  /// No description provided for @onbStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you in your career?'**
+  String get onbStatusTitle;
+
+  /// No description provided for @statusUndergraduate.
+  ///
+  /// In en, this message translates to:
+  /// **'Undergraduate student'**
+  String get statusUndergraduate;
+
+  /// No description provided for @statusGraduate.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduate student'**
+  String get statusGraduate;
+
+  /// No description provided for @statusExamCandidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certification exam candidate'**
+  String get statusExamCandidate;
+
+  /// No description provided for @statusRecentlyCertified.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently certified'**
+  String get statusRecentlyCertified;
+
+  /// No description provided for @statusPracticing.
+  ///
+  /// In en, this message translates to:
+  /// **'Practicing professional'**
+  String get statusPracticing;
+
+  /// No description provided for @onbObjectivesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to focus on?'**
+  String get onbObjectivesTitle;
+
+  /// No description provided for @onbObjectivesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one or more. You can follow several pathways at once.'**
+  String get onbObjectivesBody;
+
+  /// No description provided for @objectiveAcademic.
+  ///
+  /// In en, this message translates to:
+  /// **'Academic learning'**
+  String get objectiveAcademic;
+
+  /// No description provided for @objectiveCertification.
+  ///
+  /// In en, this message translates to:
+  /// **'Certification preparation'**
+  String get objectiveCertification;
+
+  /// No description provided for @objectiveRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional knowledge retention'**
+  String get objectiveRetention;
+
+  /// No description provided for @objectiveClinicalReasoning.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical reasoning'**
+  String get objectiveClinicalReasoning;
+
+  /// No description provided for @objectiveEbp.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence-based practice'**
+  String get objectiveEbp;
+
+  /// No description provided for @onbExamDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When is your certification exam?'**
+  String get onbExamDateTitle;
+
+  /// No description provided for @onbExamDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. MVP uses it to pace your study plan.'**
+  String get onbExamDateBody;
+
+  /// No description provided for @onbExamDatePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get onbExamDatePick;
+
+  /// No description provided for @onbExamDateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No date yet'**
+  String get onbExamDateNone;
+
+  /// No description provided for @onbExamDateSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date: {date}'**
+  String onbExamDateSelected(String date);
+
+  /// No description provided for @onbGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily learning goal'**
+  String get onbGoalTitle;
+
+  /// No description provided for @onbGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Short, regular sessions help retention. Taking breaks is never penalized.'**
+  String get onbGoalBody;
+
+  /// No description provided for @goalMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes a day'**
+  String goalMinutes(int minutes);
+
+  /// No description provided for @onbInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which research topics interest you?'**
+  String get onbInterestsTitle;
+
+  /// No description provided for @onbInterestsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Shapes your research feed.'**
+  String get onbInterestsBody;
+
+  /// No description provided for @interestOrthopedicInjuries.
+  ///
+  /// In en, this message translates to:
+  /// **'Orthopedic injuries'**
+  String get interestOrthopedicInjuries;
+
+  /// No description provided for @interestRehabilitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Rehabilitation'**
+  String get interestRehabilitation;
+
+  /// No description provided for @interestSportsMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports medicine'**
+  String get interestSportsMedicine;
+
+  /// No description provided for @interestBiomechanics.
+  ///
+  /// In en, this message translates to:
+  /// **'Biomechanics'**
+  String get interestBiomechanics;
+
+  /// No description provided for @interestPharmacology.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacology'**
+  String get interestPharmacology;
+
+  /// No description provided for @interestEmergencyMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency medicine'**
+  String get interestEmergencyMedicine;
+
+  /// No description provided for @interestNeurologicalRehabilitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Neurological rehabilitation'**
+  String get interestNeurologicalRehabilitation;
+
+  /// No description provided for @interestStrengthConditioning.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength and conditioning'**
+  String get interestStrengthConditioning;
+
+  /// No description provided for @interestSportsNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports nutrition'**
+  String get interestSportsNutrition;
+
+  /// No description provided for @interestTherapeuticModalities.
+  ///
+  /// In en, this message translates to:
+  /// **'Therapeutic modalities'**
+  String get interestTherapeuticModalities;
+
+  /// No description provided for @interestInjuryPrevention.
+  ///
+  /// In en, this message translates to:
+  /// **'Injury prevention'**
+  String get interestInjuryPrevention;
+
+  /// No description provided for @interestMentalHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Mental health'**
+  String get interestMentalHealth;
+
+  /// No description provided for @interestGeneralMedicalConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'General medical conditions'**
+  String get interestGeneralMedicalConditions;
+
+  /// No description provided for @onbNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get onbNotificationsTitle;
+
+  /// No description provided for @onbNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what MVP may remind you about. You can change this at any time.'**
+  String get onbNotificationsBody;
+
+  /// No description provided for @notifyDailyCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Clinical Case'**
+  String get notifyDailyCase;
+
+  /// No description provided for @notifyDailyEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Evidence'**
+  String get notifyDailyEvidence;
+
+  /// No description provided for @notifyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery time'**
+  String get notifyTime;
+
+  /// No description provided for @notificationsPendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification delivery is not connected in this build yet. Your choices are saved.'**
+  String get notificationsPendingNote;
+
+  /// No description provided for @onbTrialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 14-day free trial'**
+  String get onbTrialTitle;
+
+  /// No description provided for @onbTrialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access to everything in MVP for 14 days. No payment details are needed and you will not be charged automatically.'**
+  String get onbTrialBody;
+
+  /// No description provided for @onbTrialAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Afterwards, one lifetime purchase unlocks everything: both professions, every language, exam and feature. No subscriptions and no ads.'**
+  String get onbTrialAfter;
+
+  /// No description provided for @onbTrialProgressKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress, bookmarks, notes and results are kept whatever you decide.'**
+  String get onbTrialProgressKept;
+
+  /// No description provided for @onbTrialStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start free trial'**
+  String get onbTrialStart;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @notificationsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTooltip;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily cases and new evidence will appear here.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @continueLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue learning'**
+  String get continueLearning;
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review;
+
+  /// No description provided for @lessonProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} exercises'**
+  String lessonProgress(int done, int total);
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @dailyCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Clinical Case'**
+  String get dailyCase;
+
+  /// No description provided for @dailyEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Evidence'**
+  String get dailyEvidence;
+
+  /// No description provided for @browseSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse all subjects'**
+  String get browseSubjects;
+
+  /// No description provided for @recommendedStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for your studies'**
+  String get recommendedStudent;
+
+  /// No description provided for @recommendedProfessional.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical refresher'**
+  String get recommendedProfessional;
+
+  /// No description provided for @subjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get subjectsTitle;
+
+  /// No description provided for @subjectLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Lessons in development} =1{1 lesson} other{{count} lessons}}'**
+  String subjectLessons(int count);
+
+  /// No description provided for @lessonObjectives.
+  ///
+  /// In en, this message translates to:
+  /// **'In this lesson'**
+  String get lessonObjectives;
+
+  /// No description provided for @lessonBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get lessonBegin;
+
+  /// No description provided for @exerciseSelectOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one answer'**
+  String get exerciseSelectOne;
+
+  /// No description provided for @exerciseSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all that apply'**
+  String get exerciseSelectAll;
+
+  /// No description provided for @exerciseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {current} of {total}'**
+  String exerciseCount(int current, int total);
+
+  /// No description provided for @check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get check;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get finish;
+
+  /// No description provided for @feedbackCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get feedbackCorrect;
+
+  /// No description provided for @feedbackIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get feedbackIncorrect;
+
+  /// No description provided for @feedbackMisconception.
+  ///
+  /// In en, this message translates to:
+  /// **'Common misconception'**
+  String get feedbackMisconception;
+
+  /// No description provided for @feedbackClinical.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical application'**
+  String get feedbackClinical;
+
+  /// No description provided for @feedbackCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {answer}'**
+  String feedbackCorrectAnswer(String answer);
+
+  /// No description provided for @lessonComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson complete'**
+  String get lessonComplete;
+
+  /// No description provided for @lessonScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} correct'**
+  String lessonScore(int correct, int total);
+
+  /// No description provided for @lessonMasteryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery is measured over time through review, not by a single lesson.'**
+  String get lessonMasteryNote;
+
+  /// No description provided for @backToLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Learn'**
+  String get backToLearn;
+
+  /// No description provided for @restartLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart lesson'**
+  String get restartLesson;
+
+  /// No description provided for @lessonNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson isn\'t available.'**
+  String get lessonNotFound;
+
+  /// No description provided for @practiceSimulatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical simulator'**
+  String get practiceSimulatorTitle;
+
+  /// No description provided for @practiceSimulatorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluate simulated patients: history, observation, palpation, testing, assessment and plan.'**
+  String get practiceSimulatorBody;
+
+  /// No description provided for @practiceReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized review'**
+  String get practiceReviewTitle;
+
+  /// No description provided for @practiceReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaced repetition of what you have learned.'**
+  String get practiceReviewBody;
+
+  /// No description provided for @caseFictionalPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Fictional patient'**
+  String get caseFictionalPatient;
+
+  /// No description provided for @caseAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years old'**
+  String caseAge(int age);
+
+  /// No description provided for @caseChiefComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Chief complaint'**
+  String get caseChiefComplaint;
+
+  /// No description provided for @caseDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get caseDifficulty;
+
+  /// No description provided for @caseDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time'**
+  String get caseDuration;
+
+  /// No description provided for @caseBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin evaluation'**
+  String get caseBegin;
+
+  /// No description provided for @caseSimulatorPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The interactive simulator is being built in an upcoming milestone. Findings will stay hidden until you assess them.'**
+  String get caseSimulatorPending;
+
+  /// No description provided for @difficultyBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get difficultyBeginner;
+
+  /// No description provided for @difficultyIntermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get difficultyIntermediate;
+
+  /// No description provided for @difficultyAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get difficultyAdvanced;
+
+  /// No description provided for @examsBlueprintPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam structure pending verification against the official specifications.'**
+  String get examsBlueprintPending;
+
+  /// No description provided for @examsBaselineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Baseline assessment'**
+  String get examsBaselineTitle;
+
+  /// No description provided for @examsBaselineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions, {perDomain} per domain. No hints; results after submission.'**
+  String examsBaselineBody(int count, int perDomain);
+
+  /// No description provided for @examsDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'Domains'**
+  String get examsDomains;
+
+  /// No description provided for @examsPracticeFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice exams'**
+  String get examsPracticeFormats;
+
+  /// No description provided for @examsFormatQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String examsFormatQuestions(int count);
+
+  /// No description provided for @examsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'MVP practice scores are not official scaled scores and do not guarantee certification.'**
+  String get examsDisclaimer;
+
+  /// No description provided for @examsNoBlueprint.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified exam blueprint is available for this profession yet.'**
+  String get examsNoBlueprint;
+
+  /// No description provided for @researchFeedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified publications yet'**
+  String get researchFeedEmptyTitle;
+
+  /// No description provided for @researchFeedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'MVP will retrieve publications only from authorized sources such as PubMed and Europe PMC. Summaries are published after professional review.'**
+  String get researchFeedEmptyBody;
+
+  /// No description provided for @researchInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interests'**
+  String get researchInterests;
+
+  /// No description provided for @researchLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get researchLibrary;
+
+  /// No description provided for @researchLibraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks, collections, highlights and notes will appear here.'**
+  String get researchLibraryEmpty;
+
+  /// No description provided for @profileAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access'**
+  String get profileAccess;
+
+  /// No description provided for @accessTrialActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Free trial · 1 day left} other{Free trial · {days} days left}}'**
+  String accessTrialActive(int days);
+
+  /// No description provided for @accessTrialExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial ended'**
+  String get accessTrialExpired;
+
+  /// No description provided for @accessLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime access'**
+  String get accessLifetime;
+
+  /// No description provided for @accessNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial not started'**
+  String get accessNotStarted;
+
+  /// No description provided for @profileLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get profileLearning;
+
+  /// No description provided for @profileLessonsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons completed'**
+  String get profileLessonsCompleted;
+
+  /// No description provided for @profileEngagementNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement such as XP and streaks is kept separate from demonstrated mastery.'**
+  String get profileEngagementNote;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @appearanceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get appearanceSystem;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'Profession'**
+  String get settingsProfession;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsRedoOnboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo onboarding'**
+  String get settingsRedoOnboarding;
+
+  /// No description provided for @settingsRedoOnboardingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress and access are kept.'**
+  String get settingsRedoOnboardingBody;
+
+  /// No description provided for @restorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get restorePurchases;
+
+  /// No description provided for @accessExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial has ended'**
+  String get accessExpiredTitle;
+
+  /// No description provided for @accessExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you have done is saved: progress, bookmarks, notes and exam results.'**
+  String get accessExpiredBody;
+
+  /// No description provided for @accessUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock lifetime access'**
+  String get accessUnlock;
+
+  /// No description provided for @accessOneTime.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase. No subscriptions.'**
+  String get accessOneTime;
+
+  /// No description provided for @accessStoreNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Store purchases are not connected in this development build.'**
+  String get accessStoreNotConnected;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'ja',
+    'pt',
+    'zh',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'es':
+      {
+        switch (locale.countryCode) {
+          case 'ES':
+            return AppLocalizationsEsEs();
+        }
+        break;
+      }
+  }
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'zh':
+      return AppLocalizationsZh();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

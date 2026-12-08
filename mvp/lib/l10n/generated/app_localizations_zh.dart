@@ -1,0 +1,568 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'MVP: Sports Medicine';
+
+  @override
+  String get tagline => '更好的知识，更好的照护。';
+
+  @override
+  String get navLearn => '学习';
+
+  @override
+  String get navPractice => '练习';
+
+  @override
+  String get navExams => '考试';
+
+  @override
+  String get navResearch => '研究';
+
+  @override
+  String get navProfile => '我的';
+
+  @override
+  String get commonContinue => '继续';
+
+  @override
+  String get commonBack => '返回';
+
+  @override
+  String get commonSkip => '跳过';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get errorGeneric => 'Something went wrong. Your progress is saved.';
+
+  @override
+  String get demoContentLabel => 'Demo content · not professionally reviewed';
+
+  @override
+  String get inDevelopment => 'In development';
+
+  @override
+  String get welcomeTitle => '欢迎使用 MVP';
+
+  @override
+  String get welcomeBody =>
+      'The most valuable player is your patient. Build the knowledge, reasoning and skills to care for them well.';
+
+  @override
+  String get welcomeStart => '开始';
+
+  @override
+  String onbStepOf(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get onbLanguageTitle => '选择语言';
+
+  @override
+  String get onbLanguageBody =>
+      'You can set interface, content and speech languages separately later.';
+
+  @override
+  String get onbRegionTitle => '您在哪里学习或执业？';
+
+  @override
+  String get onbRegionBody =>
+      'Used for certification pathways and regional terminology.';
+
+  @override
+  String get onbProfessionTitle => '选择您的专业';
+
+  @override
+  String get onbProfessionBody =>
+      'You can switch at any time. Both professions are included.';
+
+  @override
+  String get professionAthleticTraining => '运动防护（Athletic Training）';
+
+  @override
+  String get professionPhysiotherapy => '物理治疗';
+
+  @override
+  String get onbStatusTitle => '您目前处于职业的哪个阶段？';
+
+  @override
+  String get statusUndergraduate => 'Undergraduate student';
+
+  @override
+  String get statusGraduate => 'Graduate student';
+
+  @override
+  String get statusExamCandidate => 'Certification exam candidate';
+
+  @override
+  String get statusRecentlyCertified => 'Recently certified';
+
+  @override
+  String get statusPracticing => 'Practicing professional';
+
+  @override
+  String get onbObjectivesTitle => '您希望重点学习什么？';
+
+  @override
+  String get onbObjectivesBody =>
+      'Choose one or more. You can follow several pathways at once.';
+
+  @override
+  String get objectiveAcademic => 'Academic learning';
+
+  @override
+  String get objectiveCertification => 'Certification preparation';
+
+  @override
+  String get objectiveRetention => 'Professional knowledge retention';
+
+  @override
+  String get objectiveClinicalReasoning => 'Clinical reasoning';
+
+  @override
+  String get objectiveEbp => 'Evidence-based practice';
+
+  @override
+  String get onbExamDateTitle => 'When is your certification exam?';
+
+  @override
+  String get onbExamDateBody =>
+      'Optional. MVP uses it to pace your study plan.';
+
+  @override
+  String get onbExamDatePick => 'Choose a date';
+
+  @override
+  String get onbExamDateNone => 'No date yet';
+
+  @override
+  String onbExamDateSelected(String date) {
+    return 'Exam date: $date';
+  }
+
+  @override
+  String get onbGoalTitle => '设定每日学习目标';
+
+  @override
+  String get onbGoalBody =>
+      'Short, regular sessions help retention. Taking breaks is never penalized.';
+
+  @override
+  String goalMinutes(int minutes) {
+    return '$minutes minutes a day';
+  }
+
+  @override
+  String get onbInterestsTitle => 'Which research topics interest you?';
+
+  @override
+  String get onbInterestsBody => 'Optional. Shapes your research feed.';
+
+  @override
+  String get interestOrthopedicInjuries => 'Orthopedic injuries';
+
+  @override
+  String get interestRehabilitation => 'Rehabilitation';
+
+  @override
+  String get interestSportsMedicine => 'Sports medicine';
+
+  @override
+  String get interestBiomechanics => 'Biomechanics';
+
+  @override
+  String get interestPharmacology => 'Pharmacology';
+
+  @override
+  String get interestEmergencyMedicine => 'Emergency medicine';
+
+  @override
+  String get interestNeurologicalRehabilitation =>
+      'Neurological rehabilitation';
+
+  @override
+  String get interestStrengthConditioning => 'Strength and conditioning';
+
+  @override
+  String get interestSportsNutrition => 'Sports nutrition';
+
+  @override
+  String get interestTherapeuticModalities => 'Therapeutic modalities';
+
+  @override
+  String get interestInjuryPrevention => 'Injury prevention';
+
+  @override
+  String get interestMentalHealth => 'Mental health';
+
+  @override
+  String get interestGeneralMedicalConditions => 'General medical conditions';
+
+  @override
+  String get onbNotificationsTitle => 'Notifications';
+
+  @override
+  String get onbNotificationsBody =>
+      'Choose what MVP may remind you about. You can change this at any time.';
+
+  @override
+  String get notifyDailyCase => 'Daily Clinical Case';
+
+  @override
+  String get notifyDailyEvidence => 'Daily Evidence';
+
+  @override
+  String get notifyTime => 'Delivery time';
+
+  @override
+  String get notificationsPendingNote =>
+      'Notification delivery is not connected in this build yet. Your choices are saved.';
+
+  @override
+  String get onbTrialTitle => '14 天免费试用';
+
+  @override
+  String get onbTrialBody =>
+      'Full access to everything in MVP for 14 days. No payment details are needed and you will not be charged automatically.';
+
+  @override
+  String get onbTrialAfter =>
+      'Afterwards, one lifetime purchase unlocks everything: both professions, every language, exam and feature. No subscriptions and no ads.';
+
+  @override
+  String get onbTrialProgressKept =>
+      'Your progress, bookmarks, notes and results are kept whatever you decide.';
+
+  @override
+  String get onbTrialStart => '开始免费试用';
+
+  @override
+  String get greetingMorning => '早上好';
+
+  @override
+  String get greetingAfternoon => '下午好';
+
+  @override
+  String get greetingEvening => '晚上好';
+
+  @override
+  String get notificationsTooltip => 'Notifications';
+
+  @override
+  String get notificationsEmptyTitle => 'No notifications';
+
+  @override
+  String get notificationsEmptyBody =>
+      'Daily cases and new evidence will appear here.';
+
+  @override
+  String get continueLearning => '继续学习';
+
+  @override
+  String get resume => '继续';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String lessonProgress(int done, int total) {
+    return '$done of $total exercises';
+  }
+
+  @override
+  String get today => '今天';
+
+  @override
+  String get dailyCase => '每日临床病例';
+
+  @override
+  String get dailyEvidence => '每日证据';
+
+  @override
+  String get browseSubjects => 'Browse all subjects';
+
+  @override
+  String get recommendedStudent => 'Recommended for your studies';
+
+  @override
+  String get recommendedProfessional => 'Clinical refresher';
+
+  @override
+  String get subjectsTitle => 'Subjects';
+
+  @override
+  String subjectLessons(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+      zero: 'Lessons in development',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonObjectives => 'In this lesson';
+
+  @override
+  String get lessonBegin => 'Begin';
+
+  @override
+  String get exerciseSelectOne => 'Select one answer';
+
+  @override
+  String get exerciseSelectAll => 'Select all that apply';
+
+  @override
+  String exerciseCount(int current, int total) {
+    return 'Exercise $current of $total';
+  }
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get feedbackCorrect => 'Correct';
+
+  @override
+  String get feedbackIncorrect => 'Not quite';
+
+  @override
+  String get feedbackMisconception => 'Common misconception';
+
+  @override
+  String get feedbackClinical => 'Clinical application';
+
+  @override
+  String feedbackCorrectAnswer(String answer) {
+    return 'Correct answer: $answer';
+  }
+
+  @override
+  String get lessonComplete => 'Lesson complete';
+
+  @override
+  String lessonScore(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String get lessonMasteryNote =>
+      'Mastery is measured over time through review, not by a single lesson.';
+
+  @override
+  String get backToLearn => 'Back to Learn';
+
+  @override
+  String get restartLesson => 'Restart lesson';
+
+  @override
+  String get lessonNotFound => 'This lesson isn\'t available.';
+
+  @override
+  String get practiceSimulatorTitle => 'Clinical simulator';
+
+  @override
+  String get practiceSimulatorBody =>
+      'Evaluate simulated patients: history, observation, palpation, testing, assessment and plan.';
+
+  @override
+  String get practiceReviewTitle => 'Personalized review';
+
+  @override
+  String get practiceReviewBody =>
+      'Spaced repetition of what you have learned.';
+
+  @override
+  String get caseFictionalPatient => 'Fictional patient';
+
+  @override
+  String caseAge(int age) {
+    return '$age years old';
+  }
+
+  @override
+  String get caseChiefComplaint => 'Chief complaint';
+
+  @override
+  String get caseDifficulty => 'Difficulty';
+
+  @override
+  String get caseDuration => 'Estimated time';
+
+  @override
+  String get caseBegin => 'Begin evaluation';
+
+  @override
+  String get caseSimulatorPending =>
+      'The interactive simulator is being built in an upcoming milestone. Findings will stay hidden until you assess them.';
+
+  @override
+  String get difficultyBeginner => 'Beginner';
+
+  @override
+  String get difficultyIntermediate => 'Intermediate';
+
+  @override
+  String get difficultyAdvanced => 'Advanced';
+
+  @override
+  String get examsBlueprintPending =>
+      'Exam structure pending verification against the official specifications.';
+
+  @override
+  String get examsBaselineTitle => 'Baseline assessment';
+
+  @override
+  String examsBaselineBody(int count, int perDomain) {
+    return '$count questions, $perDomain per domain. No hints; results after submission.';
+  }
+
+  @override
+  String get examsDomains => 'Domains';
+
+  @override
+  String get examsPracticeFormats => 'Practice exams';
+
+  @override
+  String examsFormatQuestions(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get examsDisclaimer =>
+      'MVP practice scores are not official scaled scores and do not guarantee certification.';
+
+  @override
+  String get examsNoBlueprint =>
+      'No verified exam blueprint is available for this profession yet.';
+
+  @override
+  String get researchFeedEmptyTitle => 'No verified publications yet';
+
+  @override
+  String get researchFeedEmptyBody =>
+      'MVP will retrieve publications only from authorized sources such as PubMed and Europe PMC. Summaries are published after professional review.';
+
+  @override
+  String get researchInterests => 'Your interests';
+
+  @override
+  String get researchLibrary => 'Library';
+
+  @override
+  String get researchLibraryEmpty =>
+      'Bookmarks, collections, highlights and notes will appear here.';
+
+  @override
+  String get profileAccess => 'Access';
+
+  @override
+  String accessTrialActive(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Free trial · $days days left',
+      one: 'Free trial · 1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get accessTrialExpired => 'Trial ended';
+
+  @override
+  String get accessLifetime => 'Lifetime access';
+
+  @override
+  String get accessNotStarted => 'Trial not started';
+
+  @override
+  String get profileLearning => 'Learning';
+
+  @override
+  String get profileLessonsCompleted => 'Lessons completed';
+
+  @override
+  String get profileEngagementNote =>
+      'Engagement such as XP and streaks is kept separate from demonstrated mastery.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get appearanceSystem => 'System';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsProfession => 'Profession';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsRedoOnboarding => 'Redo onboarding';
+
+  @override
+  String get settingsRedoOnboardingBody => 'Your progress and access are kept.';
+
+  @override
+  String get restorePurchases => 'Restore purchases';
+
+  @override
+  String get accessExpiredTitle => 'Your free trial has ended';
+
+  @override
+  String get accessExpiredBody =>
+      'Everything you have done is saved: progress, bookmarks, notes and exam results.';
+
+  @override
+  String get accessUnlock => 'Unlock lifetime access';
+
+  @override
+  String get accessOneTime => 'One-time purchase. No subscriptions.';
+
+  @override
+  String get accessStoreNotConnected =>
+      'Store purchases are not connected in this development build.';
+}

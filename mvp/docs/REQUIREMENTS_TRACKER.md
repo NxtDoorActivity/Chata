@@ -1,0 +1,77 @@
+# Requirements Tracker
+
+Statuses: **Not started** · **In progress** · **Implemented** · **Tested** · **Awaiting professional review** · **Production ready**.
+
+"Tested" means automated tests cover the behaviour in this repository. Nothing is **Production ready**: no clinical, translation, accessibility or security review has taken place, and the app has not run on a physical iOS or Android device. Paths are relative to `mvp/`.
+
+Last updated: milestone 1 (foundation), 2026-12-08.
+
+## Internal prototype items (spec §34)
+
+| # | Requirement | Status | Source | Tests | Known limitations / dependencies | Review needed |
+|---|---|---|---|---|---|---|
+| 1 | Flutter foundation | Tested | `lib/main.dart`, `lib/app/` | `test/widget/app_flow_test.dart` | Not yet built for iOS/Android: no Android SDK or Xcode in the dev container | Device testing |
+| 2 | Light and dark themes | Tested | `lib/core/theme/` | `theme_contrast_test.dart`, dark-mode widget test | Serif font is a fallback list; licensed font files not bundled (DESIGN_SYSTEM.md) | Design sign-off against approved renders |
+| 3 | Approved dashboard | Implemented | `lib/features/dashboard/` | `app_flow_test.dart` | Approved renders were not available in the repo; layout follows spec §9 text | Compare with approved renders |
+| 4 | Main navigation (5 tabs, deep-link routes) | Tested | `lib/app/router.dart`, `lib/app/app_shell.dart` | `app_flow_test.dart` | Deep links are routes only; OS link registration and notification taps not wired | — |
+| 5 | Onboarding and profession selection | Tested | `lib/features/onboarding/` | `onboarding_controller_test.dart`, `app_flow_test.dart` | Region names English-only; separate content/speech language preferences not yet in onboarding | — |
+| 6 | Anatomy module | In progress | `assets/content/demo/demo_content_v1.json` | `content_test.dart` | One demo lesson (rotator cuff), unreviewed | Clinical review |
+| 7 | Biomechanics module | In progress | same | same | One demo lesson (levers), unreviewed | Clinical review |
+| 8 | Pharmacology module | In progress | same | same | One demo lesson (NSAIDs), unreviewed | Clinical review |
+| 9 | Multiple-choice exercises (and multiple select) | Tested | `lib/features/learn/presentation/choice_exercise_view.dart`, `lib/features/learn/domain/curriculum.dart` | `content_test.dart`, `app_flow_test.dart` | Multi-select is all-or-nothing (open question Q-09) | Rubric review |
+| 10 | Drag-and-drop exercises | Not started | — | — | Milestone 3 | — |
+| 11 | Interactive anatomical hotspots | Not started | — | — | Milestone 3; needs original vector art | Anatomical review |
+| 12 | Voice recall | Not started | — | — | Milestone 3; speech package to be chosen (DECISIONS Q-03) | — |
+| 13 | Typed recall | Not started | — | — | Milestone 3 | Answer dictionary review |
+| 14 | Clinical simulator engine | Not started | `docs/CLINICAL_SIMULATOR.md` (design) | — | Milestone 4 | Rubric review |
+| 15 | Simulated patient communication | Not started | — | — | Milestone 4 | — |
+| 16 | Observation and palpation | Not started | `FindingKind` tokens only (`lib/core/theme/mvp_tokens.dart`) | `theme_contrast_test.dart` | Finding colours + icons defined and contrast-tested | — |
+| 17 | ROM, strength, special tests | Not started | — | — | Milestone 4 | — |
+| 18 | Assessment and management inputs | Not started | — | — | Milestone 4 | — |
+| 19 | Clinical performance reporting | Not started | — | — | Milestone 4 | — |
+| 20 | SOAP documentation review | Not started | — | — | Milestone 4 | — |
+| 21 | BOC baseline assessment engine | In progress | `assets/content/config/exam_blueprints_v1.json`, `lib/features/exams/` | `content_test.dart` | Blueprint and Exams screen only; no question bank or session engine. Domain terms unverified | Verify against official BOC documents |
+| 22 | 50-question domain exam engine | Not started | — | — | Format defined in blueprint config only | — |
+| 23 | Adaptive study recommendations | Not started | Attempts stored per objective (`user_exercise_attempt`) | `database_test.dart` | Data captured; no algorithm yet | — |
+| 24 | Spaced repetition | Not started | — | — | Milestone 7 | — |
+| 25 | Mastery tracking | Not started | — | — | Milestone 7 | — |
+| 26 | Multilingual content architecture | Tested | `lib/l10n/`, `lib/app/locales.dart`, content locale fallback in `content_repository.dart` | `content_test.dart`, `app_flow_test.dart` | 9 locales wired; non-English UI strings partially drafted and unreviewed (`lib/l10n/untranslated.json`) | Translation review |
+| 27 | Offline storage | Tested | `lib/core/database/` | `database_test.dart` | SQLite, local only. Not encrypted at rest (SECURITY.md) | Security review |
+| 28 | Download architecture | In progress | `ContentPackage` import (`lib/features/content/`) | `content_test.dart`, `database_test.dart` | Versioned package install exists; no download manager, network or storage UI | — |
+| 29 | Optional user accounts | Not started | — | — | Guest mode is the only mode; backend undecided (Q-01) | — |
+| 30 | Synchronization architecture | Not started | `docs/OFFLINE_ARCHITECTURE.md` (design) | — | — | — |
+| 31 | Lifetime purchase and trial architecture | In progress | `lib/features/entitlement/` | `entitlement_test.dart`, `app_flow_test.dart` | Local 14-day trial and expiry screen work; no store purchase, restore or server verification | Store policy check |
+| 32 | Content management and review workflow | In progress | `ReviewStatus`, `ContentReleasePolicy` (`lib/features/content/domain/content.dart`) | `content_test.dart`, `database_test.dart` | Workflow states and production safeguard only; no authoring tool | — |
+| 33 | Research feed | In progress | `lib/features/research/` | `app_flow_test.dart` | Empty-state shell; no retrieval. Nothing invented | — |
+| 34 | Publication details | Not started | — | — | Milestone 6 | — |
+| 35 | Bookmarks and collections | Not started | — | — | Milestone 6 | — |
+| 36 | Publication reader | Not started | — | — | Milestone 6 | — |
+| 37 | Highlighting, underlining, annotations | Not started | — | — | Milestone 6 | — |
+| 38 | Daily clinical case notifications | In progress | Preferences stored (`user_profile`) | `onboarding_controller_test.dart` | No notification package or scheduling yet | — |
+| 39 | Research notifications | Not started | — | — | Milestone 6/8 | — |
+
+## Other specification areas
+
+| Section | Requirement | Status | Notes |
+|---|---|---|---|
+| §2 | Display name "MVP" | Implemented | `android/app/src/main/AndroidManifest.xml`, `ios/Runner/Info.plist` |
+| §5 | No subscriptions, ads, paid hints, energy | Implemented (by absence) | Must be re-checked whenever purchases are added |
+| §5 | Trial preserves data at expiry | Tested | Expiry routes to `AccessScreen`; nothing is deleted |
+| §6 | Layered feature architecture, DI, repositories | Implemented | See ARCHITECTURE.md |
+| §6 | Responsive tablet layouts | Tested | Navigation rail ≥600 dp; content width capped at 720 dp |
+| §7 | Logo | In progress | Text stand-in (`mvp_wordmark.dart`); approved asset not in repo |
+| §7 | Semantic colour tokens | Tested | WCAG AA contrast enforced by tests |
+| §8 | Onboarding 13-step sequence | Tested | Splash + 11 steps + dashboard |
+| §9 | Adaptive dashboard by learner type | In progress | Subtitle varies; recommendations need milestone 7 |
+| §12/13 | 18 AT and 29 PT subject catalogues, shared subject reuse | Tested | Structure only; most subjects have no lessons |
+| §14 | Learning progression stages | In progress | Stage stored per lesson; not yet shown or sequenced |
+| §14 | Feedback: why correct/incorrect, misconceptions, clinical application | Tested | References and related-concept links not yet supported |
+| §15 | XP distinct from mastery | In progress | Copy states it; no XP system yet |
+| §18.2 | Case intro shows presenting info only | Tested | `content_test.dart` checks the intro payload has no diagnosis/findings keys |
+| §20 | Configurable BOC blueprint | In progress | Content-driven; marked unverified |
+| §24 | Nine launch locales | In progress | See LOCALIZATION.md |
+| §29 | Demo content safeguard | Tested | Production channel installs only `published` items |
+| §32 | Colour never the sole signal | Tested | Finding kinds have icons; exercise feedback uses icons and text |
+| §33 | No secrets in source control | Implemented | No keys exist yet |
+| §38 | Documentation set | Implemented | `docs/`, `README.md`, `CLAUDE.md` |
+| §40 | Trademark clearance | Not started | Not obtained; see DECISIONS Q-11 |

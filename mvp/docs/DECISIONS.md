@@ -1,0 +1,53 @@
+# Decisions
+
+Architectural decisions (D-) and open questions (Q-) that need an owner's answer. Approved product requirements are not changed here.
+
+## Decisions
+
+**D-001 Location.** The app lives in `mvp/` of this repository on branch `claude/mvp-sports-medicine-spec-eme9uh`. The repository root holds an unrelated emulator codebase; keeping the app self-contained avoids touching it. Moving it to its own repository later is a plain directory move.
+
+**D-002 Flutter 3.50 with `material_ui` / `cupertino_ui`.** Flutter 3.47+ deprecates `package:flutter/material.dart` in favour of the separately versioned `material_ui` and `cupertino_ui` packages. New code uses those.
+
+**D-003 Dependencies.** Each was chosen as the maintained, widely used option with no paid service behind it.
+
+| Package | Why |
+|---|---|
+| `flutter_riverpod` | State management and dependency injection in one; providers are overridable in tests (all repositories are injected this way). No code generation. |
+| `go_router` | Declarative routing with URL paths, which gives deep links for notifications (§10, §28), redirects for onboarding/trial gating, and `StatefulShellRoute` for five tabs that keep their state. |
+| `sqflite` | SQLite on iOS and Android: offline-first storage with explicit versioned migrations. Hand-written SQL keeps the schema reviewable. Drift was considered; it adds a code generator for limited gain at this size. |
+| `path` | Database file path joining. |
+| `intl`, `flutter_localizations` | ARB-based localization with plurals; date formatting per locale. |
+| `material_ui`, `cupertino_ui` | See D-002. |
+| `sqflite_common_ffi` (dev) | Runs the real SQLite schema and repositories in unit tests on Linux. |
+
+Deferred until their milestone, to avoid unused dependencies: secure storage (`flutter_secure_storage`), speech (`speech_to_text` or platform APIs), purchases (`in_app_purchase`), notifications (`flutter_local_notifications`), networking (`http`/`dio`).
+
+**D-004 Content as versioned packages.** All educational content, curricula and exam blueprints are JSON `ContentPackage`s of typed `ContentItem`s (id, type, version, locale, review status, payload) stored in `content_item`. Bundled packages and future downloads use the same importer. Exam structure and curricula change through content updates, not app releases (§20, §37).
+
+**D-005 Demo-content safeguard.** `ContentReleasePolicy` rejects any item that is not `published` when `MVP_BUILD_CHANNEL=production`. Unknown channels are treated as production. Demo items carry `demo_unreviewed` and display a visible "Demo content · not professionally reviewed" label.
+
+**D-006 Personal data separate from content.** Tables prefixed `user_` are never touched by content installs or download removal; `content_` tables are replaceable. Tested in `database_test.dart`.
+
+**D-007 Accessible teal.** Medical Teal (#148C80) on white is 4.12:1, below WCAG AA for body text. Filled controls and teal text in light mode use `tealStrong` #0F766C (5.49:1); Medical Teal remains the brand accent for icons and large elements. Dark mode uses Soft Mint for selection.
+
+**D-008 Local trial clock.** The 14-day trial starts when onboarding completes and is recorded once. It uses the device clock until store-backed entitlements exist; clock manipulation is a known limitation, accepted for the prototype because no paid content is gated server-side yet.
+
+**D-009 No invented research.** The research tab shows an empty state until retrieval from authorized sources exists. The "Daily Evidence" item is a critical-appraisal lesson that cites no publication.
+
+**D-010 Case intro holds no hidden facts.** The `clinicalCaseIntro` content type carries only presenting information, so nothing hidden can leak to the UI. Full case facts will be a separate type loaded only by the simulator engine.
+
+## Open questions
+
+| ID | Question | Recommendation |
+|---|---|---|
+| Q-01 | Backend for accounts, sync, content delivery, publication retrieval | Supabase (Postgres, auth, storage; self-hostable, so lower lock-in) or Firebase. Compare in COST_ESTIMATES.md before choosing. Not needed until milestone 6/8. |
+| Q-02 | Purchase verification service | Direct App Store Server API / Google Play Developer API from our backend (no fee) vs RevenueCat (free tier, then revenue share). |
+| Q-03 | Speech recognition | On-device platform recognizers via `speech_to_text`; verify medical vocabulary accuracy per locale. |
+| Q-04 | Natural-language question interpretation for the simulator | Start with a deterministic local intent matcher (synonym dictionaries per case). Optional LLM interpretation later, schema-validated, only mapping to existing intents. |
+| Q-05 | Fonts | Source Serif 4 (headings) and Inter (body), both SIL OFL, bundled. Needs approval and licence check. |
+| Q-06 | Approved logo and dashboard renders | Not present in the repo; please add the files (SVG preferred) under `mvp/assets/brand/`. |
+| Q-07 | Bundle identifier / organisation | Placeholder `com.mvpsportsmedicine`. Replace with the publishing entity's ID. |
+| Q-08 | Is a free trial with no store involvement acceptable to Apple/Google, or must it be a store "free trial" offer on a non-consumable? | Verify current policies before milestone 8. |
+| Q-09 | Partial credit for multiple-select | Content-team rubric decision. |
+| Q-10 | Who performs clinical, anatomical and translation review | Needed before any content leaves demo status. |
+| Q-11 | Trademark search for "MVP" in the education/health class | Required before release (§40); not started. |

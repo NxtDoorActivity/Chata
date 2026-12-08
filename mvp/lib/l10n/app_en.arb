@@ -1,0 +1,273 @@
+{
+  "@@locale": "en",
+  "appTitle": "MVP: Sports Medicine",
+  "tagline": "Better knowledge. Better care.",
+  "navLearn": "Learn",
+  "navPractice": "Practice",
+  "navExams": "Exams",
+  "navResearch": "Research",
+  "navProfile": "Profile",
+  "commonContinue": "Continue",
+  "commonBack": "Back",
+  "commonSkip": "Skip",
+  "commonClose": "Close",
+  "commonRetry": "Try again",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "errorGeneric": "Something went wrong. Your progress is saved.",
+  "demoContentLabel": "Demo content · not professionally reviewed",
+  "inDevelopment": "In development",
+  "welcomeTitle": "Welcome to MVP",
+  "welcomeBody": "The most valuable player is your patient. Build the knowledge, reasoning and skills to care for them well.",
+  "welcomeStart": "Get started",
+  "onbStepOf": "Step {current} of {total}",
+  "@onbStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbLanguageTitle": "Choose your language",
+  "onbLanguageBody": "You can set interface, content and speech languages separately later.",
+  "onbRegionTitle": "Where do you study or practice?",
+  "onbRegionBody": "Used for certification pathways and regional terminology.",
+  "onbProfessionTitle": "Choose your profession",
+  "onbProfessionBody": "You can switch at any time. Both professions are included.",
+  "professionAthleticTraining": "Athletic Training",
+  "professionPhysiotherapy": "Physiotherapy / Physical Therapy",
+  "onbStatusTitle": "Where are you in your career?",
+  "statusUndergraduate": "Undergraduate student",
+  "statusGraduate": "Graduate student",
+  "statusExamCandidate": "Certification exam candidate",
+  "statusRecentlyCertified": "Recently certified",
+  "statusPracticing": "Practicing professional",
+  "onbObjectivesTitle": "What would you like to focus on?",
+  "onbObjectivesBody": "Choose one or more. You can follow several pathways at once.",
+  "objectiveAcademic": "Academic learning",
+  "objectiveCertification": "Certification preparation",
+  "objectiveRetention": "Professional knowledge retention",
+  "objectiveClinicalReasoning": "Clinical reasoning",
+  "objectiveEbp": "Evidence-based practice",
+  "onbExamDateTitle": "When is your certification exam?",
+  "onbExamDateBody": "Optional. MVP uses it to pace your study plan.",
+  "onbExamDatePick": "Choose a date",
+  "onbExamDateNone": "No date yet",
+  "onbExamDateSelected": "Exam date: {date}",
+  "@onbExamDateSelected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onbGoalTitle": "Set a daily learning goal",
+  "onbGoalBody": "Short, regular sessions help retention. Taking breaks is never penalized.",
+  "goalMinutes": "{minutes} minutes a day",
+  "@goalMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onbInterestsTitle": "Which research topics interest you?",
+  "onbInterestsBody": "Optional. Shapes your research feed.",
+  "interestOrthopedicInjuries": "Orthopedic injuries",
+  "interestRehabilitation": "Rehabilitation",
+  "interestSportsMedicine": "Sports medicine",
+  "interestBiomechanics": "Biomechanics",
+  "interestPharmacology": "Pharmacology",
+  "interestEmergencyMedicine": "Emergency medicine",
+  "interestNeurologicalRehabilitation": "Neurological rehabilitation",
+  "interestStrengthConditioning": "Strength and conditioning",
+  "interestSportsNutrition": "Sports nutrition",
+  "interestTherapeuticModalities": "Therapeutic modalities",
+  "interestInjuryPrevention": "Injury prevention",
+  "interestMentalHealth": "Mental health",
+  "interestGeneralMedicalConditions": "General medical conditions",
+  "onbNotificationsTitle": "Notifications",
+  "onbNotificationsBody": "Choose what MVP may remind you about. You can change this at any time.",
+  "notifyDailyCase": "Daily Clinical Case",
+  "notifyDailyEvidence": "Daily Evidence",
+  "notifyTime": "Delivery time",
+  "notificationsPendingNote": "Notification delivery is not connected in this build yet. Your choices are saved.",
+  "onbTrialTitle": "Your 14-day free trial",
+  "onbTrialBody": "Full access to everything in MVP for 14 days. No payment details are needed and you will not be charged automatically.",
+  "onbTrialAfter": "Afterwards, one lifetime purchase unlocks everything: both professions, every language, exam and feature. No subscriptions and no ads.",
+  "onbTrialProgressKept": "Your progress, bookmarks, notes and results are kept whatever you decide.",
+  "onbTrialStart": "Start free trial",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "notificationsTooltip": "Notifications",
+  "notificationsEmptyTitle": "No notifications",
+  "notificationsEmptyBody": "Daily cases and new evidence will appear here.",
+  "continueLearning": "Continue learning",
+  "resume": "Resume",
+  "start": "Start",
+  "review": "Review",
+  "lessonProgress": "{done} of {total} exercises",
+  "@lessonProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Today",
+  "dailyCase": "Daily Clinical Case",
+  "dailyEvidence": "Daily Evidence",
+  "browseSubjects": "Browse all subjects",
+  "recommendedStudent": "Recommended for your studies",
+  "recommendedProfessional": "Clinical refresher",
+  "subjectsTitle": "Subjects",
+  "subjectLessons": "{count, plural, =0{Lessons in development} =1{1 lesson} other{{count} lessons}}",
+  "@subjectLessons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonObjectives": "In this lesson",
+  "lessonBegin": "Begin",
+  "exerciseSelectOne": "Select one answer",
+  "exerciseSelectAll": "Select all that apply",
+  "exerciseCount": "Exercise {current} of {total}",
+  "@exerciseCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "check": "Check",
+  "next": "Next",
+  "finish": "Finish",
+  "feedbackCorrect": "Correct",
+  "feedbackIncorrect": "Not quite",
+  "feedbackMisconception": "Common misconception",
+  "feedbackClinical": "Clinical application",
+  "feedbackCorrectAnswer": "Correct answer: {answer}",
+  "@feedbackCorrectAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonComplete": "Lesson complete",
+  "lessonScore": "{correct} of {total} correct",
+  "@lessonScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonMasteryNote": "Mastery is measured over time through review, not by a single lesson.",
+  "backToLearn": "Back to Learn",
+  "restartLesson": "Restart lesson",
+  "lessonNotFound": "This lesson isn't available.",
+  "practiceSimulatorTitle": "Clinical simulator",
+  "practiceSimulatorBody": "Evaluate simulated patients: history, observation, palpation, testing, assessment and plan.",
+  "practiceReviewTitle": "Personalized review",
+  "practiceReviewBody": "Spaced repetition of what you have learned.",
+  "caseFictionalPatient": "Fictional patient",
+  "caseAge": "{age} years old",
+  "@caseAge": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "caseChiefComplaint": "Chief complaint",
+  "caseDifficulty": "Difficulty",
+  "caseDuration": "Estimated time",
+  "caseBegin": "Begin evaluation",
+  "caseSimulatorPending": "The interactive simulator is being built in an upcoming milestone. Findings will stay hidden until you assess them.",
+  "difficultyBeginner": "Beginner",
+  "difficultyIntermediate": "Intermediate",
+  "difficultyAdvanced": "Advanced",
+  "examsBlueprintPending": "Exam structure pending verification against the official specifications.",
+  "examsBaselineTitle": "Baseline assessment",
+  "examsBaselineBody": "{count} questions, {perDomain} per domain. No hints; results after submission.",
+  "@examsBaselineBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "perDomain": {
+        "type": "int"
+      }
+    }
+  },
+  "examsDomains": "Domains",
+  "examsPracticeFormats": "Practice exams",
+  "examsFormatQuestions": "{count} questions",
+  "@examsFormatQuestions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsDisclaimer": "MVP practice scores are not official scaled scores and do not guarantee certification.",
+  "examsNoBlueprint": "No verified exam blueprint is available for this profession yet.",
+  "researchFeedEmptyTitle": "No verified publications yet",
+  "researchFeedEmptyBody": "MVP will retrieve publications only from authorized sources such as PubMed and Europe PMC. Summaries are published after professional review.",
+  "researchInterests": "Your interests",
+  "researchLibrary": "Library",
+  "researchLibraryEmpty": "Bookmarks, collections, highlights and notes will appear here.",
+  "profileAccess": "Access",
+  "accessTrialActive": "{days, plural, =1{Free trial · 1 day left} other{Free trial · {days} days left}}",
+  "@accessTrialActive": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "accessTrialExpired": "Trial ended",
+  "accessLifetime": "Lifetime access",
+  "accessNotStarted": "Trial not started",
+  "profileLearning": "Learning",
+  "profileLessonsCompleted": "Lessons completed",
+  "profileEngagementNote": "Engagement such as XP and streaks is kept separate from demonstrated mastery.",
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "appearanceSystem": "System",
+  "appearanceLight": "Light",
+  "appearanceDark": "Dark",
+  "settingsLanguage": "Language",
+  "settingsProfession": "Profession",
+  "settingsNotifications": "Notifications",
+  "settingsRedoOnboarding": "Redo onboarding",
+  "settingsRedoOnboardingBody": "Your progress and access are kept.",
+  "restorePurchases": "Restore purchases",
+  "accessExpiredTitle": "Your free trial has ended",
+  "accessExpiredBody": "Everything you have done is saved: progress, bookmarks, notes and exam results.",
+  "accessUnlock": "Unlock lifetime access",
+  "accessOneTime": "One-time purchase. No subscriptions.",
+  "accessStoreNotConnected": "Store purchases are not connected in this development build."
+}

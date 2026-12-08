@@ -1,0 +1,88 @@
+/// Versioned schema migrations. Never edit a shipped migration; append a new
+/// one and bump [schemaVersion]. Tables prefixed `content_` hold published
+/// educational content (replaceable); tables prefixed `user_` hold personal
+/// data (never deleted by content updates or download removal).
+const schemaVersion = 1;
+
+const Map<int, List<String>> migrations = {
+  1: [
+    '''
+    CREATE TABLE app_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    )
+    ''',
+    '''
+    CREATE TABLE content_package (
+      id TEXT PRIMARY KEY,
+      version INTEGER NOT NULL,
+      channel TEXT NOT NULL,
+      installed_at TEXT NOT NULL
+    )
+    ''',
+    '''
+    CREATE TABLE content_item (
+      id TEXT NOT NULL,
+      locale TEXT NOT NULL,
+      type TEXT NOT NULL,
+      version INTEGER NOT NULL,
+      review_status TEXT NOT NULL,
+      package_id TEXT NOT NULL,
+      payload TEXT NOT NULL,
+      PRIMARY KEY (id, locale)
+    )
+    ''',
+    'CREATE INDEX idx_content_item_type ON content_item(type)',
+    '''
+    CREATE TABLE user_profile (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      interface_locale TEXT NOT NULL,
+      region TEXT NOT NULL,
+      profession TEXT NOT NULL,
+      learner_status TEXT NOT NULL,
+      objectives TEXT NOT NULL,
+      exam_date TEXT,
+      daily_goal_minutes INTEGER NOT NULL,
+      research_interests TEXT NOT NULL,
+      notify_daily_case INTEGER NOT NULL,
+      notify_daily_evidence INTEGER NOT NULL,
+      notify_time TEXT NOT NULL,
+      theme_mode TEXT NOT NULL,
+      onboarding_completed_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )
+    ''',
+    '''
+    CREATE TABLE user_entitlement (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      trial_started_at TEXT,
+      lifetime_purchased_at TEXT,
+      purchase_source TEXT,
+      verified_at TEXT
+    )
+    ''',
+    '''
+    CREATE TABLE user_lesson_progress (
+      lesson_id TEXT PRIMARY KEY,
+      next_exercise_index INTEGER NOT NULL,
+      exercise_count INTEGER NOT NULL,
+      correct_count INTEGER NOT NULL,
+      started_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      completed_at TEXT
+    )
+    ''',
+    '''
+    CREATE TABLE user_exercise_attempt (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      exercise_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      objective_ids TEXT NOT NULL,
+      correct INTEGER NOT NULL,
+      answer TEXT NOT NULL,
+      answered_at TEXT NOT NULL
+    )
+    ''',
+    'CREATE INDEX idx_attempt_exercise ON user_exercise_attempt(exercise_id)',
+  ],
+};

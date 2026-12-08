@@ -1,0 +1,23 @@
+# Roadmap
+
+Milestones follow the ten phases of spec §35. Each milestone ends with format, analysis and tests passing and the tracker updated.
+
+| # | Milestone | Scope | Status |
+|---|---|---|---|
+| 1 | Foundation | Flutter project, architecture, theme tokens, navigation, onboarding, dashboard, SQLite + migrations, content packages and release safeguard, demo lessons, localization scaffolding, local trial, docs, tests | **Done** (this commit) |
+| 2 | UI completion | Splash with approved logo asset, bundled licensed fonts, settings (accessibility, privacy, downloads), notification center, separate content/speech language preferences, localized region names, iOS/Android device runs | Next |
+| 3 | Learning engine | Matching, drag and drop, sequencing, fill-in-the-blank, typed recall with answer dictionaries and synonyms, voice recall (on-device speech, typed fallback), anatomical hotspot viewer with stable structure ids, references in feedback | |
+| 4 | Clinical simulator | Case schema, deterministic intent matcher, subjective history, observation, palpation, ROM, MMT, special tests, assessment, plan, SOAP, rubric scoring, difficulty levels, timeline, report | |
+| 5 | Exam engine | Question bank schema, baseline (100/20 per domain), domain/mixed/full exams, timer, flagging, autosave/resume, study vs exam mode, analytics | |
+| 6 | Research hub | Backend retrieval (PubMed, Europe PMC), dedup, feed, details, reviewed summaries, library, collections, reader, annotations, exports, retraction tracking | |
+| 7 | Adaptive learning and gamification | Mastery model, spaced repetition, recommendations, XP, streaks, achievements | |
+| 8 | Backend and platform | Accounts, sync, content delivery, notifications, store purchases, restoration, server verification | |
+| 9 | Production content | Curricula, illustrations, ≥3,000 questions, scenarios, professional and translation review | |
+| 10 | Testing and release | Accessibility, security, clinical validation, beta, store submission | |
+
+## Next milestone (2), first tasks
+
+1. Add the approved logo (SVG) and dashboard renders to `assets/brand/` and match the dashboard to them.
+2. Decide fonts (Q-05) and bundle them.
+3. Run on an iOS simulator and Android emulator; record startup time against a target (§37).
+4. Begin milestone 3 in parallel: typed recall grading engine (pure Dart, fully unit-testable).

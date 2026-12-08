@@ -1,0 +1,35 @@
+name: mvp_sports_medicine
+description: "MVP: Sports Medicine. Better knowledge. Better care."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.2
+
+# Every dependency is justified in DECISIONS.md (D-003).
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  sqflite: ^2.4.6
+  path: ^1.9.1
+  intl: ^0.20.3
+  cupertino_ui: ^1.1.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/content/demo/
+    - assets/content/config/

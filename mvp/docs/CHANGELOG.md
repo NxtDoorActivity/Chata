@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0 — Milestone 1: foundation (2026-12-08)
+
+Added
+- Flutter app (`mvp/`) for iOS and Android with feature-based layered architecture, Riverpod DI/state and go_router navigation.
+- Brand palette, semantic tokens with tested WCAG AA contrast, light/dark/system themes, clinical finding colour + icon tokens.
+- Splash, welcome and 11-step onboarding (language, region, profession, career stage, objectives, exam date, daily goal, research interests, notifications, free trial).
+- Minimalist dashboard (greeting, date, notification center, Continue Learning, Today: Daily Clinical Case and Daily Evidence).
+- Five-tab shell with navigation rail on tablets; deep-linkable routes.
+- SQLite with versioned migrations; separate content and personal tables.
+- Versioned content packages with review workflow states and a production safeguard that blocks unreviewed content.
+- Demo content (unreviewed): 18 AT and 29 PT subject catalogues; lessons on rotator cuff anatomy, lever systems, NSAIDs, statistical vs clinical significance; one case introduction; draft BOC and NPTE blueprints.
+- Lesson player with multiple-choice and multiple-select exercises, explanatory feedback and resumable progress.
+- Local 14-day trial and trial-ended screen that keeps all data.
+- Localization for nine locales (partial, unreviewed drafts outside English).
+- Documentation set and 81 automated tests.

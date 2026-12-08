@@ -1,0 +1,211 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mvp_sports_medicine/features/entitlement/domain/entitlement.dart';
+import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
+import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
+
+import '../support/harness.dart';
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  await reveal(tester, text);
+  await tester.ensureVisible(find.text(text).first);
+  await tester.tap(find.text(text).first);
+  await settle(tester);
+}
+
+/// Scrolls the visible list until [text] is built (lists build lazily).
+Future<void> reveal(WidgetTester tester, String text) async {
+  if (find.text(text).evaluate().isNotEmpty) return;
+  await tester.scrollUntilVisible(
+    find.text(text),
+    200,
+    scrollable: find.byType(Scrollable).hitTestable().first,
+  );
+}
+
+void main() {
+  testWidgets('new user completes onboarding and lands on the dashboard', (
+    tester,
+  ) async {
+    final h = Harness(entitlement: const Entitlement());
+    await h.pump(tester);
+
+    expect(find.text('Welcome to MVP'), findsOneWidget);
+    await tapText(tester, 'Get started');
+
+    expect(find.text('Choose your language'), findsOneWidget);
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'United States');
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Athletic Training');
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Undergraduate student');
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Certification preparation');
+    await tapText(tester, 'Continue');
+    expect(find.text('When is your certification exam?'), findsOneWidget);
+    await tapText(tester, 'Continue');
+    await tapText(tester, 'Continue'); // daily goal default
+    await tapText(tester, 'Continue'); // interests optional
+    await tapText(tester, 'Continue'); // notifications opt-in
+    expect(find.text('Your 14-day free trial'), findsOneWidget);
+    await tapText(tester, 'Start free trial');
+
+    expect(find.text('Continue learning'), findsOneWidget);
+    expect(find.text('Today'), findsOneWidget);
+    final saved = (await h.profiles.load())!;
+    expect(saved.profession, Profession.athleticTraining);
+    expect(saved.region, 'US');
+    final e = await h.entitlements.load();
+    expect(e.statusAt(testNow), AccessStatus.trialActive);
+  });
+
+  testWidgets(
+    'dashboard stays minimal: continue learning and two daily items',
+    (tester) async {
+      await Harness(profile: testProfile()).pump(tester);
+
+      expect(find.text('Good morning'), findsOneWidget);
+      expect(find.text('The Rotator Cuff'), findsOneWidget);
+      expect(find.text('DAILY CLINICAL CASE'), findsOneWidget);
+      expect(find.text('DAILY EVIDENCE'), findsOneWidget);
+      expect(
+        find.text('Statistical vs. Clinical Significance'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Demo content'), findsWidgets);
+      expect(find.byType(NavigationBar), findsOneWidget);
+      for (final tab in ['Learn', 'Practice', 'Exams', 'Research', 'Profile']) {
+        expect(find.text(tab), findsOneWidget);
+      }
+    },
+  );
+
+  testWidgets('tabs show their sections', (tester) async {
+    await Harness(profile: testProfile()).pump(tester);
+
+    await tapText(tester, 'Exams');
+    expect(find.text('BOC Certification Preparation'), findsOneWidget);
+    expect(find.textContaining('pending verification'), findsOneWidget);
+    await reveal(tester, 'Critical Incident Management');
+    expect(find.text('Critical Incident Management'), findsOneWidget);
+
+    await tapText(tester, 'Research');
+    expect(find.text('No verified publications yet'), findsOneWidget);
+
+    await tapText(tester, 'Practice');
+    expect(find.text('Clinical simulator'), findsOneWidget);
+
+    await tapText(tester, 'Profile');
+    expect(find.text('Free trial · 14 days left'), findsOneWidget);
+  });
+
+  testWidgets('subject list follows the selected profession', (tester) async {
+    final h = Harness(
+      profile: testProfile(profession: Profession.physiotherapy),
+    );
+    await h.pump(tester);
+    await tapText(tester, 'Browse all subjects');
+    expect(find.text('Subjects'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Pelvic Health'), 200);
+    expect(find.text('Pelvic Health'), findsOneWidget);
+    expect(find.text('Taping, Bracing & Protective Equipment'), findsNothing);
+  });
+
+  testWidgets('a lesson records answers and explains the result', (
+    tester,
+  ) async {
+    final h = Harness(profile: testProfile());
+    await h.pump(tester);
+
+    await tapText(tester, 'Start');
+    expect(find.text('In this lesson'), findsOneWidget);
+    await tapText(tester, 'Begin');
+
+    expect(find.text('Exercise 1 of 4'), findsOneWidget);
+    await tapText(tester, 'Infraspinatus');
+    await tapText(tester, 'Check');
+    expect(find.text('Not quite'), findsOneWidget);
+    expect(find.text('Correct answer: Supraspinatus'), findsOneWidget);
+    expect(find.text('Common misconception'), findsOneWidget);
+    expect(find.text('Clinical application'), findsOneWidget);
+
+    expect(h.progress.attempts, hasLength(1));
+    expect(h.progress.attempts.single.correct, isFalse);
+    expect(h.progress.attempts.single.objectiveIds, ['lo.anatomy.rc.actions']);
+
+    await tapText(tester, 'Next');
+    expect(find.text('Exercise 2 of 4'), findsOneWidget);
+    await tapText(tester, 'Suprascapular nerve');
+    await tapText(tester, 'Check');
+    expect(find.text('Correct'), findsWidgets);
+    expect(
+      (await h.progress.lesson('lesson.anatomy.shoulder.rotator_cuff'))!
+          .nextExerciseIndex,
+      2,
+    );
+  });
+
+  testWidgets('clinical case intro shows presenting information only', (
+    tester,
+  ) async {
+    await Harness(profile: testProfile()).pump(tester);
+    await tapText(tester, 'Shoulder pain in a volleyball athlete');
+    expect(find.text('Fictional patient'), findsOneWidget);
+    expect(find.text('Right shoulder pain'), findsOneWidget);
+    await reveal(tester, 'Begin evaluation');
+    final begin = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Begin evaluation'),
+    );
+    expect(begin.onPressed, isNull, reason: 'simulator not implemented yet');
+  });
+
+  testWidgets('expired trial shows the purchase screen and keeps data', (
+    tester,
+  ) async {
+    final h = Harness(
+      profile: testProfile(),
+      entitlement: Entitlement(
+        trialStartedAt: testNow.subtract(const Duration(days: 15)),
+      ),
+    );
+    await h.pump(tester);
+    expect(find.text('Your free trial has ended'), findsOneWidget);
+    expect(
+      find.textContaining('Everything you have done is saved'),
+      findsOneWidget,
+    );
+    expect(await h.profiles.load(), isNotNull);
+  });
+
+  testWidgets('tablets use a navigation rail', (tester) async {
+    await Harness(profile: testProfile())
+        .pump(tester, size: const Size(1024, 768));
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+  });
+
+  testWidgets('dark mode and Spanish render', (tester) async {
+    final p = testProfile(locale: 'es-419');
+    final dark = UserProfile(
+      interfaceLocale: p.interfaceLocale,
+      region: p.region,
+      profession: p.profession,
+      learnerStatus: LearnerStatus.practicing,
+      objectives: p.objectives,
+      examDate: null,
+      dailyGoalMinutes: 10,
+      researchInterests: const {},
+      notifyDailyCase: false,
+      notifyDailyEvidence: false,
+      notifyTime: '08:00',
+      themeMode: ThemeMode.dark,
+      onboardingCompletedAt: testNow,
+    );
+    await Harness(profile: dark).pump(tester);
+    expect(find.text('Aprender'), findsOneWidget);
+    expect(find.text('Buenos días'), findsOneWidget);
+    final ctx = tester.element(find.text('Buenos días'));
+    expect(Theme.of(ctx).brightness, Brightness.dark);
+  });
+}

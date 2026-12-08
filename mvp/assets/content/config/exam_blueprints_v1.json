@@ -1,0 +1,56 @@
+{
+  "packageId": "config.exam_blueprints",
+  "version": 1,
+  "channel": "config",
+  "notice": "Domain names follow the product specification. Official terminology, weights, timing and item counts must be verified against the current BOC Practice Analysis and FSBPT NPTE content outline before production (status: draft).",
+  "items": [
+    {
+      "id": "blueprint.boc",
+      "type": "examBlueprint",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "draft",
+      "payload": {
+        "profession": "athletic_training",
+        "name": "BOC Certification Preparation",
+        "shortName": "BOC",
+        "verification": "pending_official_verification",
+        "domains": [
+          {"id": "boc.d1", "number": 1, "title": "Risk Reduction, Wellness and Health Literacy", "weight": null},
+          {"id": "boc.d2", "number": 2, "title": "Assessment, Evaluation and Diagnosis", "weight": null},
+          {"id": "boc.d3", "number": 3, "title": "Critical Incident Management", "weight": null},
+          {"id": "boc.d4", "number": 4, "title": "Therapeutic Intervention", "weight": null},
+          {"id": "boc.d5", "number": 5, "title": "Health Administration and Professional Responsibility", "weight": null}
+        ],
+        "baseline": {"questionCount": 100, "perDomain": 20, "hints": false, "immediateFeedback": false},
+        "formats": [
+          {"id": "quick", "questionCount": 10},
+          {"id": "short", "questionCount": 25},
+          {"id": "domain", "questionCount": 50, "singleDomain": true},
+          {"id": "mixed", "questionCount": 100},
+          {"id": "full", "questionCount": 175, "timeLimitMinutes": null}
+        ]
+      }
+    },
+    {
+      "id": "blueprint.npte",
+      "type": "examBlueprint",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "draft",
+      "payload": {
+        "profession": "physiotherapy",
+        "name": "NPTE Preparation (United States)",
+        "shortName": "NPTE",
+        "verification": "pending_official_verification",
+        "regions": ["US"],
+        "domains": [],
+        "baseline": null,
+        "formats": [
+          {"id": "quick", "questionCount": 10},
+          {"id": "short", "questionCount": 25}
+        ]
+      }
+    }
+  ]
+}

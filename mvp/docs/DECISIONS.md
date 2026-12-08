@@ -42,6 +42,8 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 
 **D-013 Typed recall grading.** Typed answers are graded by a deterministic local rubric (no AI), so results are reproducible and testable. The answer is normalised and split into words; each answer part and each known-wrong answer is compared against word windows by edit distance, and the closest match wins, with known-wrong answers winning ties, so "teres major" never earns credit for "teres minor". Spelling slips within the length-scaled tolerance are credited and the correct spelling is shown (spec §17: grade knowledge, not spelling). Listing a known-wrong answer next to the right one is not credited. Limitation: word splitting relies on spaces, so Japanese and Chinese answers need a tokeniser before rubrics in those locales are written.
 
+**D-014 Matching, sequencing and fill in the blank.** Every drag interaction has a non-drag path: matching works by tapping an answer and then an item, sequencing by move-up and move-down buttons. Answer and item order come from a stable shuffle seeded by the exercise id, so a learner sees the same arrangement each time and an exercise never starts solved. Partial credit is a per-exercise content flag (as for recall rubrics); sequencing credits the longest run of items in the right relative order. Fill-in-the-blank reuses the typed recall grader for each blank instead of a second matching engine. Matching misconceptions are tied to a specific wrong pairing.
+
 ## Open questions
 
 | ID | Question | Recommendation |

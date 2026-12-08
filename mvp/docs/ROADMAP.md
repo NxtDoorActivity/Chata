@@ -21,4 +21,5 @@ Milestones follow the ten phases of spec §35. Each milestone ends with format, 
 2. Decide whether to bundle a body font (Q-05); Source Serif 4 is done.
 3. Run on an iOS simulator and Android emulator; record startup time against a target (§37).
 4. ~~Begin milestone 3 in parallel: typed recall grading engine~~ Done: grader, recall exercise view, three demo rubrics, score stored per attempt (schema v2).
-5. Next in milestone 3: matching, sequencing and fill-in-the-blank exercises reusing the rubric matcher; voice recall on top of the same grader.
+5. ~~Matching, sequencing and fill-in-the-blank exercises~~ Done, with tap and drag input (D-014).
+6. Next in milestone 3: voice recall on top of the typed recall grader (needs Q-03), then the anatomical hotspot viewer (needs original vector art).

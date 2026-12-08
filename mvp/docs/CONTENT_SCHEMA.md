@@ -31,6 +31,12 @@ Exercise (`kind: multipleChoice | multipleSelect`): `id`, `prompt`, `options[] {
 
 Exercise (`kind: typedRecall`): `id`, `prompt`, `rubric` (an `answerRubric`, below), `explanation`, `misconceptions` (unused; distractor feedback lives in the rubric), `clinicalApplication`, `objectiveIds[]`.
 
+Exercise (`kind: matching`): `pairs[] {id, prompt, answer}`, `extraAnswers[] {id, text}` (answers that match nothing), `misconceptions[] {pairId, answerId, text}` (feedback for a specific wrong pairing; `answerId` is a pair id or an extra answer id), `partialCredit` (one share per pair), plus the common fields. Answers are shown in a stable shuffled order.
+
+Exercise (`kind: sequence`): `items[] {id, text}` in the correct order, `partialCredit`. Learners start from a stable shuffle that is never already solved. Partial credit is the longest run of items already in the right relative order divided by the item count, so one misplaced item costs one item.
+
+Exercise (`kind: cloze`): `text` with `{{blankId}}` placeholders, `blanks[] {id, display, accepted[], distractors[], ignoreWords[]}`, `partialCredit` (one share per blank). Each blank is graded like a one-part typed recall answer. The content test checks that placeholders and blanks match one to one.
+
 `answerRubric`: `id`, `components[] {id, display, accepted[], weight (default 1)}`, `distractors[] {forms[], feedback}`, `ignoreWords[]`, `partialCredit` (default false). Accepted forms list synonyms and abbreviations; matching ignores case, accents, punctuation and the ignore words, and tolerates 0 edits for terms of up to 4 letters, 1 up to 8 and 2 beyond. A distractor beats an equally close accepted form. With one component, naming a distractor as well scores 0 (hedging); with several, each distractor named subtracts one component's share. Without `partialCredit` anything below full marks scores 0. The content test checks that every accepted form and display credits its component and that no distractor collides with an accepted form.
 
 ### `clinicalCaseIntro`
@@ -46,7 +52,7 @@ Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimate
 
 | Type | Key fields | Milestone |
 |---|---|---|
-| `exercise.*` (matching, dragDrop, sequence, cloze, voiceRecall, hotspot) | `answerRubric` (voice recall reuses the typed recall grader) | 3 |
+| `exercise.*` (voiceRecall, hotspot, labelling) | `answerRubric` (voice recall reuses the typed recall grader) | 3 |
 | `anatomyAsset` | vector file, view (anterior…), layer (superficial/deep), region | 3 |
 | `anatomyStructure` | stable id (e.g. `struct.shoulder.ac_joint`), names per locale, origin, insertion, action, innervation, relations | 3 |
 | `anatomyHotspot` | structure id, asset id, polygon/path | 3 |

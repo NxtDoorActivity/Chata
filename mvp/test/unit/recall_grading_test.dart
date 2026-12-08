@@ -99,41 +99,41 @@ void main() {
         'AXILLARY N.',
         'circumflex nerve',
       ]) {
-        expect(g(nerve, a).outcome, RecallOutcome.correct, reason: a);
+        expect(g(nerve, a).outcome, AnswerOutcome.correct, reason: a);
       }
     });
 
     test('accepts small typos and flags the spelling', () {
       final r = g(nerve, 'axilary nerve');
-      expect(r.outcome, RecallOutcome.correct);
+      expect(r.outcome, AnswerOutcome.correct);
       expect(r.components.single.spellingCorrected, isTrue);
     });
 
     test('rejects wrong answers and explains known ones', () {
       final r = g(nerve, 'suprascapular');
-      expect(r.outcome, RecallOutcome.incorrect);
+      expect(r.outcome, AnswerOutcome.incorrect);
       expect(r.distractorsHit.single.feedback, contains('Suprascapular'));
-      expect(g(nerve, 'radial nerve').outcome, RecallOutcome.incorrect);
-      expect(g(nerve, '').outcome, RecallOutcome.incorrect);
+      expect(g(nerve, 'radial nerve').outcome, AnswerOutcome.incorrect);
+      expect(g(nerve, '').outcome, AnswerOutcome.incorrect);
     });
 
     test('hedging between a right and a wrong answer earns nothing', () {
       final r = g(nerve, 'axillary or suprascapular');
-      expect(r.outcome, RecallOutcome.incorrect);
+      expect(r.outcome, AnswerOutcome.incorrect);
       expect(r.components.single.hedged, isTrue);
     });
 
     test('short terms and abbreviations must match exactly', () {
-      expect(g(cox, 'COX').outcome, RecallOutcome.correct);
-      expect(g(cox, 'COX-2').outcome, RecallOutcome.correct);
+      expect(g(cox, 'COX').outcome, AnswerOutcome.correct);
+      expect(g(cox, 'COX-2').outcome, AnswerOutcome.correct);
       expect(
         g(cox, 'cyclo-oxygenase').outcome,
-        RecallOutcome.incorrect,
+        AnswerOutcome.incorrect,
         reason: 'split word is two tokens; rubric must list it if accepted',
       );
-      expect(g(cox, 'cyclooxygenaze').outcome, RecallOutcome.correct);
-      expect(g(cox, 'lox').outcome, RecallOutcome.incorrect);
-      expect(g(cox, 'box').outcome, RecallOutcome.incorrect);
+      expect(g(cox, 'cyclooxygenaze').outcome, AnswerOutcome.correct);
+      expect(g(cox, 'lox').outcome, AnswerOutcome.incorrect);
+      expect(g(cox, 'box').outcome, AnswerOutcome.incorrect);
     });
   });
 
@@ -144,13 +144,13 @@ void main() {
         'Subscapularis and teres minor; infraspinatus / supraspinatus',
         'supraspinatus\ninfraspinatus\nteres minor\nsubscapularis',
       ]) {
-        expect(g(cuff, a).outcome, RecallOutcome.correct, reason: a);
+        expect(g(cuff, a).outcome, AnswerOutcome.correct, reason: a);
       }
     });
 
     test('partial credit per part', () {
       final r = g(cuff, 'supraspinatus and infraspinatus');
-      expect(r.outcome, RecallOutcome.partial);
+      expect(r.outcome, AnswerOutcome.partial);
       expect(r.score, 0.5);
       expect(r.components.where((c) => c.credited).map((c) => c.component.id), [
         'ss',
@@ -176,7 +176,7 @@ void main() {
           'supraspinatus, infraspinatus, teres minor, subscapularis, teres major, deltoid',
         );
         expect(r.score, 0.5);
-        expect(r.outcome, RecallOutcome.partial);
+        expect(r.outcome, AnswerOutcome.partial);
       },
     );
 
@@ -200,7 +200,7 @@ void main() {
     final strict = AnswerRubric(id: 's', components: cuff.components);
     expect(
       g(strict, 'supraspinatus infraspinatus teres minor').outcome,
-      RecallOutcome.incorrect,
+      AnswerOutcome.incorrect,
     );
   });
 
@@ -225,6 +225,6 @@ void main() {
       ],
     });
     expect(r.components.single.weight, 2);
-    expect(g(r, 'the alpha').outcome, RecallOutcome.correct);
+    expect(g(r, 'the alpha').outcome, AnswerOutcome.correct);
   });
 }

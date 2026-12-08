@@ -144,7 +144,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "es": [
@@ -292,7 +306,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "es_ES": [
@@ -440,7 +468,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "fr": [
@@ -588,7 +630,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "it": [
@@ -736,7 +792,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "ja": [
@@ -884,7 +954,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "pt": [
@@ -1032,7 +1116,21 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ],
 
   "zh": [
@@ -1180,6 +1278,20 @@
     "recallHedged",
     "recallExtraPenalty",
     "recallPartFound",
-    "recallPartMissing"
+    "recallPartMissing",
+    "exerciseMatchInstruction",
+    "exerciseSequenceInstruction",
+    "exerciseClozeInstruction",
+    "matchAnswersHeading",
+    "matchEmptySlot",
+    "matchPlaceHere",
+    "matchCorrectMatches",
+    "itemsCorrect",
+    "itemsInPlace",
+    "sequenceMoveUp",
+    "sequenceMoveDown",
+    "sequenceCorrectOrder",
+    "clozeBlankLabel",
+    "clozeExpected"
   ]
 }

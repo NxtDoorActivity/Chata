@@ -304,5 +304,56 @@
   "recallHedged": "A known incorrect answer was given as well, so this could not be credited.",
   "recallExtraPenalty": "Incorrect extra items reduce the score.",
   "recallPartFound": "Correct",
-  "recallPartMissing": "Missing"
+  "recallPartMissing": "Missing",
+  "exerciseMatchInstruction": "Tap an answer, then tap the item it belongs to. You can also press and hold an answer to drag it.",
+  "exerciseSequenceInstruction": "Put the items in order. Drag them, or use the arrows.",
+  "exerciseClozeInstruction": "Type the missing words. Small spelling slips are accepted.",
+  "matchAnswersHeading": "Answers",
+  "matchEmptySlot": "Choose an answer below",
+  "matchPlaceHere": "Tap to place the selected answer",
+  "matchCorrectMatches": "Correct matches",
+  "itemsCorrect": "{earned} of {total} correct",
+  "@itemsCorrect": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "itemsInPlace": "{earned} of {total} in place",
+  "@itemsInPlace": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sequenceMoveUp": "Move up",
+  "sequenceMoveDown": "Move down",
+  "sequenceCorrectOrder": "Correct order",
+  "clozeBlankLabel": "Blank {number}",
+  "@clozeBlankLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "clozeExpected": "Blank {number}: {answer}",
+  "@clozeExpected": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
+  }
 }

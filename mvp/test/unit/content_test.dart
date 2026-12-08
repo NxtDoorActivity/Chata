@@ -120,16 +120,21 @@ void main() {
     });
 
     test(
-      'recall rubrics accept their answers and reject their distractors',
+      'recall and blank rubrics accept their answers and reject distractors',
       () {
-        final recalls = [
+        final rubrics = [
           for (final i in pkg.items.where((i) => i.type == 'lesson'))
             for (final e in Lesson.fromContent(i).exercises)
-              if (e is RecallExercise) (Lesson.fromContent(i), e),
+              if (e is RecallExercise)
+                (Lesson.fromContent(i), e, e.rubric)
+              else if (e is ClozeExercise)
+                for (final r in e.blanks.values) (Lesson.fromContent(i), e, r),
         ];
-        expect(recalls, isNotEmpty);
-        for (final (lesson, e) in recalls) {
-          final r = e.rubric;
+        expect(
+          rubrics.whereType<(Lesson, ClozeExercise, AnswerRubric)>(),
+          isNotEmpty,
+        );
+        for (final (lesson, e, r) in rubrics) {
           final objectiveIds = lesson.objectives.map((o) => o.id).toSet();
           expect(
             objectiveIds.containsAll(e.objectiveIds),
@@ -153,7 +158,7 @@ void main() {
           final full = r.components.map((c) => c.display).join(', ');
           expect(
             RecallGrader.grade(r, full).outcome,
-            RecallOutcome.correct,
+            AnswerOutcome.correct,
             reason: '${e.id}: "$full"',
           );
           // No distractor earns anything, and none collides with an accepted form.
@@ -185,6 +190,65 @@ void main() {
         expect(forbidden.any(key.toLowerCase().contains), isFalse, reason: key);
       }
     });
+  });
+
+  test('structured exercises are well formed and solvable', () {
+    final pkg = loadPackage(demoAsset);
+    final all = [
+      for (final i in pkg.items.where((i) => i.type == 'lesson'))
+        for (final e in Lesson.fromContent(i).exercises) e,
+    ];
+    final matching = all.whereType<MatchingExercise>().toList();
+    final sequences = all.whereType<SequenceExercise>().toList();
+    final clozes = all.whereType<ClozeExercise>().toList();
+    expect(matching, isNotEmpty);
+    expect(sequences, isNotEmpty);
+    expect(clozes, isNotEmpty);
+
+    for (final e in matching) {
+      final pairIds = e.pairs.map((p) => p.id).toSet();
+      final answerIds = e.answers.map((a) => a.id).toSet();
+      expect(e.pairs.length, greaterThanOrEqualTo(2), reason: e.id);
+      expect(pairIds, hasLength(e.pairs.length), reason: e.id);
+      expect(answerIds, hasLength(e.pairs.length + e.extraAnswers.length));
+      expect(
+        e.answers.map((a) => a.text).toSet(),
+        hasLength(answerIds.length),
+        reason: '${e.id}: duplicate answer text',
+      );
+      for (final (pair, answer) in e.misconceptions.keys) {
+        expect(pairIds, contains(pair), reason: e.id);
+        expect(answerIds, contains(answer), reason: e.id);
+        expect(
+          pair,
+          isNot(answer),
+          reason: '${e.id}: feedback on a right pair',
+        );
+      }
+      expect(e.grade({for (final p in e.pairs) p.id: p.id}).score, 1);
+    }
+
+    for (final e in sequences) {
+      final ids = e.items.map((o) => o.id).toList();
+      expect(ids.length, greaterThanOrEqualTo(3), reason: e.id);
+      expect(ids.toSet(), hasLength(ids.length), reason: e.id);
+      expect(e.grade(ids).score, 1, reason: e.id);
+      expect(
+        e.grade([for (final o in e.initialOrder) o.id]).score,
+        lessThan(1),
+        reason: '${e.id}: starts solved',
+      );
+    }
+
+    for (final e in clozes) {
+      expect(e.blankOrder.toSet(), e.blanks.keys.toSet(), reason: e.id);
+      expect(e.blankOrder, hasLength(e.blanks.length), reason: e.id);
+      final full = {
+        for (final MapEntry(:key, :value) in e.blanks.entries)
+          key: value.components.single.display,
+      };
+      expect(e.grade(full).score, 1, reason: e.id);
+    }
   });
 
   test('choice grading is all-or-nothing', () {

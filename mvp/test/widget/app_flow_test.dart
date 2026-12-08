@@ -24,6 +24,20 @@ Future<void> reveal(WidgetTester tester, String text) async {
   );
 }
 
+Future<void> resumeAt(Harness h, String lessonId, int index, int count) =>
+    h.progress.recordAttempt(
+      ExerciseAttempt(
+        exerciseId: 'seed',
+        lessonId: lessonId,
+        objectiveIds: const [],
+        correct: true,
+        answer: const [],
+        answeredAt: testNow,
+      ),
+      exerciseIndex: index - 1,
+      exerciseCount: count,
+    );
+
 void main() {
   testWidgets('new user completes onboarding and lands on the dashboard', (
     tester,
@@ -123,7 +137,7 @@ void main() {
     expect(find.text('In this lesson'), findsOneWidget);
     await tapText(tester, 'Begin');
 
-    expect(find.text('Exercise 1 of 6'), findsOneWidget);
+    expect(find.text('Exercise 1 of 7'), findsOneWidget);
     await tapText(tester, 'Infraspinatus');
     await tapText(tester, 'Check');
     expect(find.text('Not quite'), findsOneWidget);
@@ -136,7 +150,7 @@ void main() {
     expect(h.progress.attempts.single.objectiveIds, ['lo.anatomy.rc.actions']);
 
     await tapText(tester, 'Next');
-    expect(find.text('Exercise 2 of 6'), findsOneWidget);
+    expect(find.text('Exercise 2 of 7'), findsOneWidget);
     await tapText(tester, 'Suprascapular nerve');
     await tapText(tester, 'Check');
     expect(find.text('Correct'), findsWidgets);
@@ -161,12 +175,12 @@ void main() {
         answeredAt: testNow,
       ),
       exerciseIndex: 3,
-      exerciseCount: 6,
+      exerciseCount: 7,
     );
     await h.pump(tester);
     await tapText(tester, 'Resume');
 
-    expect(find.text('Exercise 5 of 6'), findsOneWidget);
+    expect(find.text('Exercise 5 of 7'), findsOneWidget);
     await tester.enterText(
       find.byType(TextField),
       'supraspinatis, infraspinatus, teres major',
@@ -184,13 +198,102 @@ void main() {
     expect(attempt.score, 0.25);
 
     await tapText(tester, 'Next');
-    expect(find.text('Exercise 6 of 6'), findsOneWidget);
+    expect(find.text('Exercise 6 of 7'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'axilary');
     await tester.pump();
     await tapText(tester, 'Check');
     expect(find.text('Correct'), findsWidgets);
     expect(find.text('Accepted. Correct spelling: Axillary nerve'), findsOne);
     expect(h.progress.attempts.last.score, 1);
+  });
+
+  testWidgets('matching works by tapping and by dragging', (tester) async {
+    final h = Harness(profile: testProfile());
+    await resumeAt(h, 'lesson.biomechanics.levers', 4, 5);
+    await h.pump(tester);
+    await tapText(tester, 'Resume');
+    expect(find.text('Exercise 5 of 5'), findsOneWidget);
+
+    // Tap an answer, then the item.
+    await tapText(tester, 'Load between axis and effort');
+    await tapText(tester, 'Third-class lever');
+    await tapText(tester, 'Effort between axis and load');
+    await tapText(tester, 'Second-class lever');
+    // Drag the last answer onto its item.
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('Axis between effort and load')),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await gesture.moveTo(tester.getCenter(find.text('First-class lever')));
+    await tester.pump();
+    await gesture.up();
+    await settle(tester);
+
+    await tapText(tester, 'Check');
+    expect(find.text('Partly correct · 1 of 3 correct'), findsOneWidget);
+    expect(find.text('Correct matches'), findsOneWidget);
+    await reveal(tester, 'Clinical application');
+    expect(find.text('Common misconception'), findsNWidgets(2));
+    final a = h.progress.attempts.last;
+    expect(a.exerciseId, 'ex.lever.match_arrangement');
+    expect(a.answer, ['first=first', 'second=third', 'third=second']);
+    expect(a.score, closeTo(1 / 3, 1e-9));
+  });
+
+  testWidgets('sequencing with the move buttons', (tester) async {
+    final h = Harness(profile: testProfile());
+    await resumeAt(h, 'lesson.pharmacology.nsaids', 4, 5);
+    await h.pump(tester);
+    await tapText(tester, 'Resume');
+    expect(find.text('Exercise 5 of 5'), findsOneWidget);
+
+    final e = loadPackage('assets/content/demo/demo_content_v1.json').items
+        .where((i) => i.id == 'lesson.pharmacology.nsaids')
+        .map(Lesson.fromContent)
+        .single
+        .exercises
+        .whereType<SequenceExercise>()
+        .single;
+    final order = e.initialOrder.map((o) => o.id).toList();
+    for (var target = 0; target < e.items.length; target++) {
+      var at = order.indexOf(e.items[target].id);
+      while (at > target) {
+        await tester.ensureVisible(find.byTooltip('Move up').at(at));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Move up').at(at));
+        await tester.pump();
+        order.insert(at - 1, order.removeAt(at));
+        at--;
+      }
+    }
+    await tapText(tester, 'Check');
+    expect(find.text('Correct · 3 of 3 in place'), findsOneWidget);
+    expect(h.progress.attempts.last.answer, ['pla2', 'cox', 'synthases']);
+    expect(h.progress.attempts.last.correct, isTrue);
+    expect(find.text('Finish'), findsOneWidget);
+  });
+
+  testWidgets('fill in the blank grades each blank', (tester) async {
+    final h = Harness(profile: testProfile());
+    await resumeAt(h, 'lesson.research.statistical_vs_clinical', 3, 4);
+    await h.pump(tester);
+    await tapText(tester, 'Resume');
+    expect(find.text('Exercise 4 of 4'), findsOneWidget);
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Blank 1'),
+      'alternative',
+    );
+    await tester.enterText(find.widgetWithText(TextField, 'Blank 2'), 'MCID');
+    await tester.pump();
+    await tapText(tester, 'Check');
+    expect(find.text('Partly correct · 1 of 2 correct'), findsOneWidget);
+    expect(find.text('Blank 1: null'), findsOneWidget);
+    await reveal(tester, 'Common misconception');
+    expect(find.text('Common misconception'), findsOneWidget);
+    final a = h.progress.attempts.last;
+    expect(a.answer, ['null=alternative', 'mcid=MCID']);
+    expect(a.score, 0.5);
   });
 
   testWidgets('clinical case intro shows presenting information only', (

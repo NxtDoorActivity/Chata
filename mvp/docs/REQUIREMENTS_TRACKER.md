@@ -4,7 +4,7 @@ Statuses: **Not started** · **In progress** · **Implemented** · **Tested** ·
 
 "Tested" means automated tests cover the behaviour in this repository. Nothing is **Production ready**: no clinical, translation, accessibility or security review has taken place, and the app has not run on a physical iOS or Android device. Paths are relative to `mvp/`.
 
-Last updated: typed recall (milestone 3, started early), 2026-12-08.
+Last updated: matching, sequencing and fill-in-the-blank exercises (milestone 3), 2026-12-08.
 
 ## Internal prototype items (spec §34)
 
@@ -19,7 +19,7 @@ Last updated: typed recall (milestone 3, started early), 2026-12-08.
 | 7 | Biomechanics module | In progress | same | same | One demo lesson (levers), unreviewed | Clinical review |
 | 8 | Pharmacology module | In progress | same | same | One demo lesson (NSAIDs), unreviewed | Clinical review |
 | 9 | Multiple-choice exercises (and multiple select) | Tested | `lib/features/learn/presentation/choice_exercise_view.dart`, `lib/features/learn/domain/curriculum.dart` | `content_test.dart`, `app_flow_test.dart` | Multi-select is all-or-nothing (open question Q-09) | Rubric review |
-| 10 | Drag-and-drop exercises | Not started | — | — | Milestone 3 | — |
+| 10 | Drag-and-drop exercises (matching, sequencing) | Tested | `lib/features/learn/presentation/matching_exercise_view.dart`, `sequence_exercise_view.dart`, `lib/features/learn/domain/curriculum.dart`, `exercise_grading.dart` | `test/unit/structured_exercises_test.dart`, `content_test.dart`, `app_flow_test.dart` | Matching: tap an answer then an item, or long-press and drag (drag tested). Sequencing: drag to reorder or move buttons (buttons tested; the reorder drag gesture is not covered by an automated test). Both start from a stable shuffle; partial credit is set per exercise (D-014). Not yet tried on a device or with VoiceOver/TalkBack | Rubric review; device and screen-reader testing |
 | 11 | Interactive anatomical hotspots | Not started | — | — | Milestone 3; needs original vector art | Anatomical review |
 | 12 | Voice recall | Not started | — | — | Milestone 3; speech package to be chosen (DECISIONS Q-03) | — |
 | 13 | Typed recall | Tested | `lib/features/learn/domain/recall_grading.dart`, `lib/features/learn/presentation/recall_exercise_view.dart` | `test/unit/recall_grading_test.dart`, `test/unit/content_test.dart`, `test/widget/app_flow_test.dart` | Deterministic rubric grading: accent and punctuation folding, synonyms and abbreviations, typo tolerance scaled by term length (spelling shown, not penalised), multi-part answers with optional partial credit, known-wrong answers that block hedging. Three demo rubrics only. Whitespace tokenisation does not suit Japanese or Chinese answers (DECISIONS D-013) | Answer dictionaries and distractor lists need clinical review |
@@ -66,6 +66,7 @@ Last updated: typed recall (milestone 3, started early), 2026-12-08.
 | §9 | Adaptive dashboard by learner type | In progress | Subtitle varies; recommendations need milestone 7 |
 | §12/13 | 18 AT and 29 PT subject catalogues, shared subject reuse | Tested | Structure only; most subjects have no lessons |
 | §14 | Learning progression stages | In progress | Stage stored per lesson; not yet shown or sequenced |
+| §14 | Fill-in-the-blank exercises | Tested | `cloze_exercise_view.dart`; each blank uses the typed recall grader (spelling tolerance, synonyms, distractor feedback) |
 | §14 | Feedback: why correct/incorrect, misconceptions, clinical application | Tested | References and related-concept links not yet supported |
 | §15 | XP distinct from mastery | In progress | Copy states it; no XP system yet |
 | §18.2 | Case intro shows presenting info only | Tested | `content_test.dart` checks the intro payload has no diagnosis/findings keys |

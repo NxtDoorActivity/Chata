@@ -79,7 +79,7 @@ class AnswerRubric {
   final bool partialCredit;
 }
 
-enum RecallOutcome { correct, partial, incorrect }
+enum AnswerOutcome { correct, partial, incorrect }
 
 class ComponentResult {
   const ComponentResult({
@@ -114,7 +114,7 @@ class RecallGrade {
 
   /// 0–1, weighted by component.
   final double score;
-  final RecallOutcome outcome;
+  final AnswerOutcome outcome;
   final List<ComponentResult> components;
   final List<Distractor> distractorsHit;
 }
@@ -216,10 +216,10 @@ abstract final class RecallGrader {
     return RecallGrade(
       score: score,
       outcome: score >= 1
-          ? RecallOutcome.correct
+          ? AnswerOutcome.correct
           : score > 0
-          ? RecallOutcome.partial
-          : RecallOutcome.incorrect,
+          ? AnswerOutcome.partial
+          : AnswerOutcome.incorrect,
       components: results,
       distractorsHit: [
         for (final i in hit.toList()..sort()) rubric.distractors[i],

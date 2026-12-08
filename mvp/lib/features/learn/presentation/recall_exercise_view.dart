@@ -129,13 +129,13 @@ class _RecallExerciseViewState extends State<RecallExerciseView> {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
     final (color, icon, title) = switch (g.outcome) {
-      RecallOutcome.correct => (
+      AnswerOutcome.correct => (
         t.success,
         Icons.check_circle,
         l.feedbackCorrect,
       ),
-      RecallOutcome.partial => (t.warning, Icons.timelapse, l.feedbackPartial),
-      RecallOutcome.incorrect => (t.error, Icons.info, l.feedbackIncorrect),
+      AnswerOutcome.partial => (t.warning, Icons.timelapse, l.feedbackPartial),
+      AnswerOutcome.incorrect => (t.error, Icons.info, l.feedbackIncorrect),
     };
     final multi = g.components.length > 1;
     final credited = g.components.where((c) => c.credited).length;

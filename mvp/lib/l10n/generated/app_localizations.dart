@@ -1157,6 +1157,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Missing'**
   String get recallPartMissing;
+
+  /// No description provided for @exerciseMatchInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer, then tap the item it belongs to. You can also press and hold an answer to drag it.'**
+  String get exerciseMatchInstruction;
+
+  /// No description provided for @exerciseSequenceInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the items in order. Drag them, or use the arrows.'**
+  String get exerciseSequenceInstruction;
+
+  /// No description provided for @exerciseClozeInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the missing words. Small spelling slips are accepted.'**
+  String get exerciseClozeInstruction;
+
+  /// No description provided for @matchAnswersHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get matchAnswersHeading;
+
+  /// No description provided for @matchEmptySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an answer below'**
+  String get matchEmptySlot;
+
+  /// No description provided for @matchPlaceHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to place the selected answer'**
+  String get matchPlaceHere;
+
+  /// No description provided for @matchCorrectMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct matches'**
+  String get matchCorrectMatches;
+
+  /// No description provided for @itemsCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} correct'**
+  String itemsCorrect(int earned, int total);
+
+  /// No description provided for @itemsInPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} in place'**
+  String itemsInPlace(int earned, int total);
+
+  /// No description provided for @sequenceMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get sequenceMoveUp;
+
+  /// No description provided for @sequenceMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get sequenceMoveDown;
+
+  /// No description provided for @sequenceCorrectOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct order'**
+  String get sequenceCorrectOrder;
+
+  /// No description provided for @clozeBlankLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank {number}'**
+  String clozeBlankLabel(int number);
+
+  /// No description provided for @clozeExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank {number}: {answer}'**
+  String clozeExpected(int number, String answer);
 }
 
 class _AppLocalizationsDelegate

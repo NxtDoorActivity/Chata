@@ -1,6 +1,6 @@
 {
   "packageId": "demo.core",
-  "version": 2,
+  "version": 3,
   "channel": "demo",
   "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Not professionally reviewed. Must not ship in production builds.",
   "items": [
@@ -665,7 +665,7 @@
     {
       "id": "lesson.anatomy.shoulder.rotator_cuff",
       "type": "lesson",
-      "version": 2,
+      "version": 3,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -678,7 +678,7 @@
         "chapter": "Shoulder Complex",
         "region": "shoulder",
         "title": "The Rotator Cuff",
-        "estimatedMinutes": 8,
+        "estimatedMinutes": 10,
         "stage": "recognize",
         "introduction": "Four muscles form the rotator cuff: supraspinatus, infraspinatus, teres minor and subscapularis. Together they compress the humeral head into the glenoid fossa and contribute to shoulder rotation and abduction.",
         "objectives": [
@@ -965,6 +965,39 @@
             "objectiveIds": [
               "lo.anatomy.rc.innervation"
             ]
+          },
+          {
+            "id": "ex.rc.sequence_brachial_plexus",
+            "kind": "sequence",
+            "prompt": "Put the parts of the brachial plexus in order, from the spinal cord outward.",
+            "partialCredit": true,
+            "items": [
+              {
+                "id": "roots",
+                "text": "Roots"
+              },
+              {
+                "id": "trunks",
+                "text": "Trunks"
+              },
+              {
+                "id": "divisions",
+                "text": "Divisions"
+              },
+              {
+                "id": "cords",
+                "text": "Cords"
+              },
+              {
+                "id": "branches",
+                "text": "Terminal branches"
+              }
+            ],
+            "explanation": "The brachial plexus runs from roots (C5 to T1) to trunks, divisions, cords and terminal branches. The suprascapular nerve arises from the upper trunk and the axillary nerve from the posterior cord.",
+            "clinicalApplication": "Knowing where a nerve leaves the plexus helps relate a pattern of shoulder weakness to the level of injury.",
+            "objectiveIds": [
+              "lo.anatomy.rc.innervation"
+            ]
           }
         ]
       }
@@ -972,7 +1005,7 @@
     {
       "id": "lesson.biomechanics.levers",
       "type": "lesson",
-      "version": 1,
+      "version": 2,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -985,7 +1018,7 @@
         "chapter": "Levers",
         "region": null,
         "title": "Lever Systems of the Body",
-        "estimatedMinutes": 6,
+        "estimatedMinutes": 7,
         "stage": "associate",
         "introduction": "A lever has an axis, an effort and a load. Their arrangement determines the lever class and whether the system favours force or range of motion and speed.",
         "objectives": [
@@ -1117,6 +1150,46 @@
             "objectiveIds": [
               "lo.biomech.mechanical_advantage"
             ]
+          },
+          {
+            "id": "ex.lever.match_arrangement",
+            "kind": "matching",
+            "prompt": "Match each lever class to the element that lies in the middle.",
+            "partialCredit": true,
+            "pairs": [
+              {
+                "id": "first",
+                "prompt": "First-class lever",
+                "answer": "Axis between effort and load"
+              },
+              {
+                "id": "second",
+                "prompt": "Second-class lever",
+                "answer": "Load between axis and effort"
+              },
+              {
+                "id": "third",
+                "prompt": "Third-class lever",
+                "answer": "Effort between axis and load"
+              }
+            ],
+            "misconceptions": [
+              {
+                "pairId": "third",
+                "answerId": "second",
+                "text": "In a third-class lever the effort, not the load, lies in the middle, as in elbow flexion: the biceps inserts between the elbow axis and the weight in the hand."
+              },
+              {
+                "pairId": "second",
+                "answerId": "third",
+                "text": "In a second-class lever the load lies in the middle, as in the heel-raise model: body weight acts through the ankle, between the axis at the metatarsophalangeal joints and the pull of the calf."
+              }
+            ],
+            "explanation": "The middle element defines the class: axis for first class, load for second class, effort for third class. A common memory aid is \"A-L-E\" for 1-2-3.",
+            "clinicalApplication": "Knowing which element sits in the middle helps predict whether a muscle works with a force advantage (second class) or a range-of-motion and speed advantage (third class).",
+            "objectiveIds": [
+              "lo.biomech.lever_class"
+            ]
           }
         ]
       }
@@ -1124,7 +1197,7 @@
     {
       "id": "lesson.pharmacology.nsaids",
       "type": "lesson",
-      "version": 2,
+      "version": 3,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -1137,7 +1210,7 @@
         "chapter": "NSAIDs and Acetaminophen",
         "region": null,
         "title": "NSAIDs: Mechanism and Adverse Effects",
-        "estimatedMinutes": 8,
+        "estimatedMinutes": 9,
         "stage": "recall",
         "introduction": "Non-steroidal anti-inflammatory drugs (NSAIDs) are widely used by athletes and patients. Clinicians should understand how they work, their adverse effects and how they differ from acetaminophen, while staying within their professional scope regarding medication advice.",
         "objectives": [
@@ -1314,6 +1387,31 @@
             "objectiveIds": [
               "lo.pharm.nsaid.mechanism"
             ]
+          },
+          {
+            "id": "ex.nsaid.sequence_prostaglandins",
+            "kind": "sequence",
+            "prompt": "Put the steps of prostaglandin production in order.",
+            "partialCredit": false,
+            "items": [
+              {
+                "id": "pla2",
+                "text": "Phospholipase A2 releases arachidonic acid from membrane phospholipids"
+              },
+              {
+                "id": "cox",
+                "text": "Cyclooxygenase (COX) converts arachidonic acid to prostaglandin H2"
+              },
+              {
+                "id": "synthases",
+                "text": "Specific synthases convert prostaglandin H2 into prostaglandins and thromboxane A2"
+              }
+            ],
+            "explanation": "NSAIDs act at the second step: by inhibiting COX they reduce the production of prostaglandins and thromboxane.",
+            "clinicalApplication": "Because thromboxane A2 promotes platelet aggregation and prostaglandins protect the gastric lining, blocking COX explains both the bleeding and the gastrointestinal adverse effects of NSAIDs.",
+            "objectiveIds": [
+              "lo.pharm.nsaid.mechanism"
+            ]
           }
         ]
       }
@@ -1321,7 +1419,7 @@
     {
       "id": "lesson.research.statistical_vs_clinical",
       "type": "lesson",
-      "version": 1,
+      "version": 2,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -1334,7 +1432,7 @@
         "chapter": "Interpreting Results",
         "region": null,
         "title": "Statistical vs. Clinical Significance",
-        "estimatedMinutes": 5,
+        "estimatedMinutes": 6,
         "stage": "apply",
         "introduction": "A statistically significant result is not automatically a clinically important one. This lesson uses general appraisal principles and does not summarize any specific publication.",
         "objectives": [
@@ -1445,6 +1543,74 @@
             "clinicalApplication": "Integrate the size of the effect with clinical expertise and patient values before changing practice.",
             "objectiveIds": [
               "lo.ebp.clinical_significance"
+            ]
+          },
+          {
+            "id": "ex.ebp.cloze_definitions",
+            "kind": "cloze",
+            "prompt": "Complete the definitions.",
+            "text": "A p-value is the probability of results at least as extreme as those observed if the {{null}} hypothesis were true. The smallest change in an outcome that patients perceive as important is called the {{mcid}}.",
+            "partialCredit": true,
+            "blanks": [
+              {
+                "id": "null",
+                "display": "null",
+                "accepted": [
+                  "null"
+                ],
+                "ignoreWords": [
+                  "the",
+                  "hypothesis"
+                ],
+                "distractors": [
+                  {
+                    "forms": [
+                      "alternative",
+                      "alternate",
+                      "research"
+                    ],
+                    "feedback": "The p-value is calculated assuming the null hypothesis of no effect is true, not the alternative hypothesis."
+                  }
+                ]
+              },
+              {
+                "id": "mcid",
+                "display": "minimal clinically important difference",
+                "accepted": [
+                  "minimal clinically important difference",
+                  "minimum clinically important difference",
+                  "mcid",
+                  "minimal important difference",
+                  "mid"
+                ],
+                "ignoreWords": [
+                  "the",
+                  "a"
+                ],
+                "distractors": [
+                  {
+                    "forms": [
+                      "minimal detectable change",
+                      "minimum detectable change",
+                      "mdc"
+                    ],
+                    "feedback": "The minimal detectable change (MDC) is the smallest change larger than measurement error. It is not the same as the smallest change patients consider important."
+                  },
+                  {
+                    "forms": [
+                      "statistical significance",
+                      "statistically significant difference"
+                    ],
+                    "feedback": "Statistical significance concerns whether a result is likely beyond chance; it does not say whether the change matters to patients."
+                  }
+                ]
+              }
+            ],
+            "explanation": "A p-value assumes no true effect (the null hypothesis) and describes how surprising the data would be under that assumption. The MCID describes importance to patients, which a p-value cannot.",
+            "clinicalApplication": "When reading a trial, compare the size of the effect with the outcome's MCID rather than relying on the p-value alone.",
+            "objectiveIds": [
+              "lo.ebp.p_value",
+              "lo.ebp.mcid"
             ]
           }
         ]

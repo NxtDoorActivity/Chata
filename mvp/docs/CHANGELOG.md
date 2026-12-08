@@ -3,6 +3,8 @@
 ## Unreleased
 
 Added
+- Matching (tap or drag), sequencing (drag or move buttons) and fill-in-the-blank exercises, with per-pair, per-position and per-blank feedback and optional partial credit.
+- Demo exercises (unreviewed): lever-class matching, brachial plexus and prostaglandin-pathway sequencing, p-value and MCID fill in the blank. Demo package version 3.
 - Typed recall exercises (spec §17) with a deterministic rubric grader: synonyms and abbreviations, accent and punctuation folding, length-scaled typo tolerance with the correct spelling shown, multi-part answers with partial credit, and known-wrong answers that give targeted feedback and block hedging.
 - Demo recall exercises (unreviewed): four rotator cuff muscles, teres minor innervation, NSAID target enzyme. Demo package version 2.
 - Schema version 2: `score` column on exercise attempts.

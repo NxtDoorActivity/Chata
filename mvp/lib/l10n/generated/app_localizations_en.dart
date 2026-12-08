@@ -606,4 +606,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recallPartMissing => 'Missing';
+
+  @override
+  String get exerciseMatchInstruction =>
+      'Tap an answer, then tap the item it belongs to. You can also press and hold an answer to drag it.';
+
+  @override
+  String get exerciseSequenceInstruction =>
+      'Put the items in order. Drag them, or use the arrows.';
+
+  @override
+  String get exerciseClozeInstruction =>
+      'Type the missing words. Small spelling slips are accepted.';
+
+  @override
+  String get matchAnswersHeading => 'Answers';
+
+  @override
+  String get matchEmptySlot => 'Choose an answer below';
+
+  @override
+  String get matchPlaceHere => 'Tap to place the selected answer';
+
+  @override
+  String get matchCorrectMatches => 'Correct matches';
+
+  @override
+  String itemsCorrect(int earned, int total) {
+    return '$earned of $total correct';
+  }
+
+  @override
+  String itemsInPlace(int earned, int total) {
+    return '$earned of $total in place';
+  }
+
+  @override
+  String get sequenceMoveUp => 'Move up';
+
+  @override
+  String get sequenceMoveDown => 'Move down';
+
+  @override
+  String get sequenceCorrectOrder => 'Correct order';
+
+  @override
+  String clozeBlankLabel(int number) {
+    return 'Blank $number';
+  }
+
+  @override
+  String clozeExpected(int number, String answer) {
+    return 'Blank $number: $answer';
+  }
 }

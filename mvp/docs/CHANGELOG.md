@@ -3,6 +3,9 @@
 ## Unreleased
 
 Added
+- Typed recall exercises (spec §17) with a deterministic rubric grader: synonyms and abbreviations, accent and punctuation folding, length-scaled typo tolerance with the correct spelling shown, multi-part answers with partial credit, and known-wrong answers that give targeted feedback and block hedging.
+- Demo recall exercises (unreviewed): four rotator cuff muscles, teres minor innervation, NSAID target enzyme. Demo package version 2.
+- Schema version 2: `score` column on exercise attempts.
 - Source Serif 4 (Adobe 4.5.1, SIL OFL 1.1) bundled for headings and the logo placeholder, with its licence file.
 
 Changed

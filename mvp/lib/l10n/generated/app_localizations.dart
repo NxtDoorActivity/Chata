@@ -1091,6 +1091,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Store purchases are not connected in this development build.'**
   String get accessStoreNotConnected;
+
+  /// No description provided for @exerciseRecallInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer from memory. Small spelling slips are accepted.'**
+  String get exerciseRecallInstruction;
+
+  /// No description provided for @recallFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get recallFieldLabel;
+
+  /// No description provided for @feedbackPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly correct'**
+  String get feedbackPartial;
+
+  /// No description provided for @recallParts.
+  ///
+  /// In en, this message translates to:
+  /// **'{earned} of {total} parts'**
+  String recallParts(int earned, int total);
+
+  /// No description provided for @recallSpelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. Correct spelling: {term}'**
+  String recallSpelling(String term);
+
+  /// No description provided for @recallExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected answer'**
+  String get recallExpected;
+
+  /// No description provided for @recallAlsoAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Also accepted: {terms}'**
+  String recallAlsoAccepted(String terms);
+
+  /// No description provided for @recallHedged.
+  ///
+  /// In en, this message translates to:
+  /// **'A known incorrect answer was given as well, so this could not be credited.'**
+  String get recallHedged;
+
+  /// No description provided for @recallExtraPenalty.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect extra items reduce the score.'**
+  String get recallExtraPenalty;
+
+  /// No description provided for @recallPartFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get recallPartFound;
+
+  /// No description provided for @recallPartMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get recallPartMissing;
 }
 
 class _AppLocalizationsDelegate

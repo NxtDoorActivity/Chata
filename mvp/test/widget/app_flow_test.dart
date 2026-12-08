@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mvp_sports_medicine/features/entitlement/domain/entitlement.dart';
+import 'package:mvp_sports_medicine/features/learn/application/progress_repository.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
 
@@ -122,7 +123,7 @@ void main() {
     expect(find.text('In this lesson'), findsOneWidget);
     await tapText(tester, 'Begin');
 
-    expect(find.text('Exercise 1 of 4'), findsOneWidget);
+    expect(find.text('Exercise 1 of 6'), findsOneWidget);
     await tapText(tester, 'Infraspinatus');
     await tapText(tester, 'Check');
     expect(find.text('Not quite'), findsOneWidget);
@@ -135,7 +136,7 @@ void main() {
     expect(h.progress.attempts.single.objectiveIds, ['lo.anatomy.rc.actions']);
 
     await tapText(tester, 'Next');
-    expect(find.text('Exercise 2 of 4'), findsOneWidget);
+    expect(find.text('Exercise 2 of 6'), findsOneWidget);
     await tapText(tester, 'Suprascapular nerve');
     await tapText(tester, 'Check');
     expect(find.text('Correct'), findsWidgets);
@@ -144,6 +145,52 @@ void main() {
           .nextExerciseIndex,
       2,
     );
+  });
+
+  testWidgets('typed recall grades free text and records the score', (
+    tester,
+  ) async {
+    final h = Harness(profile: testProfile());
+    await h.progress.recordAttempt(
+      ExerciseAttempt(
+        exerciseId: 'ex.rc.subscapularis_insertion',
+        lessonId: 'lesson.anatomy.shoulder.rotator_cuff',
+        objectiveIds: const [],
+        correct: true,
+        answer: const [],
+        answeredAt: testNow,
+      ),
+      exerciseIndex: 3,
+      exerciseCount: 6,
+    );
+    await h.pump(tester);
+    await tapText(tester, 'Resume');
+
+    expect(find.text('Exercise 5 of 6'), findsOneWidget);
+    await tester.enterText(
+      find.byType(TextField),
+      'supraspinatis, infraspinatus, teres major',
+    );
+    await tester.pump();
+    await tapText(tester, 'Check');
+    expect(find.text('Partly correct · 2 of 4 parts'), findsOneWidget);
+    expect(find.text('Missing'), findsNWidgets(2));
+    expect(find.text('Incorrect extra items reduce the score.'), findsOne);
+    expect(find.text('Common misconception'), findsOneWidget);
+    final attempt = h.progress.attempts.last;
+    expect(attempt.exerciseId, 'ex.rc.recall_four_muscles');
+    expect(attempt.correct, isFalse);
+    expect(attempt.answer, ['supraspinatis, infraspinatus, teres major']);
+    expect(attempt.score, 0.25);
+
+    await tapText(tester, 'Next');
+    expect(find.text('Exercise 6 of 6'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'axilary');
+    await tester.pump();
+    await tapText(tester, 'Check');
+    expect(find.text('Correct'), findsWidgets);
+    expect(find.text('Accepted. Correct spelling: Axillary nerve'), findsOne);
+    expect(h.progress.attempts.last.score, 1);
   });
 
   testWidgets('clinical case intro shows presenting information only', (

@@ -10,7 +10,9 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../application/learn_providers.dart';
 import '../application/progress_repository.dart';
 import '../domain/curriculum.dart';
+import '../domain/recall_grading.dart';
 import 'choice_exercise_view.dart';
+import 'recall_exercise_view.dart';
 
 class LessonScreen extends ConsumerWidget {
   const LessonScreen({super.key, required this.lessonId});
@@ -85,7 +87,12 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
     });
   }
 
-  Future<void> _answered(Exercise e, Set<String> answer, bool correct) async {
+  Future<void> _answered(
+    Exercise e,
+    List<String> answer,
+    bool correct, {
+    double? score,
+  }) async {
     await ref
         .read(progressRepositoryProvider)
         .recordAttempt(
@@ -94,8 +101,9 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
             lessonId: lesson.id,
             objectiveIds: e.objectiveIds,
             correct: correct,
-            answer: answer.toList()..sort(),
+            answer: answer,
             answeredAt: ref.read(clockProvider)(),
+            score: score,
           ),
           exerciseIndex: _index,
           exerciseCount: lesson.exercises.length,
@@ -149,7 +157,20 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
                 key: ValueKey(e.id),
                 exercise: e,
                 isLast: _index + 1 == total,
-                onAnswered: (answer, correct) => _answered(e, answer, correct),
+                onAnswered: (answer, correct) =>
+                    _answered(e, answer.toList()..sort(), correct),
+                onNext: _next,
+              ),
+              final RecallExercise e => RecallExerciseView(
+                key: ValueKey(e.id),
+                exercise: e,
+                isLast: _index + 1 == total,
+                onAnswered: (answer, grade) => _answered(
+                  e,
+                  [answer],
+                  grade.outcome == RecallOutcome.correct,
+                  score: grade.score,
+                ),
                 onNext: _next,
               ),
             },

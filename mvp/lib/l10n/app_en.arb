@@ -269,5 +269,40 @@
   "accessExpiredBody": "Everything you have done is saved: progress, bookmarks, notes and exam results.",
   "accessUnlock": "Unlock lifetime access",
   "accessOneTime": "One-time purchase. No subscriptions.",
-  "accessStoreNotConnected": "Store purchases are not connected in this development build."
+  "accessStoreNotConnected": "Store purchases are not connected in this development build.",
+  "exerciseRecallInstruction": "Answer from memory. Small spelling slips are accepted.",
+  "recallFieldLabel": "Your answer",
+  "feedbackPartial": "Partly correct",
+  "recallParts": "{earned} of {total} parts",
+  "@recallParts": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recallSpelling": "Accepted. Correct spelling: {term}",
+  "@recallSpelling": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "recallExpected": "Expected answer",
+  "recallAlsoAccepted": "Also accepted: {terms}",
+  "@recallAlsoAccepted": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      }
+    }
+  },
+  "recallHedged": "A known incorrect answer was given as well, so this could not be credited.",
+  "recallExtraPenalty": "Incorrect extra items reduce the score.",
+  "recallPartFound": "Correct",
+  "recallPartMissing": "Missing"
 }

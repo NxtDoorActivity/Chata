@@ -1,6 +1,6 @@
 {
   "packageId": "demo.core",
-  "version": 1,
+  "version": 2,
   "channel": "demo",
   "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Not professionally reviewed. Must not ship in production builds.",
   "items": [
@@ -665,7 +665,7 @@
     {
       "id": "lesson.anatomy.shoulder.rotator_cuff",
       "type": "lesson",
-      "version": 1,
+      "version": 2,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -678,10 +678,14 @@
         "chapter": "Shoulder Complex",
         "region": "shoulder",
         "title": "The Rotator Cuff",
-        "estimatedMinutes": 6,
+        "estimatedMinutes": 8,
         "stage": "recognize",
         "introduction": "Four muscles form the rotator cuff: supraspinatus, infraspinatus, teres minor and subscapularis. Together they compress the humeral head into the glenoid fossa and contribute to shoulder rotation and abduction.",
         "objectives": [
+          {
+            "id": "lo.anatomy.rc.identify",
+            "text": "Name the four rotator cuff muscles."
+          },
           {
             "id": "lo.anatomy.rc.actions",
             "text": "Identify the primary actions of each rotator cuff muscle."
@@ -835,6 +839,131 @@
             "clinicalApplication": "Palpation near the lesser tubercle is relevant when anterior shoulder pain may involve subscapularis.",
             "objectiveIds": [
               "lo.anatomy.rc.attachments"
+            ]
+          },
+          {
+            "id": "ex.rc.recall_four_muscles",
+            "kind": "typedRecall",
+            "prompt": "Name the four rotator cuff muscles.",
+            "rubric": {
+              "id": "rubric.rc.four_muscles",
+              "partialCredit": true,
+              "ignoreWords": [
+                "the",
+                "and",
+                "or",
+                "muscle",
+                "muscles",
+                "m"
+              ],
+              "components": [
+                {
+                  "id": "supraspinatus",
+                  "display": "Supraspinatus",
+                  "accepted": [
+                    "supraspinatus"
+                  ]
+                },
+                {
+                  "id": "infraspinatus",
+                  "display": "Infraspinatus",
+                  "accepted": [
+                    "infraspinatus"
+                  ]
+                },
+                {
+                  "id": "teres_minor",
+                  "display": "Teres minor",
+                  "accepted": [
+                    "teres minor"
+                  ]
+                },
+                {
+                  "id": "subscapularis",
+                  "display": "Subscapularis",
+                  "accepted": [
+                    "subscapularis"
+                  ]
+                }
+              ],
+              "distractors": [
+                {
+                  "forms": [
+                    "teres major"
+                  ],
+                  "feedback": "Teres major attaches near the rotator cuff but is not part of it; it internally rotates and adducts the shoulder."
+                },
+                {
+                  "forms": [
+                    "deltoid"
+                  ],
+                  "feedback": "The deltoid is the prime mover of shoulder abduction but is not a rotator cuff muscle."
+                }
+              ]
+            },
+            "explanation": "The rotator cuff is supraspinatus, infraspinatus, teres minor and subscapularis, often remembered as SITS.",
+            "clinicalApplication": "Together the four muscles compress the humeral head into the glenoid, so weakness in any of them can alter shoulder mechanics.",
+            "objectiveIds": [
+              "lo.anatomy.rc.identify"
+            ]
+          },
+          {
+            "id": "ex.rc.recall_teres_minor_nerve",
+            "kind": "typedRecall",
+            "prompt": "Which nerve innervates the teres minor?",
+            "rubric": {
+              "id": "rubric.rc.teres_minor_nerve",
+              "ignoreWords": [
+                "the",
+                "nerve",
+                "n"
+              ],
+              "components": [
+                {
+                  "id": "axillary",
+                  "display": "Axillary nerve",
+                  "accepted": [
+                    "axillary nerve",
+                    "axillary",
+                    "circumflex nerve"
+                  ]
+                }
+              ],
+              "distractors": [
+                {
+                  "forms": [
+                    "suprascapular nerve",
+                    "suprascapular"
+                  ],
+                  "feedback": "The suprascapular nerve supplies supraspinatus and infraspinatus, not teres minor."
+                },
+                {
+                  "forms": [
+                    "upper subscapular nerve",
+                    "upper subscapular"
+                  ],
+                  "feedback": "The upper subscapular nerve supplies subscapularis."
+                },
+                {
+                  "forms": [
+                    "lower subscapular nerve",
+                    "lower subscapular"
+                  ],
+                  "feedback": "The lower subscapular nerve supplies subscapularis and teres major, not teres minor."
+                },
+                {
+                  "forms": [
+                    "radial nerve",
+                    "radial"
+                  ],
+                  "feedback": "The radial nerve, the other terminal branch of the posterior cord, supplies the posterior arm and forearm, not the rotator cuff."
+                }
+              ]
+            },
+            "explanation": "Teres minor is supplied by the axillary nerve (C5–C6), which also supplies the deltoid. Supraspinatus and infraspinatus are supplied by the suprascapular nerve, and subscapularis by the upper and lower subscapular nerves.",
+            "clinicalApplication": "The axillary nerve can be injured with anterior shoulder dislocation or a surgical neck fracture of the humerus; check deltoid function and sensation over the lateral shoulder.",
+            "objectiveIds": [
+              "lo.anatomy.rc.innervation"
             ]
           }
         ]
@@ -995,7 +1124,7 @@
     {
       "id": "lesson.pharmacology.nsaids",
       "type": "lesson",
-      "version": 1,
+      "version": 2,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -1008,7 +1137,7 @@
         "chapter": "NSAIDs and Acetaminophen",
         "region": null,
         "title": "NSAIDs: Mechanism and Adverse Effects",
-        "estimatedMinutes": 7,
+        "estimatedMinutes": 8,
         "stage": "recall",
         "introduction": "Non-steroidal anti-inflammatory drugs (NSAIDs) are widely used by athletes and patients. Clinicians should understand how they work, their adverse effects and how they differ from acetaminophen, while staying within their professional scope regarding medication advice.",
         "objectives": [
@@ -1126,6 +1255,64 @@
             "clinicalApplication": "Excessive acetaminophen intake can cause liver injury, so total daily intake from all products matters.",
             "objectiveIds": [
               "lo.pharm.acetaminophen"
+            ]
+          },
+          {
+            "id": "ex.nsaid.recall_enzyme",
+            "kind": "typedRecall",
+            "prompt": "Which enzyme do NSAIDs inhibit to reduce prostaglandin synthesis?",
+            "rubric": {
+              "id": "rubric.nsaid.enzyme",
+              "ignoreWords": [
+                "the",
+                "enzyme",
+                "enzymes",
+                "inhibit",
+                "inhibition",
+                "of"
+              ],
+              "components": [
+                {
+                  "id": "cox",
+                  "display": "Cyclooxygenase (COX)",
+                  "accepted": [
+                    "cyclooxygenase",
+                    "cyclo oxygenase",
+                    "cox",
+                    "cox 1",
+                    "cox 2",
+                    "cox1",
+                    "cox2"
+                  ]
+                }
+              ],
+              "distractors": [
+                {
+                  "forms": [
+                    "lipoxygenase",
+                    "lox"
+                  ],
+                  "feedback": "Lipoxygenase produces leukotrienes; it is not the primary target of NSAIDs."
+                },
+                {
+                  "forms": [
+                    "phospholipase a2",
+                    "phospholipase"
+                  ],
+                  "feedback": "Phospholipase A2 is inhibited indirectly by corticosteroids, not by NSAIDs."
+                },
+                {
+                  "forms": [
+                    "acetylcholinesterase"
+                  ],
+                  "feedback": "Acetylcholinesterase inhibitors are a different drug class and do not affect prostaglandin synthesis."
+                }
+              ]
+            },
+            "explanation": "NSAIDs inhibit cyclooxygenase (COX-1 and/or COX-2), the enzyme that converts arachidonic acid into prostaglandins.",
+            "clinicalApplication": "Selective COX-2 inhibitors were developed to reduce gastrointestinal adverse effects, but they still carry cardiovascular and renal risks.",
+            "objectiveIds": [
+              "lo.pharm.nsaid.mechanism"
             ]
           }
         ]

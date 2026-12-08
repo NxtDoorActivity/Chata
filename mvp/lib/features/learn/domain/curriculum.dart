@@ -1,4 +1,5 @@
 import '../../content/domain/content.dart';
+import 'recall_grading.dart';
 
 enum Profession {
   athleticTraining('athletic_training'),
@@ -94,6 +95,16 @@ sealed class Exercise {
         clinicalApplication: j['clinicalApplication'] as String?,
         objectiveIds: [for (final o in j['objectiveIds'] as List) o as String],
       ),
+      'typedRecall' => RecallExercise(
+        id: j['id'] as String,
+        prompt: j['prompt'] as String,
+        rubric: AnswerRubric.fromJson(
+          (j['rubric'] as Map).cast<String, dynamic>(),
+        ),
+        explanation: j['explanation'] as String,
+        clinicalApplication: j['clinicalApplication'] as String?,
+        objectiveIds: [for (final o in j['objectiveIds'] as List) o as String],
+      ),
       _ => throw FormatException('Unsupported exercise kind: $kind'),
     };
   }
@@ -103,6 +114,23 @@ sealed class Exercise {
   final String explanation;
   final String? clinicalApplication;
   final List<String> objectiveIds;
+}
+
+/// Free recall without answer choices (spec §17). The same rubric grades
+/// typed answers and, later, speech transcripts, with equal weight.
+class RecallExercise extends Exercise {
+  const RecallExercise({
+    required super.id,
+    required super.prompt,
+    required super.explanation,
+    required super.clinicalApplication,
+    required super.objectiveIds,
+    required this.rubric,
+  });
+
+  final AnswerRubric rubric;
+
+  RecallGrade grade(String answer) => RecallGrader.grade(rubric, answer);
 }
 
 class ChoiceExercise extends Exercise {

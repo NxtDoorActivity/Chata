@@ -40,6 +40,8 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 
 **D-012 Logo placeholder kept.** The owner chose to keep the text placeholder (`MvpWordmark`, now set in Source Serif 4) until the approved logo file is supplied.
 
+**D-013 Typed recall grading.** Typed answers are graded by a deterministic local rubric (no AI), so results are reproducible and testable. The answer is normalised and split into words; each answer part and each known-wrong answer is compared against word windows by edit distance, and the closest match wins, with known-wrong answers winning ties, so "teres major" never earns credit for "teres minor". Spelling slips within the length-scaled tolerance are credited and the correct spelling is shown (spec §17: grade knowledge, not spelling). Listing a known-wrong answer next to the right one is not credited. Limitation: word splitting relies on spaces, so Japanese and Chinese answers need a tokeniser before rubrics in those locales are written.
+
 ## Open questions
 
 | ID | Question | Recommendation |

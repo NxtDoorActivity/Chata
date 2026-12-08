@@ -20,4 +20,5 @@ Milestones follow the ten phases of spec §35. Each milestone ends with format, 
 1. Add the approved logo (SVG) and dashboard renders to `assets/brand/` and match the dashboard to them.
 2. Decide whether to bundle a body font (Q-05); Source Serif 4 is done.
 3. Run on an iOS simulator and Android emulator; record startup time against a target (§37).
-4. Begin milestone 3 in parallel: typed recall grading engine (pure Dart, fully unit-testable).
+4. ~~Begin milestone 3 in parallel: typed recall grading engine~~ Done: grader, recall exercise view, three demo rubrics, score stored per attempt (schema v2).
+5. Next in milestone 3: matching, sequencing and fill-in-the-blank exercises reusing the rubric matcher; voice recall on top of the same grader.

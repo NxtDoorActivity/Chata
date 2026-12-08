@@ -35,6 +35,7 @@ class ExerciseAttempt {
     required this.correct,
     required this.answer,
     required this.answeredAt,
+    this.score,
   });
 
   final String exerciseId;
@@ -43,6 +44,9 @@ class ExerciseAttempt {
   final bool correct;
   final List<String> answer;
   final DateTime answeredAt;
+
+  /// Partial-credit score (0–1) where the exercise awards one.
+  final double? score;
 }
 
 /// Personal learning records. Attempts are kept per learning objective so
@@ -101,6 +105,7 @@ class SqfliteProgressRepository implements ProgressRepository {
         'correct': a.correct ? 1 : 0,
         'answer': jsonEncode(a.answer),
         'answered_at': now,
+        'score': a.score,
       });
       final existing = await txn.query(
         'user_lesson_progress',

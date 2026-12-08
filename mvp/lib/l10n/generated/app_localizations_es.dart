@@ -566,6 +566,47 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get accessStoreNotConnected =>
       'Store purchases are not connected in this development build.';
+
+  @override
+  String get exerciseRecallInstruction =>
+      'Answer from memory. Small spelling slips are accepted.';
+
+  @override
+  String get recallFieldLabel => 'Your answer';
+
+  @override
+  String get feedbackPartial => 'Partly correct';
+
+  @override
+  String recallParts(int earned, int total) {
+    return '$earned of $total parts';
+  }
+
+  @override
+  String recallSpelling(String term) {
+    return 'Accepted. Correct spelling: $term';
+  }
+
+  @override
+  String get recallExpected => 'Expected answer';
+
+  @override
+  String recallAlsoAccepted(String terms) {
+    return 'Also accepted: $terms';
+  }
+
+  @override
+  String get recallHedged =>
+      'A known incorrect answer was given as well, so this could not be credited.';
+
+  @override
+  String get recallExtraPenalty => 'Incorrect extra items reduce the score.';
+
+  @override
+  String get recallPartFound => 'Correct';
+
+  @override
+  String get recallPartMissing => 'Missing';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).

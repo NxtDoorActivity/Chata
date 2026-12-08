@@ -133,7 +133,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "es": [
@@ -270,7 +281,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "es_ES": [
@@ -407,7 +429,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "fr": [
@@ -544,7 +577,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "it": [
@@ -681,7 +725,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "ja": [
@@ -818,7 +873,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "pt": [
@@ -955,7 +1021,18 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ],
 
   "zh": [
@@ -1092,6 +1169,17 @@
     "accessExpiredBody",
     "accessUnlock",
     "accessOneTime",
-    "accessStoreNotConnected"
+    "accessStoreNotConnected",
+    "exerciseRecallInstruction",
+    "recallFieldLabel",
+    "feedbackPartial",
+    "recallParts",
+    "recallSpelling",
+    "recallExpected",
+    "recallAlsoAccepted",
+    "recallHedged",
+    "recallExtraPenalty",
+    "recallPartFound",
+    "recallPartMissing"
   ]
 }

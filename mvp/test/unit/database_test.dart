@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mvp_sports_medicine/core/database/app_database.dart';
 import 'package:mvp_sports_medicine/core/database/migrations.dart';
@@ -8,6 +10,7 @@ import 'package:mvp_sports_medicine/features/learn/application/progress_reposito
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
+import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../support/harness.dart';
@@ -49,6 +52,43 @@ void main() {
     }
   });
 
+  test('a version 1 database upgrades and keeps its attempts', () async {
+    final dir = await Directory.systemTemp.createTemp('mvp_db');
+    addTearDown(() => dir.delete(recursive: true));
+    final path = p.join(dir.path, 'v1.db');
+    final v1 = await databaseFactoryFfi.openDatabase(
+      path,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: (db, _) async {
+          for (final sql in migrations[1]!) {
+            await db.execute(sql);
+          }
+        },
+      ),
+    );
+    final columns = (await v1.rawQuery(
+      'PRAGMA table_info(user_exercise_attempt)',
+    )).map((r) => r['name'] as String).toList();
+    final row = {
+      for (final c in columns)
+        if (c != 'id') c: c == 'correct' ? 1 : 'x',
+    };
+    await v1.insert('user_exercise_attempt', row);
+    await v1.close();
+
+    final upgraded = await AppDatabase.open(
+      factory: databaseFactoryFfi,
+      path: path,
+    );
+    addTearDown(upgraded.close);
+    expect(await upgraded.db.getVersion(), schemaVersion);
+    final rows = await upgraded.db.query('user_exercise_attempt');
+    expect(rows, hasLength(1));
+    expect(rows.single.containsKey('score'), isTrue);
+    expect(rows.single['score'], isNull);
+  });
+
   test('profile round-trips', () async {
     final repo = SqfliteProfileRepository(db, () => testNow);
     expect(await repo.load(), isNull);
@@ -79,7 +119,7 @@ void main() {
     final installed = await repo.importPackage(
       ContentPackage(
         id: 'demo.core',
-        version: 2,
+        version: pkg.version + 1,
         channel: 'demo',
         items: pkg.items,
       ),
@@ -91,7 +131,7 @@ void main() {
       await repo.importPackage(
         ContentPackage(
           id: 'demo.core',
-          version: 2,
+          version: pkg.version + 1,
           channel: 'demo',
           items: pkg.items,
         ),

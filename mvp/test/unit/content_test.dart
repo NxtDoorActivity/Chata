@@ -3,6 +3,7 @@ import 'package:mvp_sports_medicine/features/content/data/content_repository.dar
 import 'package:mvp_sports_medicine/features/content/domain/content.dart';
 import 'package:mvp_sports_medicine/features/exams/domain/exam_blueprint.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
+import 'package:mvp_sports_medicine/features/learn/domain/recall_grading.dart';
 
 import '../support/harness.dart';
 
@@ -88,7 +89,7 @@ void main() {
       expect(lessons, isNotEmpty);
       for (final l in lessons) {
         final objectiveIds = l.objectives.map((o) => o.id).toSet();
-        for (final e in l.exercises.cast<ChoiceExercise>()) {
+        for (final e in l.exercises.whereType<ChoiceExercise>()) {
           final optionIds = e.options.map((o) => o.id).toSet();
           expect(e.correctOptionIds, isNotEmpty, reason: e.id);
           expect(
@@ -117,6 +118,65 @@ void main() {
         }
       }
     });
+
+    test(
+      'recall rubrics accept their answers and reject their distractors',
+      () {
+        final recalls = [
+          for (final i in pkg.items.where((i) => i.type == 'lesson'))
+            for (final e in Lesson.fromContent(i).exercises)
+              if (e is RecallExercise) (Lesson.fromContent(i), e),
+        ];
+        expect(recalls, isNotEmpty);
+        for (final (lesson, e) in recalls) {
+          final r = e.rubric;
+          final objectiveIds = lesson.objectives.map((o) => o.id).toSet();
+          expect(
+            objectiveIds.containsAll(e.objectiveIds),
+            isTrue,
+            reason: e.id,
+          );
+          expect(r.components, isNotEmpty, reason: e.id);
+
+          // Every accepted form earns the part it belongs to.
+          for (final c in r.components) {
+            expect(c.accepted, isNotEmpty, reason: '${e.id}/${c.id}');
+            for (final form in [c.display, ...c.accepted]) {
+              final g = RecallGrader.grade(r, form);
+              final part = g.components.firstWhere(
+                (x) => x.component.id == c.id,
+              );
+              expect(part.credited, isTrue, reason: '${e.id}: "$form"');
+            }
+          }
+          // The full answer is fully correct.
+          final full = r.components.map((c) => c.display).join(', ');
+          expect(
+            RecallGrader.grade(r, full).outcome,
+            RecallOutcome.correct,
+            reason: '${e.id}: "$full"',
+          );
+          // No distractor earns anything, and none collides with an accepted form.
+          final accepted = {
+            for (final c in r.components)
+              for (final a in c.accepted) RecallGrader.normalize(a),
+          };
+          for (final d in r.distractors) {
+            expect(d.feedback, isNotEmpty, reason: e.id);
+            for (final form in d.forms) {
+              expect(
+                accepted.contains(RecallGrader.normalize(form)),
+                isFalse,
+                reason: '${e.id}: "$form" is both right and wrong',
+              );
+              final g = RecallGrader.grade(r, form);
+              expect(g.score, 0, reason: '${e.id}: distractor "$form"');
+              expect(g.distractorsHit, isNotEmpty, reason: '${e.id}: "$form"');
+            }
+          }
+        }
+      },
+    );
 
     test('the case introduction does not carry a diagnosis or findings', () {
       final c = pkg.items.firstWhere((i) => i.type == 'clinicalCaseIntro');

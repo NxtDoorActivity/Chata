@@ -29,6 +29,10 @@ Bundled packages: `assets/content/demo/demo_content_v1.json` (all `demo_unreview
 
 Exercise (`kind: multipleChoice | multipleSelect`): `id`, `prompt`, `options[] {id, text}`, `correctOptionIds[]`, `explanation`, `misconceptions {optionId: text}` (wrong options only), `clinicalApplication`, `objectiveIds[]` (must exist in the lesson). Validity is checked in `test/unit/content_test.dart`.
 
+Exercise (`kind: typedRecall`): `id`, `prompt`, `rubric` (an `answerRubric`, below), `explanation`, `misconceptions` (unused; distractor feedback lives in the rubric), `clinicalApplication`, `objectiveIds[]`.
+
+`answerRubric`: `id`, `components[] {id, display, accepted[], weight (default 1)}`, `distractors[] {forms[], feedback}`, `ignoreWords[]`, `partialCredit` (default false). Accepted forms list synonyms and abbreviations; matching ignores case, accents, punctuation and the ignore words, and tolerates 0 edits for terms of up to 4 letters, 1 up to 8 and 2 beyond. A distractor beats an equally close accepted form. With one component, naming a distractor as well scores 0 (hedging); with several, each distractor named subtracts one component's share. Without `partialCredit` anything below full marks scores 0. The content test checks that every accepted form and display credits its component and that no distractor collides with an accepted form.
+
 ### `clinicalCaseIntro`
 Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimatedMinutes`, `professions`, `patient {label, ageYears, activity, setting}`, `chiefComplaint`, `introduction`. Must contain no diagnosis or findings (tested).
 
@@ -42,8 +46,7 @@ Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimate
 
 | Type | Key fields | Milestone |
 |---|---|---|
-| `exercise.*` (matching, dragDrop, sequence, cloze, typedRecall, voiceRecall, hotspot) | `answerRubric` id | 3 |
-| `answerRubric` | accepted answers, synonyms, abbreviations, components with weights, partial-credit rules, locale | 3 |
+| `exercise.*` (matching, dragDrop, sequence, cloze, voiceRecall, hotspot) | `answerRubric` (voice recall reuses the typed recall grader) | 3 |
 | `anatomyAsset` | vector file, view (anterior…), layer (superficial/deep), region | 3 |
 | `anatomyStructure` | stable id (e.g. `struct.shoulder.ac_joint`), names per locale, origin, insertion, action, innervation, relations | 3 |
 | `anatomyHotspot` | structure id, asset id, polygon/path | 3 |

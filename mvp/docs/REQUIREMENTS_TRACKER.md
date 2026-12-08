@@ -4,7 +4,7 @@ Statuses: **Not started** · **In progress** · **Implemented** · **Tested** ·
 
 "Tested" means automated tests cover the behaviour in this repository. Nothing is **Production ready**: no clinical, translation, accessibility or security review has taken place, and the app has not run on a physical iOS or Android device. Paths are relative to `mvp/`.
 
-Last updated: milestone 1 (foundation), 2026-12-08.
+Last updated: typed recall (milestone 3, started early), 2026-12-08.
 
 ## Internal prototype items (spec §34)
 
@@ -22,7 +22,7 @@ Last updated: milestone 1 (foundation), 2026-12-08.
 | 10 | Drag-and-drop exercises | Not started | — | — | Milestone 3 | — |
 | 11 | Interactive anatomical hotspots | Not started | — | — | Milestone 3; needs original vector art | Anatomical review |
 | 12 | Voice recall | Not started | — | — | Milestone 3; speech package to be chosen (DECISIONS Q-03) | — |
-| 13 | Typed recall | Not started | — | — | Milestone 3 | Answer dictionary review |
+| 13 | Typed recall | Tested | `lib/features/learn/domain/recall_grading.dart`, `lib/features/learn/presentation/recall_exercise_view.dart` | `test/unit/recall_grading_test.dart`, `test/unit/content_test.dart`, `test/widget/app_flow_test.dart` | Deterministic rubric grading: accent and punctuation folding, synonyms and abbreviations, typo tolerance scaled by term length (spelling shown, not penalised), multi-part answers with optional partial credit, known-wrong answers that block hedging. Three demo rubrics only. Whitespace tokenisation does not suit Japanese or Chinese answers (DECISIONS D-013) | Answer dictionaries and distractor lists need clinical review |
 | 14 | Clinical simulator engine | Not started | `docs/CLINICAL_SIMULATOR.md` (design) | — | Milestone 4 | Rubric review |
 | 15 | Simulated patient communication | Not started | — | — | Milestone 4 | — |
 | 16 | Observation and palpation | Not started | `FindingKind` tokens only (`lib/core/theme/mvp_tokens.dart`) | `theme_contrast_test.dart` | Finding colours + icons defined and contrast-tested | — |

@@ -30,6 +30,7 @@ class ExamSpec {
     required this.formatId,
     required this.questionCount,
     this.domainIds = const [],
+    this.subjectIds = const [],
     this.timeLimitSeconds,
     this.testletsOnly = false,
   });
@@ -40,6 +41,7 @@ class ExamSpec {
     formatId: j['formatId'] as String,
     questionCount: j['questionCount'] as int,
     domainIds: [...?(j['domainIds'] as List?)?.cast<String>()],
+    subjectIds: [...?(j['subjectIds'] as List?)?.cast<String>()],
     timeLimitSeconds: j['timeLimitSeconds'] as int?,
     testletsOnly: j['testletsOnly'] as bool? ?? false,
   );
@@ -51,6 +53,10 @@ class ExamSpec {
 
   /// Empty means every domain.
   final List<String> domainIds;
+
+  /// Empty means every subject. A testlet qualifies if any of its
+  /// questions is in one of these subjects, and is then asked whole.
+  final List<String> subjectIds;
 
   /// Null means untimed.
   final int? timeLimitSeconds;
@@ -64,6 +70,7 @@ class ExamSpec {
     'formatId': formatId,
     'questionCount': questionCount,
     if (domainIds.isNotEmpty) 'domainIds': domainIds,
+    if (subjectIds.isNotEmpty) 'subjectIds': subjectIds,
     'timeLimitSeconds': ?timeLimitSeconds,
     if (testletsOnly) 'testletsOnly': true,
   };
@@ -109,7 +116,10 @@ abstract final class ExamAssembler {
     ];
     return [
       for (final u in units)
-        if (spec.domainIds.isEmpty || spec.domainIds.contains(u.domainId)) u,
+        if ((spec.domainIds.isEmpty || spec.domainIds.contains(u.domainId)) &&
+            (spec.subjectIds.isEmpty ||
+                u.questions.any((q) => spec.subjectIds.contains(q.subjectId))))
+          u,
     ];
   }
 

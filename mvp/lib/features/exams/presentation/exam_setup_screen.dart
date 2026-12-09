@@ -6,6 +6,7 @@ import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/exam_providers.dart';
 import '../domain/exam_blueprint.dart';
+import '../domain/exam_question.dart';
 import '../domain/exam_session.dart';
 import 'exam_labels.dart';
 import 'exams_screen.dart';
@@ -27,6 +28,7 @@ class ExamSetupScreen extends ConsumerStatefulWidget {
 class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
   String? _format;
   final _domains = <String>{};
+  final _subjects = <String>{};
   int _customCount = 10;
   var _mode = ExamMode.study;
   var _timed = false;
@@ -54,10 +56,24 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
       formatId: f.id,
       questionCount: count,
       domainIds: f.singleDomain || f.custom ? _domains.toList() : const [],
+      subjectIds: f.custom ? _subjects.toList() : const [],
       timeLimitSeconds: _timed ? _limit(b, f, count) : null,
       testletsOnly: f.testletsOnly,
     );
   }
+
+  /// Subjects that have questions for this blueprint, by name.
+  List<(String, String)> _subjectChoices(
+    ExamBlueprint b,
+    Map<String, ExamQuestion> bank,
+    ExamLabels labels,
+  ) => [
+    for (final id in {
+      for (final q in bank.values)
+        if (q.blueprintId == b.id) q.subjectId,
+    })
+      (id, labels.subject(id)),
+  ]..sort((a, b) => a.$2.compareTo(b.$2));
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +81,7 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
     final b = ref.watch(examBlueprintProvider).value;
     final bank = ref.watch(examBankProvider).value;
     final testlets = ref.watch(examTestletsProvider).value;
+    final labels = ref.watch(examLabelsProvider).value;
     if (b == null || bank == null || testlets == null) {
       return Scaffold(
         appBar: AppBar(),
@@ -154,6 +171,28 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
                     ),
                     title: Text(domainLabel(b, d.id)),
                   ),
+            ],
+            if (f.custom && labels != null) ...[
+              SectionHeader(l.examsChooseSubjects),
+              Text(
+                l.examsSubjectsHelp,
+                style: TextStyle(color: t.textSecondary),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (id, name) in _subjectChoices(b, bank, labels))
+                    FilterChip(
+                      label: Text(name),
+                      selected: _subjects.contains(id),
+                      onSelected: (v) => setState(
+                        () => v ? _subjects.add(id) : _subjects.remove(id),
+                      ),
+                    ),
+                ],
+              ),
             ],
             if (f.custom) ...[
               SectionHeader(l.examsQuestionCount),

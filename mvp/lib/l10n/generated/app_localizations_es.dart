@@ -1496,7 +1496,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String examsShortfall(int available, int requested) {
-    return 'The demo bank has $available questions for this choice, so this exam will have $available instead of $requested.';
+    String _temp0 = intl.Intl.pluralLogic(
+      available,
+      locale: localeName,
+      other: '$available questions',
+      one: '1 question',
+    );
+    return 'The demo bank has $_temp0 for this choice, so this exam will have $available instead of $requested.';
   }
 
   @override
@@ -1808,6 +1814,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get examsTestletRounding =>
       'Scenarios are kept whole, so the exam can have a few questions fewer than chosen.';
+
+  @override
+  String get examsChooseSubjects => 'Subjects';
+
+  @override
+  String get examsSubjectsHelp =>
+      'Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).

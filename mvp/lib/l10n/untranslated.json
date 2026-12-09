@@ -474,7 +474,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "es": [
@@ -952,7 +954,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "es_ES": [
@@ -1430,7 +1434,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "fr": [
@@ -1908,7 +1914,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "it": [
@@ -2386,7 +2394,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "ja": [
@@ -2864,7 +2874,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "pt": [
@@ -3342,7 +3354,9 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ],
 
   "zh": [
@@ -3820,6 +3834,8 @@
     "examsScenario",
     "examsScenarioPart",
     "examsByTestlet",
-    "examsTestletRounding"
+    "examsTestletRounding",
+    "examsChooseSubjects",
+    "examsSubjectsHelp"
   ]
 }

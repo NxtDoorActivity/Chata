@@ -798,7 +798,7 @@
     }
   },
   "examsStart": "Start",
-  "examsShortfall": "The demo bank has {available} questions for this choice, so this exam will have {available} instead of {requested}.",
+  "examsShortfall": "The demo bank has {available, plural, =1{1 question} other{{available} questions}} for this choice, so this exam will have {available} instead of {requested}.",
   "@examsShortfall": {
     "placeholders": {
       "available": {
@@ -1051,5 +1051,7 @@
     }
   },
   "examsByTestlet": "By clinical scenario",
-  "examsTestletRounding": "Scenarios are kept whole, so the exam can have a few questions fewer than chosen."
+  "examsTestletRounding": "Scenarios are kept whole, so the exam can have a few questions fewer than chosen.",
+  "examsChooseSubjects": "Subjects",
+  "examsSubjectsHelp": "Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject."
 }

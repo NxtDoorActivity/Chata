@@ -269,4 +269,27 @@ void main() {
     final s = (await h.exams.active('blueprint.boc'))!;
     expect(s.spec.testletsOnly, true);
   });
+
+  testWidgets('a custom exam can be limited to chosen subjects', (
+    tester,
+  ) async {
+    final h = await openExams(tester);
+    await tapText(tester, 'New practice exam');
+    await tapText(tester, 'Custom');
+    await reveal(tester, 'Pharmacology');
+    final chip = find.widgetWithText(FilterChip, 'Pharmacology');
+    await tester.ensureVisible(chip);
+    await settle(tester);
+    await tester.tap(chip);
+    await settle(tester);
+    await reveal(tester, 'Start');
+    expect(
+      find.textContaining('has 1 question for this choice'),
+      findsOneWidget,
+    );
+    await tapText(tester, 'Start');
+    final s = (await h.exams.active('blueprint.boc'))!;
+    expect(s.spec.subjectIds, ['pharmacology']);
+    expect(s.questionIds, ['examq.boc.demo.019']);
+  });
 }

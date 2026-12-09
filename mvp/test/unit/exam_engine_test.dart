@@ -333,6 +333,53 @@ void main() {
       expect(domainOnly.questionIds, isNot(contains('examq.boc.demo.029')));
     });
 
+    test('a custom exam can be limited to subjects', () {
+      final s = withTestlets(
+        const ExamSpec(
+          kind: ExamKind.practice,
+          mode: ExamMode.exam,
+          formatId: 'custom',
+          questionCount: 20,
+          subjectIds: ['pharmacology', 'therapeutic_modalities'],
+        ),
+      );
+      expect(s.questionIds.map((id) => byId[id]!.subjectId).toSet(), {
+        'pharmacology',
+        'therapeutic_modalities',
+      });
+      expect(s.questionIds, hasLength(3));
+      expect(s.shortfall, 17);
+    });
+
+    test('a subject brings its whole scenario, combined with domains', () {
+      final s = withTestlets(
+        const ExamSpec(
+          kind: ExamKind.practice,
+          mode: ExamMode.exam,
+          formatId: 'custom',
+          questionCount: 20,
+          subjectIds: ['healthcare_administration'],
+          domainIds: ['boc.d3'],
+        ),
+      );
+      expect(
+        s.questionIds,
+        testlets['examtestlet.boc.demo.heat_collapse']!.questionIds,
+      );
+      expect(
+        ExamSpec.fromJson(
+          const ExamSpec(
+            kind: ExamKind.practice,
+            mode: ExamMode.exam,
+            formatId: 'custom',
+            questionCount: 5,
+            subjectIds: ['pharmacology'],
+          ).toJson(),
+        ).subjectIds,
+        ['pharmacology'],
+      );
+    });
+
     test('a testlet missing a question is left out', () {
       final partial = [
         for (final q in bank)

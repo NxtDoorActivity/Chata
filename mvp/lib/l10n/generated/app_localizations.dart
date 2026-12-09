@@ -2661,7 +2661,7 @@ abstract class AppLocalizations {
   /// No description provided for @examsShortfall.
   ///
   /// In en, this message translates to:
-  /// **'The demo bank has {available} questions for this choice, so this exam will have {available} instead of {requested}.'**
+  /// **'The demo bank has {available, plural, =1{1 question} other{{available} questions}} for this choice, so this exam will have {available} instead of {requested}.'**
   String examsShortfall(int available, int requested);
 
   /// No description provided for @examsNoQuestions.
@@ -3137,6 +3137,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scenarios are kept whole, so the exam can have a few questions fewer than chosen.'**
   String get examsTestletRounding;
+
+  /// No description provided for @examsChooseSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get examsChooseSubjects;
+
+  /// No description provided for @examsSubjectsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject.'**
+  String get examsSubjectsHelp;
 }
 
 class _AppLocalizationsDelegate

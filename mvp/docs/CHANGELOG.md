@@ -6,11 +6,6 @@ Added
 - Spaced repetition: every answered exercise is scheduled for review (documented simplified SM-2); review sessions from Practice and the dashboard's Today section.
 - Mastery tracking per learning objective (Unassessed, Developing, Proficient, Strong, Mastered) from recent accuracy and retention across days, in Profile → Mastery.
 - Schema version 4: `user_review_item`.
-
-Fixed
-- Review screen header no longer overflows when the demo label is shown on narrow screens.
-
-Added
 - Voice recall: answer recall questions by speaking, with a one-time processing notice, an editable transcript, on-device recognition requested, and typing as an always-available alternative with equal scoring.
 - Grader ignores spacing, so split or joined words from speech transcripts still match.
 - Schema version 3: voice notice date on the profile and input mode (typed or voice) on attempts.
@@ -20,6 +15,9 @@ Added
 - Demo recall exercises (unreviewed): four rotator cuff muscles, teres minor innervation, NSAID target enzyme. Demo package version 2.
 - Schema version 2: `score` column on exercise attempts.
 - Source Serif 4 (Adobe 4.5.1, SIL OFL 1.1) bundled for headings and the logo placeholder, with its licence file.
+
+Fixed
+- Review screen header no longer overflows when the demo label is shown on narrow screens.
 
 Changed
 - Serif headings and the logo placeholder use Regular weight (Source Serif 4 has no Medium file in the bundled set).

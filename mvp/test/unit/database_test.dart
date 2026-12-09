@@ -234,6 +234,7 @@ void main() {
     expect(done.score, 0.75);
     expect(done.safetyFlagged, isFalse);
     expect((await repo.session('case.a@1'))!.isComplete, isTrue);
+    expect((await repo.allCompleted()).single.id, 'case.a@1');
   });
 
   test('trial start is recorded once', () async {

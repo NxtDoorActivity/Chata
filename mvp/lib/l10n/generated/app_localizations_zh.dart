@@ -1349,4 +1349,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String reportLevel(String level) {
     return 'Level: $level';
   }
+
+  @override
+  String get achievementFirstCase => 'First case';
+
+  @override
+  String get achievementFirstCaseDesc => 'Complete a clinical case.';
+
+  @override
+  String get achievementSafeCase => 'Safe and thorough';
+
+  @override
+  String get achievementSafeCaseDesc =>
+      'Score 80% or more on a clinical case with no safety issue.';
+
+  @override
+  String get reportProgress => 'Progress';
+
+  @override
+  String reportXpEarned(int xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get reportXpNote => 'XP reflects activity, not clinical skill.';
+
+  @override
+  String get reportXpNone => 'No new XP: this case already earned XP today.';
+
+  @override
+  String reportMasteryChange(String before, String after) {
+    return '$before → $after';
+  }
+
+  @override
+  String get reportRecommended => 'Recommended lessons';
+
+  @override
+  String masteryCases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clinical cases',
+      one: '1 clinical case',
+    );
+    return '$_temp0';
+  }
 }

@@ -6,6 +6,7 @@ import '../../../core/time/clock.dart';
 import '../domain/engagement.dart';
 import 'learn_providers.dart';
 import 'progress_repository.dart';
+import '../../simulator/application/simulator_providers.dart';
 import 'review_providers.dart';
 
 /// Unlocked achievements with the time each was first earned. Kept
@@ -70,7 +71,7 @@ class AchievementsController extends AsyncNotifier<Map<Achievement, DateTime>> {
     final have = await repo.unlocked();
     final earned = Achievements.earned(
       EngagementSnapshot(
-        activity: await ref.read(progressRepositoryProvider).activity(),
+        activity: await ref.read(activityProvider.future),
         lessons: await ref.read(allLessonsProvider.future),
         masteryLevels: [
           for (final l in await ref.read(masteryProvider.future))
@@ -98,9 +99,17 @@ class EngagementSummary {
   final Streak streak;
 }
 
-final engagementProvider = FutureProvider<EngagementSummary>((ref) async {
+/// Exercise answers and completed clinical cases.
+final activityProvider = FutureProvider<List<ActivityRecord>>((ref) async {
   ref.watch(progressVersionProvider);
-  final activity = await ref.watch(progressRepositoryProvider).activity();
+  return [
+    ...await ref.watch(progressRepositoryProvider).activity(),
+    ...await ref.watch(caseActivityProvider.future),
+  ];
+});
+
+final engagementProvider = FutureProvider<EngagementSummary>((ref) async {
+  final activity = await ref.watch(activityProvider.future);
   return EngagementSummary(
     xp: Xp.total(activity),
     streak: Streaks.of(activity, ref.watch(todayProvider)),

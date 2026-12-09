@@ -359,6 +359,7 @@ class ClinicalCase {
     required this.caseId,
     required this.version,
     required this.isDemo,
+    this.objectiveIds = const [],
     required this.history,
     required this.exam,
     required this.impressions,
@@ -379,6 +380,7 @@ class ClinicalCase {
       caseId: p['caseId'] as String,
       version: item.version,
       isDemo: item.isDemo,
+      objectiveIds: _strings(p['objectiveIds']),
       history: [for (final h in _maps(p['history'])) HistoryIntent.fromJson(h)],
       exam: [for (final e in _maps(p['exam'])) ExamItem.fromJson(e)],
       impressions: [
@@ -410,6 +412,10 @@ class ClinicalCase {
   final String caseId;
   final int version;
   final bool isDemo;
+
+  /// Lesson learning objectives the case applies; results feed their
+  /// mastery. Kept with the facts because they can hint at the diagnosis.
+  final List<String> objectiveIds;
   final List<HistoryIntent> history;
   final List<ExamItem> exam;
   final List<Impression> impressions;

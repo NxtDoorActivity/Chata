@@ -14,6 +14,7 @@ class ObjectiveMastery {
     required this.attemptedCount,
     required this.accuracy,
     required this.decayed,
+    this.caseCount = 0,
   });
 
   final String objectiveId;
@@ -23,16 +24,19 @@ class ObjectiveMastery {
   final int itemCount;
   final int attemptedCount;
 
-  /// Mean of each answered exercise's recent scores.
+  /// Mean of each answered exercise's recent scores and each case score.
   final double accuracy;
 
   /// The level was lowered one step because an item is long overdue.
   final bool decayed;
+
+  /// Completed clinical cases that apply this objective.
+  final int caseCount;
 }
 
 /// Rules (all thresholds documented and tested):
 ///
-/// * Unassessed: no exercise for the objective answered yet.
+/// * Unassessed: no exercise answered and no case completed for it yet.
 /// * Developing: answered, but not every exercise answered or recent
 ///   accuracy below 60%.
 /// * Proficient: every exercise answered, recent accuracy ≥ 60%.
@@ -42,6 +46,10 @@ class ObjectiveMastery {
 ///   or more (retained over about three weeks).
 /// * Decay: if any exercise is overdue by more than its own interval, the
 ///   level drops one step (never below Developing) until it is reviewed.
+/// * Clinical cases: each case applying the objective adds its latest score
+///   to the accuracy as one more item. Cases cannot replace answering every
+///   exercise or retention across days, so cases alone give at most
+///   Developing (DECISIONS D-023).
 abstract final class Mastery {
   static const proficientAccuracy = 0.6;
   static const strongAccuracy = 0.8;
@@ -54,8 +62,10 @@ abstract final class Mastery {
     required int itemCount,
     required List<ReviewItem> items,
     required LocalDay today,
+    List<double> caseScores = const [],
   }) {
-    if (items.isEmpty) {
+    final scores = [for (final i in items) i.recentAccuracy, ...caseScores];
+    if (scores.isEmpty) {
       return ObjectiveMastery(
         objectiveId: objectiveId,
         level: MasteryLevel.unassessed,
@@ -65,10 +75,8 @@ abstract final class Mastery {
         decayed: false,
       );
     }
-    final accuracy =
-        items.map((i) => i.recentAccuracy).reduce((a, b) => a + b) /
-        items.length;
-    final complete = items.length >= itemCount;
+    final accuracy = scores.reduce((a, b) => a + b) / scores.length;
+    final complete = items.isNotEmpty && items.length >= itemCount;
 
     var level = MasteryLevel.developing;
     if (complete && accuracy >= proficientAccuracy) {
@@ -95,6 +103,7 @@ abstract final class Mastery {
       attemptedCount: items.length,
       accuracy: accuracy,
       decayed: decayed,
+      caseCount: caseScores.length,
     );
   }
 }

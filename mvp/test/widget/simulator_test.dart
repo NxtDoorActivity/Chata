@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mvp_sports_medicine/features/learn/domain/engagement.dart';
+
 import '../support/harness.dart';
 
 const _case = 'case.demo.shoulder_volleyball';
@@ -104,6 +106,17 @@ void main() {
     await reveal(tester, 'Your note');
     await reveal(tester, 'From your examination');
     await reveal(tester, 'Not documented');
+
+    final score = (await h.cases.completed(_case)).single.score!;
+    await reveal(tester, 'Progress');
+    await reveal(tester, '+${10 + (30 * score).round()} XP');
+    await reveal(
+      tester,
+      'Identify the primary actions of each rotator cuff muscle.',
+    );
+    expect(find.text('Unassessed → Developing'), findsWidgets);
+    await reveal(tester, 'Recommended lessons');
+    expect(h.achievements.store.keys, contains(Achievement.firstCase));
 
     final done = (await h.cases.completed(_case)).single;
     expect(done.safetyFlagged, isTrue);

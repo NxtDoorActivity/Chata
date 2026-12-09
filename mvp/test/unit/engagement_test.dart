@@ -200,7 +200,59 @@ void main() {
         Achievement.values.where(
           (a) => a.group == AchievementGroup.performance,
         ),
-        hasLength(4),
+        hasLength(5),
+      );
+    });
+  });
+
+  group('clinical cases', () {
+    ActivityRecord caseRun(
+      int daysAgo,
+      double score, {
+      String id = 'case.a',
+      bool flagged = false,
+      int hour = 9,
+    }) => ActivityRecord(
+      exerciseId: id,
+      answeredAt: DateTime(2026, 12, 9 - daysAgo, hour),
+      score: score,
+      kind: ActivityKind.clinicalCase,
+      safetyFlagged: flagged,
+    );
+
+    test('a case earns 10 plus up to 30 XP, once per case per day', () {
+      expect(Xp.total([caseRun(0, 1)]), 40);
+      expect(Xp.total([caseRun(0, 0)]), 10);
+      expect(Xp.total([caseRun(0, 0.5, hour: 8), caseRun(0, 1)]), 40);
+      expect(Xp.total([caseRun(1, 1), caseRun(0, 1)]), 80);
+      expect(
+        Xp.total([caseRun(0, 1, id: 'case.a'), caseRun(0, 1, id: 'case.b')]),
+        80,
+      );
+    });
+
+    test('a case id never shares XP with an exercise of the same id', () {
+      expect(Xp.total([caseRun(0, 1, id: 'x'), answer('x', 0, 1)]), 50);
+    });
+
+    test('cases count as practice days', () {
+      final s = Streaks.of([answer('a', 2, 1), caseRun(1, 0.5)], today);
+      expect(s.current, 2);
+    });
+
+    test('case achievements', () {
+      expect(Achievements.earned(snapshot(activity: [caseRun(0, 0.5)])), {
+        Achievement.firstCase,
+      });
+      expect(
+        Achievements.earned(
+          snapshot(activity: [caseRun(0, 0.9, flagged: true)]),
+        ),
+        isNot(contains(Achievement.safeCase)),
+      );
+      expect(
+        Achievements.earned(snapshot(activity: [caseRun(0, 0.8)])),
+        contains(Achievement.safeCase),
       );
     });
   });

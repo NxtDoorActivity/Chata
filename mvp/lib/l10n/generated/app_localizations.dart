@@ -2423,6 +2423,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Level: {level}'**
   String reportLevel(String level);
+
+  /// No description provided for @achievementFirstCase.
+  ///
+  /// In en, this message translates to:
+  /// **'First case'**
+  String get achievementFirstCase;
+
+  /// No description provided for @achievementFirstCaseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete a clinical case.'**
+  String get achievementFirstCaseDesc;
+
+  /// No description provided for @achievementSafeCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe and thorough'**
+  String get achievementSafeCase;
+
+  /// No description provided for @achievementSafeCaseDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Score 80% or more on a clinical case with no safety issue.'**
+  String get achievementSafeCaseDesc;
+
+  /// No description provided for @reportProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get reportProgress;
+
+  /// No description provided for @reportXpEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String reportXpEarned(int xp);
+
+  /// No description provided for @reportXpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'XP reflects activity, not clinical skill.'**
+  String get reportXpNote;
+
+  /// No description provided for @reportXpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No new XP: this case already earned XP today.'**
+  String get reportXpNone;
+
+  /// No description provided for @reportMasteryChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} → {after}'**
+  String reportMasteryChange(String before, String after);
+
+  /// No description provided for @reportRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended lessons'**
+  String get reportRecommended;
+
+  /// No description provided for @masteryCases.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 clinical case} other{{count} clinical cases}}'**
+  String masteryCases(int count);
 }
 
 class _AppLocalizationsDelegate

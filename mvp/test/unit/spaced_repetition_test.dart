@@ -156,6 +156,30 @@ void main() {
         );
     final future = day0.addDays(1);
 
+    test('case scores add to accuracy but never replace exercises', () {
+      ObjectiveMastery withCases(List<ReviewItem> items, List<double> cases) =>
+          Mastery.of(
+            objectiveId: 'lo.a',
+            itemCount: 2,
+            items: items,
+            today: day0,
+            caseScores: cases,
+          );
+      final onlyCase = withCases([], [1]);
+      expect(onlyCase.level, MasteryLevel.developing);
+      expect(onlyCase.caseCount, 1);
+      expect(onlyCase.attemptedCount, 0);
+
+      final both = [
+        item(id: 'a', due: future, scores: [1]),
+        item(id: 'b', due: future, scores: [1]),
+      ];
+      expect(withCases(both, const []).level, MasteryLevel.strong);
+      final weakCase = withCases(both, [0.2]);
+      expect(weakCase.accuracy, closeTo(2.2 / 3, 1e-9));
+      expect(weakCase.level, MasteryLevel.proficient);
+    });
+
     test('unassessed without answers', () {
       expect(m([]).level, MasteryLevel.unassessed);
       expect(m([]).attemptedCount, 0);

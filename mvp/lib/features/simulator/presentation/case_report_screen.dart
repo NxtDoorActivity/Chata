@@ -12,6 +12,7 @@ import '../application/simulator_providers.dart';
 import '../domain/case_report.dart';
 import '../domain/clinical_case.dart';
 import '../domain/encounter.dart';
+import '../../profile/presentation/mastery_screen.dart';
 import 'finding_labels.dart';
 
 int _pct(double v) => (v * 100).round();
@@ -175,6 +176,7 @@ class _Report extends StatelessWidget {
                   '${managementKindLabel(l, m.option.kind)}\n${m.option.feedback}',
             ),
         if (r.documentation case final d?) ..._documentation(l, d),
+        if (v.progress case final p?) ..._progress(context, l, p),
         SectionHeader(l.reportSummary),
         Text(r.summary, style: const TextStyle(height: 1.5)),
         const SizedBox(height: 16),
@@ -200,6 +202,49 @@ class _Report extends StatelessWidget {
       ],
     );
   }
+
+  List<Widget> _progress(
+    BuildContext context,
+    AppLocalizations l,
+    CaseProgress p,
+  ) => [
+    SectionHeader(l.reportProgress),
+    _Line(
+      icon: Icons.bolt,
+      title: p.xp > 0 ? l.reportXpEarned(p.xp) : l.reportXpNone,
+      detail: l.reportXpNote,
+    ),
+    for (final m in p.mastery)
+      _Line(
+        icon: m.after.index > m.before.index
+            ? Icons.trending_up
+            : m.after.index < m.before.index
+            ? Icons.trending_down
+            : Icons.trending_flat,
+        title: v.objectives[m.objectiveId] ?? m.objectiveId,
+        detail: l.reportMasteryChange(
+          masteryLabel(l, m.before),
+          masteryLabel(l, m.after),
+        ),
+      ),
+    if (v.lessons.isNotEmpty) ...[
+      Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 4),
+        child: Text(
+          l.reportRecommended,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+      for (final lesson in v.lessons)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.menu_book_outlined),
+          title: Text(lesson.title),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.go(Routes.lesson(lesson.id)),
+        ),
+    ],
+  ];
 
   List<Widget> _documentation(AppLocalizations l, DocumentationResult d) => [
     SectionHeader(l.reportNote),

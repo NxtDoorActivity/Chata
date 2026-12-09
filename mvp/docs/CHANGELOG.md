@@ -3,6 +3,8 @@
 ## Unreleased
 
 Added
+- Completed clinical cases earn XP (once per case per day), count toward streaks, and add evidence to the mastery of the learning objectives they apply. The report shows XP earned, mastery changes and recommended lessons. New achievements: First case, Safe and thorough.
+- Demo case linked to two rotator cuff objectives (case facts version 3).
 - Simulator difficulty levels, chosen on the case intro: beginner (suggested questions, relevant assessments, teaching notes), intermediate (suggestions on request, full searchable list) and advanced (no suggestions; assessments named from memory). The level is shown during the case and in the report.
 - SOAP documentation in the clinical simulator: a Note tab with typed or dictated sections, filling from findings actually obtained, and report feedback that marks where each line came from, lists missing, inaccurate and unassessed items, and shows an example note.
 - Demo case documentation rubric and example note (unreviewed). Case facts version 2; demo package version 5.

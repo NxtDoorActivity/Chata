@@ -93,6 +93,12 @@ The matching is conservative: it can miss unusual wording, but never credits a c
 
 Plan options stay a list at every level for now, and anatomical labels wait for the body-model artwork (D-016). The report shows the level. Scores are not adjusted by level, so a beginner score and an advanced score are not equivalent; the level is shown so they aren't read as if they were.
 
+**D-023 Case results feed progress.** A completed clinical case is activity and evidence, kept apart in the same way as D-019.
+- *XP and streaks.* A completed case earns 10 XP plus up to 30 for its score (40 for full marks), at most once per case per local day, at that day's best score. A case completion counts as a practice day for streaks.
+- *Achievements.* Two more: "First case" (engagement) and "Safe and thorough" (performance), which needs 80% or more on a case with no safety issue that caps the score. "First answer" and spaced practice still count exercises only.
+- *Mastery.* Each case lists the lesson learning objectives it applies. The list is kept with the hidden facts, because objective names can hint at the diagnosis. Each case's latest score is added to each of those objectives' accuracy as one more item. A case can't replace answering every exercise or retention across days, so cases alone give at most Developing, and a weak case result can lower accuracy. Recommendations therefore reflect simulator performance through mastery.
+- *Report.* At submission the app records XP earned, each case objective's mastery level before and after, and lessons with a case objective below Proficient. These are stored with the session because mastery moves on afterwards, and the report shows them with "XP reflects activity, not clinical skill".
+
 ## Open questions
 
 | ID | Question | Recommendation |

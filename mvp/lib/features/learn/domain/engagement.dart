@@ -4,17 +4,26 @@ import 'curriculum.dart';
 import 'mastery.dart';
 import 'spaced_repetition.dart';
 
-/// One answer, as engagement rules need it.
+enum ActivityKind { exercise, clinicalCase }
+
+/// One answer or completed clinical case, as engagement rules need it.
 class ActivityRecord {
   const ActivityRecord({
     required this.exerciseId,
     required this.answeredAt,
     required this.score,
+    this.kind = ActivityKind.exercise,
+    this.safetyFlagged = false,
   });
 
+  /// The exercise id, or the case id for a completed case.
   final String exerciseId;
   final DateTime answeredAt;
   final double score;
+  final ActivityKind kind;
+
+  /// A completed case with a safety issue that capped its score.
+  final bool safetyFlagged;
 
   LocalDay get day => LocalDay.of(answeredAt.toLocal());
 }
@@ -25,21 +34,29 @@ class ActivityRecord {
 ///   does not farm XP.
 /// * That day's best answer earns 2 XP for practising plus up to 8 XP in
 ///   proportion to its score (10 for a fully correct answer).
+/// * A completed clinical case earns 10 XP plus up to 30 for its score, at
+///   most once per case per day.
 /// * XP is never taken away.
 abstract final class Xp {
   static const perAnswer = 2;
   static const perFullScore = 8;
+  static const perCase = 10;
+  static const perFullCase = 30;
+
+  static int of(ActivityKind kind, double score) => switch (kind) {
+    ActivityKind.exercise =>
+      perAnswer + (perFullScore * score.clamp(0, 1)).round(),
+    ActivityKind.clinicalCase =>
+      perCase + (perFullCase * score.clamp(0, 1)).round(),
+  };
 
   static int total(Iterable<ActivityRecord> activity) {
-    final best = <(String, String), double>{};
+    final best = <(ActivityKind, String, String), double>{};
     for (final a in activity) {
-      final key = (a.exerciseId, a.day.iso);
+      final key = (a.kind, a.exerciseId, a.day.iso);
       best[key] = math.max(best[key] ?? 0, a.score);
     }
-    return best.values.fold(
-      0,
-      (sum, s) => sum + perAnswer + (perFullScore * s.clamp(0, 1)).round(),
-    );
+    return best.entries.fold(0, (sum, e) => sum + of(e.key.$1, e.value));
   }
 }
 
@@ -85,7 +102,9 @@ enum Achievement {
   lessonComplete(AchievementGroup.performance),
   spacedPractice(AchievementGroup.performance),
   objectiveStrong(AchievementGroup.performance),
-  objectiveMastered(AchievementGroup.performance);
+  objectiveMastered(AchievementGroup.performance),
+  firstCase(AchievementGroup.engagement),
+  safeCase(AchievementGroup.performance);
 
   const Achievement(this.group);
   final AchievementGroup group;
@@ -110,25 +129,37 @@ class EngagementSnapshot {
 /// even if the condition later stops holding (e.g. mastery decays).
 abstract final class Achievements {
   static const spacedPracticeCount = 10;
+  static const safeCaseScore = 0.8;
 
   static Set<Achievement> earned(EngagementSnapshot s) {
     final streak = Streaks.of(s.activity, s.today);
-    final answered = {for (final a in s.activity) a.exerciseId};
+    final exercises = [
+      for (final a in s.activity)
+        if (a.kind == ActivityKind.exercise) a,
+    ];
+    final cases = [
+      for (final a in s.activity)
+        if (a.kind == ActivityKind.clinicalCase) a,
+    ];
+    final answered = {for (final a in exercises) a.exerciseId};
 
     // Answers given on a later day than the exercise was first answered.
     final firstDay = <String, String>{};
     for (final a in [
-      ...s.activity,
+      ...exercises,
     ]..sort((x, y) => x.answeredAt.compareTo(y.answeredAt))) {
       firstDay.putIfAbsent(a.exerciseId, () => a.day.iso);
     }
     final spaced = {
-      for (final a in s.activity)
+      for (final a in exercises)
         if (a.day.iso != firstDay[a.exerciseId]) (a.exerciseId, a.day.iso),
     }.length;
 
     return {
-      if (s.activity.isNotEmpty) Achievement.firstAnswer,
+      if (exercises.isNotEmpty) Achievement.firstAnswer,
+      if (cases.isNotEmpty) Achievement.firstCase,
+      if (cases.any((c) => !c.safetyFlagged && c.score >= safeCaseScore))
+        Achievement.safeCase,
       if (streak.longest >= 3) Achievement.streak3,
       if (streak.longest >= 7) Achievement.streak7,
       if (streak.longest >= 30) Achievement.streak30,

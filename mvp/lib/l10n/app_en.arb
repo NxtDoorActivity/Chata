@@ -697,5 +697,40 @@
         "type": "String"
       }
     }
+  },
+  "achievementFirstCase": "First case",
+  "achievementFirstCaseDesc": "Complete a clinical case.",
+  "achievementSafeCase": "Safe and thorough",
+  "achievementSafeCaseDesc": "Score 80% or more on a clinical case with no safety issue.",
+  "reportProgress": "Progress",
+  "reportXpEarned": "+{xp} XP",
+  "@reportXpEarned": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "reportXpNote": "XP reflects activity, not clinical skill.",
+  "reportXpNone": "No new XP: this case already earned XP today.",
+  "reportMasteryChange": "{before} → {after}",
+  "@reportMasteryChange": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "reportRecommended": "Recommended lessons",
+  "masteryCases": "{count, plural, =1{1 clinical case} other{{count} clinical cases}}",
+  "@masteryCases": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

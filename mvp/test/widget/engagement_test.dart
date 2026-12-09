@@ -24,9 +24,9 @@ void main() {
     expect(find.text('10 XP'), findsOneWidget);
 
     await reveal(tester, 'Achievements');
-    expect(find.textContaining('1 of 9 unlocked'), findsOneWidget);
+    expect(find.textContaining('1 of 11 unlocked'), findsOneWidget);
     await tapText(tester, 'Achievements');
-    expect(find.text('First answer'), findsOneWidget);
+    await reveal(tester, 'First answer');
     expect(find.textContaining('Not yet unlocked'), findsWidgets);
     expect(find.textContaining('Unlocked '), findsOneWidget);
   });

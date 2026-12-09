@@ -8,36 +8,37 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../learn/application/achievements.dart';
 import '../../learn/domain/engagement.dart';
 
-(String, String) achievementText(AppLocalizations l, Achievement a) =>
-    switch (a) {
-      Achievement.firstAnswer => (
-        l.achievementFirstAnswer,
-        l.achievementFirstAnswerDesc,
-      ),
-      Achievement.streak3 => (l.achievementStreak3, l.achievementStreak3Desc),
-      Achievement.streak7 => (l.achievementStreak7, l.achievementStreak7Desc),
-      Achievement.streak30 => (
-        l.achievementStreak30,
-        l.achievementStreak30Desc,
-      ),
-      Achievement.xp500 => (l.achievementXp500, l.achievementXp500Desc),
-      Achievement.lessonComplete => (
-        l.achievementLessonComplete,
-        l.achievementLessonCompleteDesc,
-      ),
-      Achievement.spacedPractice => (
-        l.achievementSpacedPractice,
-        l.achievementSpacedPracticeDesc,
-      ),
-      Achievement.objectiveStrong => (
-        l.achievementObjectiveStrong,
-        l.achievementObjectiveStrongDesc,
-      ),
-      Achievement.objectiveMastered => (
-        l.achievementObjectiveMastered,
-        l.achievementObjectiveMasteredDesc,
-      ),
-    };
+(String, String) achievementText(
+  AppLocalizations l,
+  Achievement a,
+) => switch (a) {
+  Achievement.firstAnswer => (
+    l.achievementFirstAnswer,
+    l.achievementFirstAnswerDesc,
+  ),
+  Achievement.streak3 => (l.achievementStreak3, l.achievementStreak3Desc),
+  Achievement.streak7 => (l.achievementStreak7, l.achievementStreak7Desc),
+  Achievement.streak30 => (l.achievementStreak30, l.achievementStreak30Desc),
+  Achievement.xp500 => (l.achievementXp500, l.achievementXp500Desc),
+  Achievement.lessonComplete => (
+    l.achievementLessonComplete,
+    l.achievementLessonCompleteDesc,
+  ),
+  Achievement.spacedPractice => (
+    l.achievementSpacedPractice,
+    l.achievementSpacedPracticeDesc,
+  ),
+  Achievement.objectiveStrong => (
+    l.achievementObjectiveStrong,
+    l.achievementObjectiveStrongDesc,
+  ),
+  Achievement.objectiveMastered => (
+    l.achievementObjectiveMastered,
+    l.achievementObjectiveMasteredDesc,
+  ),
+  Achievement.firstCase => (l.achievementFirstCase, l.achievementFirstCaseDesc),
+  Achievement.safeCase => (l.achievementSafeCase, l.achievementSafeCaseDesc),
+};
 
 class AchievementsScreen extends ConsumerWidget {
   const AchievementsScreen({super.key});

@@ -43,7 +43,7 @@ Exercise (`kind: cloze`): `text` with `{{blankId}}` placeholders, `blanks[] {id,
 Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimatedMinutes`, `professions`, `patient {label, ageYears, activity, setting}`, `chiefComplaint`, `introduction`. Must contain no diagnosis or findings (tested).
 
 ### `clinicalCase`
-The hidden facts of a case, read only by the encounter engine (CLINICAL_SIMULATOR.md). `caseId` (the `clinicalCaseIntro` it belongs to), plus:
+The hidden facts of a case, read only by the encounter engine (CLINICAL_SIMULATOR.md). `caseId` (the `clinicalCaseIntro` it belongs to), `objectiveIds[]` (lesson learning objectives the case applies; results feed their mastery, D-023), plus:
 - `history[] {id, prompt, keywords[][], status (present|absent|patientUnknown), reply, finding, relevance (key|supporting|routine|unnecessary|contraindicated), redFlag}`. A typed question matches when every keyword group has a word in it; a trailing `*` matches any ending. `prompt` is offered as a guided question and must give nothing away.
 - `exam[] {id, category (observation|palpation|rom|strength|specialTest|neuro), label, aliases[], result, abnormal, palpation (pointTender|diffuseTender|alteredSensation|normal; palpation items only), patientResponse, relevance, feedback}`.
 - `reasoning {impressions[] {id, display, accepted[], credit (0–1), feedback}, ignoreWords[], differentials[] {id, display, accepted[], plausible, feedback}, keyEvidence[] (history and exam ids)}`.

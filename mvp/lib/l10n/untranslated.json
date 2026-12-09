@@ -355,7 +355,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "es": [
@@ -714,7 +725,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "es_ES": [
@@ -1073,7 +1095,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "fr": [
@@ -1432,7 +1465,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "it": [
@@ -1791,7 +1835,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "ja": [
@@ -2150,7 +2205,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "pt": [
@@ -2509,7 +2575,18 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ],
 
   "zh": [
@@ -2868,6 +2945,17 @@
     "encounterExamAmbiguous",
     "encounterExamRepeat",
     "teachingNote",
-    "reportLevel"
+    "reportLevel",
+    "achievementFirstCase",
+    "achievementFirstCaseDesc",
+    "achievementSafeCase",
+    "achievementSafeCaseDesc",
+    "reportProgress",
+    "reportXpEarned",
+    "reportXpNote",
+    "reportXpNone",
+    "reportMasteryChange",
+    "reportRecommended",
+    "masteryCases"
   ]
 }

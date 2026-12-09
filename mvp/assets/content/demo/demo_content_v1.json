@@ -1661,11 +1661,15 @@
     {
       "id": "case.demo.shoulder_volleyball.facts",
       "type": "clinicalCase",
-      "version": 2,
+      "version": 3,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
         "caseId": "case.demo.shoulder_volleyball",
+        "objectiveIds": [
+          "lo.anatomy.rc.actions",
+          "lo.anatomy.rc.attachments"
+        ],
         "history": [
           {
             "id": "h.onset",

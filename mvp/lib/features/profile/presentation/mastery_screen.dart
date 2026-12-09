@@ -71,6 +71,7 @@ class _ObjectiveRow extends StatelessWidget {
     final label = masteryLabel(l, mastery.level);
     final details = [
       l.masteryAnswered(mastery.attemptedCount, mastery.itemCount),
+      if (mastery.caseCount > 0) l.masteryCases(mastery.caseCount),
       if (mastery.decayed) l.masteryOverdue,
     ].join(' · ');
 

@@ -14,7 +14,7 @@ Last updated: subject selection for custom exams, 2026-12-09.
 | 2 | Light and dark themes | Tested | `lib/core/theme/` | `theme_contrast_test.dart`, dark-mode widget test | Source Serif 4 bundled for headings; body font is the platform sans | Design sign-off against approved renders |
 | 3 | Approved dashboard | Implemented | `lib/features/dashboard/` | `app_flow_test.dart` | Approved renders were not available in the repo; layout follows spec §9 text | Compare with approved renders |
 | 4 | Main navigation (5 tabs, deep-link routes) | Tested | `lib/app/router.dart`, `lib/app/app_shell.dart` | `app_flow_test.dart` | Deep links are routes only; OS link registration and notification taps not wired | — |
-| 5 | Onboarding and profession selection | Tested | `lib/features/onboarding/` | `onboarding_controller_test.dart`, `app_flow_test.dart` | Region names English-only; separate content/speech language preferences not yet in onboarding | — |
+| 5 | Onboarding and profession selection | Tested | `lib/features/onboarding/` | `onboarding_controller_test.dart`, `app_flow_test.dart` | Region names localized (drafts, D-027). Content and speech languages are set in Settings rather than onboarding | Translation review |
 | 6 | Anatomy module | In progress | `assets/content/demo/demo_content_v1.json` | `content_test.dart` | One demo lesson (rotator cuff), unreviewed | Clinical review |
 | 7 | Biomechanics module | In progress | same | same | One demo lesson (levers), unreviewed | Clinical review |
 | 8 | Pharmacology module | In progress | same | same | One demo lesson (NSAIDs), unreviewed | Clinical review |
@@ -37,7 +37,7 @@ Last updated: subject selection for custom exams, 2026-12-09.
 | 25 | Mastery tracking | Tested | `lib/features/learn/domain/mastery.dart`, `lib/features/profile/presentation/mastery_screen.dart` | `spaced_repetition_test.dart`, `review_test.dart` | Five levels per learning objective from recent accuracy, coverage and retention across days, with decay when long overdue (D-017). Inputs: lesson and review answers, completed clinical cases (D-023) and the latest outcome of each submitted exam question (D-025) as extra accuracy evidence that cannot lift an objective above Developing on their own. Shown in Profile → Mastery | Learning-science review of thresholds |
 | 26 | Multilingual content architecture | Tested | `lib/l10n/`, `lib/app/locales.dart`, content locale fallback in `content_repository.dart` | `content_test.dart`, `app_flow_test.dart` | 9 locales wired; non-English UI strings partially drafted and unreviewed (`lib/l10n/untranslated.json`) | Translation review |
 | 27 | Offline storage | Tested | `lib/core/database/` | `database_test.dart` | SQLite, local only. Not encrypted at rest (SECURITY.md) | Security review |
-| 28 | Download architecture | In progress | `ContentPackage` import (`lib/features/content/`) | `content_test.dart`, `database_test.dart` | Versioned package install exists; no download manager, network or storage UI | — |
+| 28 | Download architecture | In progress | `ContentPackage` import (`lib/features/content/`), Settings → Downloads | `content_test.dart`, `database_test.dart`, `settings_test.dart` | Versioned package install; installed packages listed in Settings (D-027). No download manager, network or storage controls, since all content is bundled | — |
 | 29 | Optional user accounts | Not started | — | — | Guest mode is the only mode; backend undecided (Q-01) | — |
 | 30 | Synchronization architecture | Not started | `docs/OFFLINE_ARCHITECTURE.md` (design) | — | — | — |
 | 31 | Lifetime purchase and trial architecture | In progress | `lib/features/entitlement/` | `entitlement_test.dart`, `app_flow_test.dart` | Local 14-day trial and expiry screen work; no store purchase, restore or server verification | Store policy check |
@@ -47,7 +47,7 @@ Last updated: subject selection for custom exams, 2026-12-09.
 | 35 | Bookmarks and collections | Not started | — | — | Milestone 6 | — |
 | 36 | Publication reader | Not started | — | — | Milestone 6 | — |
 | 37 | Highlighting, underlining, annotations | Not started | — | — | Milestone 6 | — |
-| 38 | Daily clinical case notifications | In progress | Preferences stored (`user_profile`) | `onboarding_controller_test.dart` | No notification package or scheduling yet | — |
+| 38 | Daily clinical case notifications | In progress | Preferences stored (`user_profile`); in-app notification center (`lib/features/notifications/`) | `onboarding_controller_test.dart`, `settings_test.dart` | The in-app center lists the daily case, due reviews, unfinished work, baselines and recent achievements (D-027). No push notifications: no notification package or scheduling yet | — |
 | 39 | Research notifications | Not started | — | — | Milestone 6/8 | — |
 
 ## Other specification areas
@@ -79,8 +79,13 @@ Last updated: subject selection for custom exams, 2026-12-09.
 | §18.11 | Unsafe decisions never rewarded | Tested | Unsafe choices, contraindicated tests and missed safety-critical actions cap the score (D-020) |
 | §20 | Configurable BOC blueprint | Tested | Domains, weights, baseline size, formats, practice timing and tag labels come from content; exam structure changes without an app release. Terms, weights and timing are unverified (D-025) |
 | §24 | Nine launch locales | In progress | See LOCALIZATION.md |
+| §24 | Separate interface, content and speech languages | Tested | Settings → Languages; content follows the app and speech follows content unless set (D-027). Anatomical terminology language waits for anatomy content |
+| §9 | Notification center in the header | Tested | Computed in-app list (D-027); `settings_test.dart` |
+| — | Settings (accessibility, privacy, downloads) | Tested | `settings_screen.dart`; `settings_test.dart`, `database_test.dart` |
 | §29 | Demo content safeguard | Tested | Production channel installs only `published` items |
 | §32 | Colour never the sole signal | Tested | Finding kinds have icons; exercise feedback uses icons and text |
+| §32 | Text size and reduced motion | Tested | App-wide text size multiplier over the device setting; reduce motion follows the device or a switch (D-027). Screen reader and device accessibility audits not done |
+| §33 | Personal data export and deletion | Tested | Export as JSON; deletion of learning records keeps profile and access (D-027). Account deletion waits for accounts |
 | §33 | No secrets in source control | Implemented | No keys exist yet |
 | §38 | Documentation set | Implemented | `docs/`, `README.md`, `CLAUDE.md` |
 | §40 | Trademark clearance | Not started | Not obtained; see DECISIONS Q-11 |

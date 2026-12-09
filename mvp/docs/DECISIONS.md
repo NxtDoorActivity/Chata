@@ -119,6 +119,16 @@ Plan options stay a list at every level for now, and anatomical labels wait for 
 - *Display.* The scenario is shown above every question of the testlet, with "Question n of m in this scenario". Results add scores by clinical scenario, and each question in the review names its scenario.
 - *Demo content.* Two original testlets (exertional collapse; lateral ankle sprain) of three questions each, marked `demo_unreviewed`. Question package version 2.
 
+**D-027 Settings, languages, privacy controls and the in-app notification center.** Milestone 2 (spec §8, §9, §24, §32, §33).
+- *Settings screen.* Profile → Settings gathers learning preferences (profession, region, daily goal, exam date), languages, appearance, accessibility, notification preferences, privacy, downloads and access. Profile keeps progress, achievements and mastery.
+- *Languages.* App, content and speech recognition languages are stored separately (`content_locale` and `speech_locale`, null meaning "same as"). Content follows the app language unless set; speech follows the content language unless set. es-419 speech still uses es-MX (D-015). The anatomical terminology language waits for anatomy content.
+- *Regions.* Stored as codes (`US`, `GB`, `OTHER` …) and named in the app language. Machine-assisted drafts like the other strings, not reviewed.
+- *Accessibility.* A text size multiplier (115%, 130%, 150%) applied on top of the device setting, and a reduce-motion switch that also follows the device setting; it removes page transitions and theme animations. Both apply app-wide.
+- *Privacy.* All personal data is on the device. "Export my data" shows every `user_` table as JSON with a copy button. "Delete my learning data" deletes attempts, lesson positions, reviews, achievements, cases and exams after confirmation, and keeps the profile and the access record so the trial cannot be restarted this way. A test fails if a new `user_` table is not classified. The voice notice can be withdrawn; it is asked again before the next voice use. Account deletion waits for accounts (milestone 8).
+- *Downloads.* Lists installed content packages with version, channel and item count. There is no download manager yet, because all content is bundled.
+- *Notification center.* The dashboard bell opens an in-app list computed from current state, not stored messages: due reviews, a case or exam in progress, the daily case, a baseline or reassessment, and achievements from the last 7 days. Each item opens its screen. No push notifications are sent; that needs a notification package and scheduling (milestone 8).
+- *Schema.* Version 8 adds `content_locale`, `speech_locale`, `text_scale` and `reduce_motion` to `user_profile`.
+
 ## Open questions
 
 | ID | Question | Recommendation |

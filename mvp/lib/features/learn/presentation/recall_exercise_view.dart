@@ -76,7 +76,7 @@ class _RecallExerciseViewState extends ConsumerState<RecallExerciseView> {
     final before = _controller.text;
     setState(() => _listening = true);
     await speech.listen(
-      localeId: speechLocaleFor(ref.read(contentLocaleProvider)),
+      localeId: speechLocaleFor(ref.read(speechLanguageProvider)),
       phrases: [
         for (final c in e.rubric.components) ...[c.display, ...c.accepted],
         for (final d in e.rubric.distractors) ...d.forms,

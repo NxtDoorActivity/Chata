@@ -11,6 +11,7 @@ import 'package:mvp_sports_medicine/features/learn/application/progress_reposito
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/engagement.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/spaced_repetition.dart';
+import 'package:mvp_sports_medicine/features/profile/data/personal_data.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
 import 'package:mvp_sports_medicine/features/simulator/application/simulator_providers.dart';
@@ -116,7 +117,7 @@ void main() {
   test('voice notice and answer input mode are stored', () async {
     final profiles = SqfliteProfileRepository(db, () => testNow);
     await profiles.save(
-      testProfile().copyWith(speechNoticeAcceptedAt: testNow),
+      testProfile().copyWith(speechNoticeAcceptedAt: () => testNow),
     );
     expect((await profiles.load())!.speechNoticeAcceptedAt, testNow.toUtc());
 
@@ -236,6 +237,92 @@ void main() {
     expect(done.safetyFlagged, isFalse);
     expect((await repo.session('case.a@1'))!.isComplete, isTrue);
     expect((await repo.allCompleted()).single.id, 'case.a@1');
+  });
+
+  test('language and accessibility settings round-trip', () async {
+    final repo = SqfliteProfileRepository(db, () => testNow);
+    final base = testProfile();
+    expect(base.effectiveContentLocale, 'en-US');
+    expect(base.effectiveSpeechLocale, 'en-US');
+    await repo.save(
+      base.copyWith(
+        contentLocale: () => 'es-ES',
+        speechLocale: () => 'fr-FR',
+        textScale: () => 1.3,
+        reduceMotion: true,
+      ),
+    );
+    final loaded = (await repo.load())!;
+    expect(loaded.interfaceLocale, 'en-US');
+    expect(loaded.effectiveContentLocale, 'es-ES');
+    expect(loaded.effectiveSpeechLocale, 'fr-FR');
+    expect(loaded.textScale, 1.3);
+    expect(loaded.reduceMotion, isTrue);
+
+    await repo.save(
+      loaded.copyWith(speechLocale: () => null, textScale: () => null),
+    );
+    final cleared = (await repo.load())!;
+    expect(cleared.textScale, isNull);
+    // Speech follows the content language when not set on its own.
+    expect(cleared.effectiveSpeechLocale, 'es-ES');
+  });
+
+  test(
+    'every learning table is deleted; profile and access are kept',
+    () async {
+      final tables = await db.db.query(
+        'sqlite_master',
+        columns: ['name'],
+        where: "type = 'table' AND name LIKE 'user_%'",
+      );
+      expect(
+        {for (final t in tables) t['name']},
+        {...learningTables, 'user_profile', 'user_entitlement'},
+        reason: 'a new user_ table must be classified for deletion',
+      );
+
+      await SqfliteProfileRepository(db, () => testNow).save(testProfile());
+      await SqfliteEntitlementRepository(db).startTrial(testNow);
+      await SqfliteProgressRepository(db).recordAttempt(
+        ExerciseAttempt(
+          exerciseId: 'ex.rc.infraspinatus_nerve',
+          lessonId: 'lesson.anatomy.shoulder.rotator_cuff',
+          objectiveIds: const [],
+          correct: true,
+          answer: const ['a'],
+          answeredAt: testNow,
+        ),
+        exerciseIndex: 0,
+        exerciseCount: 5,
+      );
+      final personal = SqlitePersonalDataRepository(db);
+      final exported = await personal.export();
+      expect(
+        exported.keys,
+        containsAll(['user_profile', 'user_exercise_attempt']),
+      );
+      expect(exported['user_exercise_attempt'], hasLength(1));
+
+      await personal.deleteLearningData();
+      final after = await personal.export();
+      for (final t in learningTables) {
+        expect(after[t], isEmpty, reason: t);
+      }
+      expect(after['user_profile'], hasLength(1));
+      expect(after['user_entitlement'], hasLength(1));
+    },
+  );
+
+  test('installed packages are listed with their item counts', () async {
+    final repo = SqfliteContentRepository(db, () => testNow);
+    expect(await repo.installedPackages(), isEmpty);
+    final pkg = loadPackage('assets/content/demo/demo_content_v1.json');
+    await repo.importPackage(pkg, BuildChannel.development);
+    final installed = (await repo.installedPackages()).single;
+    expect(installed.id, pkg.id);
+    expect(installed.version, pkg.version);
+    expect(installed.itemCount, pkg.items.length);
   });
 
   test('trial start is recorded once', () async {

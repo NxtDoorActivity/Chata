@@ -193,11 +193,11 @@ class _StepBody extends ConsumerWidget {
         ]);
       case OnboardingStep.region:
         return page(l.onbRegionTitle, l.onbRegionBody, [
-          for (final MapEntry(:key, :value) in regions.entries)
+          for (final code in regionCodes)
             _ChoiceTile(
-              label: value,
-              selected: d.region == key,
-              onTap: () => c.update((d) => d.copyWith(region: key)),
+              label: l.region(code),
+              selected: d.region == code,
+              onTap: () => c.update((d) => d.copyWith(region: code)),
             ),
         ]);
       case OnboardingStep.profession:

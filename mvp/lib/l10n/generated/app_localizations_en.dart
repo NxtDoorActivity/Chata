@@ -272,7 +272,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsEmptyBody =>
-      'Daily cases and new evidence will appear here.';
+      'Reviews that are due, today\'s case and unfinished work appear here.';
 
   @override
   String get continueLearning => 'Continue learning';
@@ -1820,4 +1820,247 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get examsSubjectsHelp =>
       'Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject.';
+
+  @override
+  String get regionUS => 'United States';
+
+  @override
+  String get regionCA => 'Canada';
+
+  @override
+  String get regionMX => 'Mexico';
+
+  @override
+  String get regionBR => 'Brazil';
+
+  @override
+  String get regionAR => 'Argentina';
+
+  @override
+  String get regionCO => 'Colombia';
+
+  @override
+  String get regionCL => 'Chile';
+
+  @override
+  String get regionES => 'Spain';
+
+  @override
+  String get regionGB => 'United Kingdom';
+
+  @override
+  String get regionIE => 'Ireland';
+
+  @override
+  String get regionFR => 'France';
+
+  @override
+  String get regionIT => 'Italy';
+
+  @override
+  String get regionDE => 'Germany';
+
+  @override
+  String get regionJP => 'Japan';
+
+  @override
+  String get regionCN => 'China';
+
+  @override
+  String get regionAU => 'Australia';
+
+  @override
+  String get regionNZ => 'New Zealand';
+
+  @override
+  String get regionOther => 'Other';
+
+  @override
+  String get settingsEntrySubtitle =>
+      'Language, accessibility, privacy, downloads and more';
+
+  @override
+  String get settingsLearning => 'Learning';
+
+  @override
+  String get settingsRegion => 'Region';
+
+  @override
+  String get settingsDailyGoal => 'Daily goal';
+
+  @override
+  String settingsDailyGoalValue(int minutes) {
+    return '$minutes minutes a day';
+  }
+
+  @override
+  String get settingsExamDate => 'Exam date';
+
+  @override
+  String get settingsExamDateNone => 'Not set';
+
+  @override
+  String get settingsExamDateClear => 'Clear exam date';
+
+  @override
+  String get settingsLanguages => 'Languages';
+
+  @override
+  String get settingsAppLanguage => 'App language';
+
+  @override
+  String get settingsContentLanguage => 'Content language';
+
+  @override
+  String get settingsSpeechLanguage => 'Speech recognition language';
+
+  @override
+  String get settingsSameAsApp => 'Same as app language';
+
+  @override
+  String get settingsSameAsContent => 'Same as content language';
+
+  @override
+  String get settingsLanguagesNote =>
+      'Content not yet available in the chosen language is shown in English. Translations are not professionally reviewed yet.';
+
+  @override
+  String get settingsAccessibility => 'Accessibility';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get settingsTextSizeSystem => 'System';
+
+  @override
+  String get settingsTextSizeHelp =>
+      'Larger sizes are applied on top of your device\'s text size.';
+
+  @override
+  String get settingsReduceMotion => 'Reduce motion';
+
+  @override
+  String get settingsReduceMotionHelp =>
+      'Turns off page animations. Your device\'s reduce-motion setting is always followed.';
+
+  @override
+  String get settingsVoiceAlternative =>
+      'Every voice feature has a typed alternative, and nothing requires precise touch: lists and buttons work with screen readers and keyboards.';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsVoiceProcessing => 'Voice processing';
+
+  @override
+  String settingsVoiceAccepted(String date) {
+    return 'You accepted the voice notice on $date.';
+  }
+
+  @override
+  String get settingsVoiceNotAccepted =>
+      'Not accepted. The notice is shown the first time you use the microphone.';
+
+  @override
+  String get settingsVoiceWithdraw => 'Withdraw';
+
+  @override
+  String get settingsVoiceWithdrawn =>
+      'Voice input is off until you accept the notice again.';
+
+  @override
+  String get settingsLocalData =>
+      'Your profile, progress, cases and exams are stored only on this device. Nothing is sent to a server in this build.';
+
+  @override
+  String get settingsExport => 'Export my data';
+
+  @override
+  String get settingsExportTitle => 'Your data';
+
+  @override
+  String settingsExportBody(int tables, int rows) {
+    return '$tables tables, $rows records. Copy the JSON to keep it.';
+  }
+
+  @override
+  String get settingsCopy => 'Copy';
+
+  @override
+  String get settingsCopied => 'Copied';
+
+  @override
+  String get settingsDelete => 'Delete my learning data';
+
+  @override
+  String get settingsDeleteConfirm =>
+      'Delete all progress, answers, reviews, achievements, cases and exams on this device? This cannot be undone. Your profile, settings and access are kept.';
+
+  @override
+  String get settingsDeleteAction => 'Delete';
+
+  @override
+  String get settingsDeleted => 'Your learning data was deleted.';
+
+  @override
+  String get settingsDownloads => 'Downloads';
+
+  @override
+  String get settingsDownloadsNote =>
+      'Content is bundled with the app in this build. Downloading, updating and removing packages will arrive with the content service.';
+
+  @override
+  String settingsPackage(int version, int items, String channel) {
+    return 'Version $version · $items items · $channel';
+  }
+
+  @override
+  String get settingsAccount => 'Access and account';
+
+  @override
+  String get settingsAccountNote =>
+      'Accounts and sync are not available in this build.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsInAppNote =>
+      'These updates are shown in the app. Notifications on your device need the notification service, which is not connected in this build.';
+
+  @override
+  String get inboxReviewsBody => 'Reviewing now keeps what you\'ve learned.';
+
+  @override
+  String get inboxDailyCaseBody => 'Today\'s clinical case is ready.';
+
+  @override
+  String inboxCaseInProgress(String title) {
+    return 'Case in progress: $title';
+  }
+
+  @override
+  String get inboxCaseInProgressBody => 'Continue where you stopped.';
+
+  @override
+  String inboxExamInProgressBody(int answered, int total) {
+    return '$answered of $total answered. Continue where you stopped.';
+  }
+
+  @override
+  String get inboxBaselineTitle => 'Baseline assessment available';
+
+  @override
+  String get inboxBaselineBody =>
+      'It shows your strengths and weaknesses by domain.';
+
+  @override
+  String get inboxReassessTitle => 'Time for a new baseline';
+
+  @override
+  String inboxAchievementTitle(String title) {
+    return 'Achievement: $title';
+  }
 }

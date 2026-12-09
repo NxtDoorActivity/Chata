@@ -2,7 +2,7 @@
 /// one and bump [schemaVersion]. Tables prefixed `content_` hold published
 /// educational content (replaceable); tables prefixed `user_` hold personal
 /// data (never deleted by content updates or download removal).
-const schemaVersion = 7;
+const schemaVersion = 8;
 
 const Map<int, List<String>> migrations = {
   1: [
@@ -148,5 +148,11 @@ const Map<int, List<String>> migrations = {
     )
     ''',
     'CREATE INDEX idx_exam_session_blueprint ON user_exam_session (blueprint_id)',
+  ],
+  8: [
+    'ALTER TABLE user_profile ADD COLUMN content_locale TEXT',
+    'ALTER TABLE user_profile ADD COLUMN speech_locale TEXT',
+    'ALTER TABLE user_profile ADD COLUMN text_scale REAL',
+    'ALTER TABLE user_profile ADD COLUMN reduce_motion INTEGER NOT NULL DEFAULT 0',
   ],
 };

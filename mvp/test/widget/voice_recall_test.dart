@@ -14,7 +14,9 @@ Future<Harness> openRecall(
   void Function(Harness h)? configure,
 }) async {
   final h = Harness(
-    profile: testProfile().copyWith(speechNoticeAcceptedAt: noticeAccepted),
+    profile: testProfile().copyWith(
+      speechNoticeAcceptedAt: () => noticeAccepted,
+    ),
   );
   configure?.call(h);
   await resumeAt(h, _lesson, 5, 7);

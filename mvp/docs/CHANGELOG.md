@@ -3,6 +3,9 @@
 ## Unreleased
 
 Added
+- Settings screen (Profile → Settings): learning preferences, separate app, content and speech recognition languages, appearance, text size and reduced motion, notification preferences, privacy (voice notice status and withdrawal, data export as JSON, deletion of learning records), installed content packages and access.
+- In-app notification center behind the dashboard bell: due reviews, unfinished cases and exams, the daily case, baselines and recent achievements, each opening its screen. No push notifications yet.
+- Region names shown in the app language. Database version 8 (language and accessibility settings in `user_profile`).
 - Custom practice exams can be limited to chosen subjects, such as Pharmacology or Emergency Medicine, alongside domains and question count.
 - Clinical testlets: scenarios with several questions asked together and in order, as their own practice format and inside other exams. Results by clinical scenario. Two original demo testlets, marked unreviewed.
 - Exam engine for BOC preparation: a baseline assessment with the integrity statement, practice exams (quick, short, single domain, mixed, full and custom), study and exam modes, optional timing, flags, a question grid, autosave and resume, submission confirmation and history. Results by domain, subject, body region, clinical skill and learning objective, time, every question with its explanation, a study plan by weakest domain, and comparison with the original baseline. Scores are raw percentages, never scaled scores.

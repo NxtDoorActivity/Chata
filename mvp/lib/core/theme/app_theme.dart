@@ -136,4 +136,26 @@ abstract final class AppTheme {
       ),
     );
   }
+
+  /// Page changes without movement, for reduced motion (spec §32).
+  static ThemeData withReducedMotion(ThemeData theme) => theme.copyWith(
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: {
+        for (final p in TargetPlatform.values) p: const _NoTransition(),
+      },
+    ),
+  );
+}
+
+class _NoTransition extends PageTransitionsBuilder {
+  const _NoTransition();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => child;
 }

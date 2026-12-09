@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/app_state.dart';
 import '../../../app/labels.dart';
-import '../../../app/locales.dart';
 import '../../../app/router.dart';
 import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/time/clock.dart';
@@ -14,9 +13,6 @@ import '../../entitlement/domain/entitlement.dart';
 import '../../learn/application/achievements.dart';
 import '../../learn/domain/engagement.dart';
 import '../../learn/application/learn_providers.dart';
-import '../../learn/domain/curriculum.dart';
-import '../../onboarding/application/onboarding_controller.dart';
-import '../domain/user_profile.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -30,7 +26,6 @@ class ProfileScreen extends ConsumerWidget {
     final progress = ref.watch(allProgressProvider).value ?? const [];
     final now = ref.watch(clockProvider)();
     if (profile == null) return const SizedBox.shrink();
-    final controller = ref.read(profileProvider.notifier);
 
     String access() => switch (entitlement?.statusAt(now)) {
       AccessStatus.trialActive => l.accessTrialActive(
@@ -101,133 +96,13 @@ class ProfileScreen extends ConsumerWidget {
               enabled: false,
             ),
             SectionHeader(l.settingsTitle),
-            Text(l.settingsAppearance),
-            const SizedBox(height: 8),
-            SegmentedButton<ThemeMode>(
-              segments: [
-                ButtonSegment(
-                  value: ThemeMode.system,
-                  label: Text(l.appearanceSystem),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.light,
-                  label: Text(l.appearanceLight),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.dark,
-                  label: Text(l.appearanceDark),
-                ),
-              ],
-              selected: {profile.themeMode},
-              onSelectionChanged: (s) =>
-                  controller.edit((p) => p.copyWith(themeMode: s.first)),
-            ),
-            const SizedBox(height: 12),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(l.settingsLanguage),
-              subtitle: Text(localeNativeNames[profile.interfaceLocale] ?? ''),
+              leading: Icon(Icons.settings_outlined, color: t.selection),
+              title: Text(l.settingsTitle),
+              subtitle: Text(l.settingsEntrySubtitle),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => _pick<String>(
-                context,
-                title: l.settingsLanguage,
-                values: supportedLocaleTags,
-                label: (t) => localeNativeNames[t]!,
-                selected: profile.interfaceLocale,
-                onSelected: (tag) =>
-                    controller.edit((p) => p.copyWith(interfaceLocale: tag)),
-              ),
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.settingsProfession),
-              subtitle: Text(l.profession(profile.profession)),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _pick<Profession>(
-                context,
-                title: l.settingsProfession,
-                values: Profession.values,
-                label: l.profession,
-                selected: profile.profession,
-                onSelected: (p) =>
-                    controller.edit((x) => x.copyWith(profession: p)),
-              ),
-            ),
-            SectionHeader(l.settingsNotifications),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.notifyDailyCase),
-              value: profile.notifyDailyCase,
-              onChanged: (v) =>
-                  controller.edit((p) => p.copyWith(notifyDailyCase: v)),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.notifyDailyEvidence),
-              value: profile.notifyDailyEvidence,
-              onChanged: (v) =>
-                  controller.edit((p) => p.copyWith(notifyDailyEvidence: v)),
-            ),
-            Text(
-              l.notificationsPendingNote,
-              style: TextStyle(color: t.textSecondary, fontSize: 13),
-            ),
-            const SizedBox(height: 24),
-            OutlinedButton(
-              onPressed: () async {
-                ref.read(onboardingControllerProvider.notifier).reset();
-                await controller.resetOnboarding();
-              },
-              child: Text(l.settingsRedoOnboarding),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              l.settingsRedoOnboardingBody,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: t.textSecondary, fontSize: 13),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _pick<T>(
-    BuildContext context, {
-    required String title,
-    required List<T> values,
-    required String Function(T) label,
-    required T selected,
-    required void Function(T) onSelected,
-  }) {
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (sheet) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(title, style: Theme.of(sheet).textTheme.titleMedium),
-            ),
-            Flexible(
-              child: RadioGroup<T>(
-                groupValue: selected,
-                onChanged: (v) {
-                  if (v == null) return;
-                  Navigator.of(sheet).pop();
-                  onSelected(v);
-                },
-                child: ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final v in values)
-                      RadioListTile<T>(value: v, title: Text(label(v))),
-                  ],
-                ),
-              ),
+              onTap: () => context.go(Routes.settings),
             ),
           ],
         ),

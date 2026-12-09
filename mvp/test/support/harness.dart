@@ -16,6 +16,7 @@ import 'package:mvp_sports_medicine/features/exams/application/exam_providers.da
 import 'package:mvp_sports_medicine/features/learn/application/achievements.dart';
 import 'package:mvp_sports_medicine/features/learn/application/progress_repository.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
+import 'package:mvp_sports_medicine/features/profile/data/personal_data.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/simulator/application/simulator_providers.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
@@ -65,6 +66,12 @@ class Harness {
   final achievements = InMemoryAchievementRepository();
   final cases = InMemoryCaseSessionRepository();
   final exams = InMemoryExamSessionRepository();
+  late final personal = InMemoryPersonalDataRepository(
+    progress: progress,
+    achievements: achievements,
+    cases: cases,
+    exams: exams,
+  );
 
   Future<void> pump(
     WidgetTester tester, {
@@ -88,6 +95,7 @@ class Harness {
           achievementRepositoryProvider.overrideWithValue(achievements),
           caseSessionRepositoryProvider.overrideWithValue(cases),
           examSessionRepositoryProvider.overrideWithValue(exams),
+          personalDataRepositoryProvider.overrideWithValue(personal),
         ],
         child: const MvpApp(),
       ),

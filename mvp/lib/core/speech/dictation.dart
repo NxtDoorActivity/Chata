@@ -37,7 +37,7 @@ Future<bool> confirmSpeechNotice(BuildContext context, WidgetRef ref) async {
   final now = ref.read(clockProvider)();
   await ref
       .read(profileProvider.notifier)
-      .edit((p) => p.copyWith(speechNoticeAcceptedAt: now));
+      .edit((p) => p.copyWith(speechNoticeAcceptedAt: () => now));
   return true;
 }
 
@@ -100,7 +100,7 @@ class _DictationButtonState extends ConsumerState<DictationButton> {
     var heard = false;
     setState(() => _listening = true);
     await speech.listen(
-      localeId: speechLocaleFor(ref.read(contentLocaleProvider)),
+      localeId: speechLocaleFor(ref.read(speechLanguageProvider)),
       phrases: widget.phrases,
       onResult: (words, _) {
         if (!mounted || words.trim().isEmpty) return;

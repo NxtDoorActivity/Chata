@@ -111,7 +111,7 @@
   "greetingEvening": "Good evening",
   "notificationsTooltip": "Notifications",
   "notificationsEmptyTitle": "No notifications",
-  "notificationsEmptyBody": "Daily cases and new evidence will appear here.",
+  "notificationsEmptyBody": "Reviews that are due, today's case and unfinished work appear here.",
   "continueLearning": "Continue learning",
   "resume": "Resume",
   "start": "Start",
@@ -1053,5 +1053,138 @@
   "examsByTestlet": "By clinical scenario",
   "examsTestletRounding": "Scenarios are kept whole, so the exam can have a few questions fewer than chosen.",
   "examsChooseSubjects": "Subjects",
-  "examsSubjectsHelp": "Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject."
+  "examsSubjectsHelp": "Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject.",
+  "regionUS": "United States",
+  "regionCA": "Canada",
+  "regionMX": "Mexico",
+  "regionBR": "Brazil",
+  "regionAR": "Argentina",
+  "regionCO": "Colombia",
+  "regionCL": "Chile",
+  "regionES": "Spain",
+  "regionGB": "United Kingdom",
+  "regionIE": "Ireland",
+  "regionFR": "France",
+  "regionIT": "Italy",
+  "regionDE": "Germany",
+  "regionJP": "Japan",
+  "regionCN": "China",
+  "regionAU": "Australia",
+  "regionNZ": "New Zealand",
+  "regionOther": "Other",
+  "settingsEntrySubtitle": "Language, accessibility, privacy, downloads and more",
+  "settingsLearning": "Learning",
+  "settingsRegion": "Region",
+  "settingsDailyGoal": "Daily goal",
+  "settingsDailyGoalValue": "{minutes} minutes a day",
+  "@settingsDailyGoalValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsExamDate": "Exam date",
+  "settingsExamDateNone": "Not set",
+  "settingsExamDateClear": "Clear exam date",
+  "settingsLanguages": "Languages",
+  "settingsAppLanguage": "App language",
+  "settingsContentLanguage": "Content language",
+  "settingsSpeechLanguage": "Speech recognition language",
+  "settingsSameAsApp": "Same as app language",
+  "settingsSameAsContent": "Same as content language",
+  "settingsLanguagesNote": "Content not yet available in the chosen language is shown in English. Translations are not professionally reviewed yet.",
+  "settingsAccessibility": "Accessibility",
+  "settingsTextSize": "Text size",
+  "settingsTextSizeSystem": "System",
+  "settingsTextSizeHelp": "Larger sizes are applied on top of your device's text size.",
+  "settingsReduceMotion": "Reduce motion",
+  "settingsReduceMotionHelp": "Turns off page animations. Your device's reduce-motion setting is always followed.",
+  "settingsVoiceAlternative": "Every voice feature has a typed alternative, and nothing requires precise touch: lists and buttons work with screen readers and keyboards.",
+  "settingsPrivacy": "Privacy",
+  "settingsVoiceProcessing": "Voice processing",
+  "settingsVoiceAccepted": "You accepted the voice notice on {date}.",
+  "@settingsVoiceAccepted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsVoiceNotAccepted": "Not accepted. The notice is shown the first time you use the microphone.",
+  "settingsVoiceWithdraw": "Withdraw",
+  "settingsVoiceWithdrawn": "Voice input is off until you accept the notice again.",
+  "settingsLocalData": "Your profile, progress, cases and exams are stored only on this device. Nothing is sent to a server in this build.",
+  "settingsExport": "Export my data",
+  "settingsExportTitle": "Your data",
+  "settingsExportBody": "{tables} tables, {rows} records. Copy the JSON to keep it.",
+  "@settingsExportBody": {
+    "placeholders": {
+      "tables": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCopy": "Copy",
+  "settingsCopied": "Copied",
+  "settingsDelete": "Delete my learning data",
+  "settingsDeleteConfirm": "Delete all progress, answers, reviews, achievements, cases and exams on this device? This cannot be undone. Your profile, settings and access are kept.",
+  "settingsDeleteAction": "Delete",
+  "settingsDeleted": "Your learning data was deleted.",
+  "settingsDownloads": "Downloads",
+  "settingsDownloadsNote": "Content is bundled with the app in this build. Downloading, updating and removing packages will arrive with the content service.",
+  "settingsPackage": "Version {version} · {items} items · {channel}",
+  "@settingsPackage": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      },
+      "items": {
+        "type": "int"
+      },
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAccount": "Access and account",
+  "settingsAccountNote": "Accounts and sync are not available in this build.",
+  "notificationsTitle": "Notifications",
+  "notificationsInAppNote": "These updates are shown in the app. Notifications on your device need the notification service, which is not connected in this build.",
+  "inboxReviewsBody": "Reviewing now keeps what you've learned.",
+  "inboxDailyCaseBody": "Today's clinical case is ready.",
+  "inboxCaseInProgress": "Case in progress: {title}",
+  "@inboxCaseInProgress": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxCaseInProgressBody": "Continue where you stopped.",
+  "inboxExamInProgressBody": "{answered} of {total} answered. Continue where you stopped.",
+  "@inboxExamInProgressBody": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxBaselineTitle": "Baseline assessment available",
+  "inboxBaselineBody": "It shows your strengths and weaknesses by domain.",
+  "inboxReassessTitle": "Time for a new baseline",
+  "inboxAchievementTitle": "Achievement: {title}",
+  "@inboxAchievementTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

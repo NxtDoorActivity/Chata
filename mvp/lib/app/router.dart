@@ -12,6 +12,7 @@ import '../features/exams/presentation/exam_setup_screen.dart';
 import '../features/exams/presentation/exams_screen.dart';
 import '../features/learn/presentation/lesson_screen.dart';
 import '../features/learn/presentation/subjects_screen.dart';
+import '../features/notifications/presentation/notifications_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/practice/presentation/case_intro_screen.dart';
 import '../features/practice/presentation/review_screen.dart';
@@ -19,6 +20,7 @@ import '../features/profile/presentation/achievements_screen.dart';
 import '../features/profile/presentation/mastery_screen.dart';
 import '../features/practice/presentation/practice_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/profile/presentation/settings_screen.dart';
 import '../features/research/presentation/research_screen.dart';
 import '../features/simulator/presentation/case_report_screen.dart';
 import '../features/simulator/presentation/encounter_screen.dart';
@@ -54,6 +56,8 @@ abstract final class Routes {
   static const profile = '/profile';
   static const mastery = '/profile/mastery';
   static const achievements = '/profile/achievements';
+  static const settings = '/profile/settings';
+  static const notifications = '/notifications';
 }
 
 /// Re-runs router redirects when startup, profile or access state changes.
@@ -106,6 +110,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const OnboardingScreen(),
       ),
       GoRoute(path: Routes.access, builder: (_, _) => const AccessScreen()),
+      GoRoute(
+        path: Routes.notifications,
+        parentNavigatorKey: rootKey,
+        builder: (_, _) => const NotificationsScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
@@ -225,6 +234,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'achievements',
                     builder: (_, _) => const AchievementsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'settings',
+                    builder: (_, _) => const SettingsScreen(),
                   ),
                 ],
               ),

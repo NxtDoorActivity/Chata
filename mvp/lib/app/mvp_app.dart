@@ -22,12 +22,37 @@ class MvpApp extends ConsumerWidget {
       onboardingControllerProvider.select((d) => d.localeTag),
     );
     final tag = profile?.interfaceLocale ?? draftLocale;
+    final reduceMotion =
+        (profile?.reduceMotion ?? false) ||
+        WidgetsBinding
+            .instance
+            .platformDispatcher
+            .accessibilityFeatures
+            .disableAnimations;
+    ThemeData themed(ThemeData t) =>
+        reduceMotion ? AppTheme.withReducedMotion(t) : t;
 
     return MaterialApp.router(
       onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: themed(AppTheme.light()),
+      darkTheme: themed(AppTheme.dark()),
+      themeAnimationDuration: reduceMotion
+          ? Duration.zero
+          : kThemeAnimationDuration,
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(
+            textScaler: switch (profile?.textScale) {
+              final s? => TextScaler.linear(mq.textScaler.scale(1) * s),
+              null => mq.textScaler,
+            },
+            disableAnimations: mq.disableAnimations || reduceMotion,
+          ),
+          child: child!,
+        );
+      },
       themeMode: profile?.themeMode ?? ThemeMode.system,
       locale: tag == null ? null : localeFromTag(tag),
       supportedLocales: appLocales,

@@ -57,6 +57,10 @@ class SqfliteProfileRepository implements ProfileRepository {
         final String s => DateTime.parse(s),
         _ => null,
       },
+      contentLocale: r['content_locale'] as String?,
+      speechLocale: r['speech_locale'] as String?,
+      textScale: (r['text_scale'] as num?)?.toDouble(),
+      reduceMotion: r['reduce_motion'] == 1,
     );
   }
 
@@ -84,6 +88,10 @@ class SqfliteProfileRepository implements ProfileRepository {
       'speech_notice_accepted_at': p.speechNoticeAcceptedAt
           ?.toUtc()
           .toIso8601String(),
+      'content_locale': p.contentLocale,
+      'speech_locale': p.speechLocale,
+      'text_scale': p.textScale,
+      'reduce_motion': p.reduceMotion ? 1 : 0,
       'updated_at': _clock().toUtc().toIso8601String(),
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }

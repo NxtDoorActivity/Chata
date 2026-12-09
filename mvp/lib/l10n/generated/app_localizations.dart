@@ -591,7 +591,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Daily cases and new evidence will appear here.'**
+  /// **'Reviews that are due, today\'s case and unfinished work appear here.'**
   String get notificationsEmptyBody;
 
   /// No description provided for @continueLearning.
@@ -3149,6 +3149,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose none for every subject. A clinical scenario is included whole if any of its questions is in a chosen subject.'**
   String get examsSubjectsHelp;
+
+  /// No description provided for @regionUS.
+  ///
+  /// In en, this message translates to:
+  /// **'United States'**
+  String get regionUS;
+
+  /// No description provided for @regionCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Canada'**
+  String get regionCA;
+
+  /// No description provided for @regionMX.
+  ///
+  /// In en, this message translates to:
+  /// **'Mexico'**
+  String get regionMX;
+
+  /// No description provided for @regionBR.
+  ///
+  /// In en, this message translates to:
+  /// **'Brazil'**
+  String get regionBR;
+
+  /// No description provided for @regionAR.
+  ///
+  /// In en, this message translates to:
+  /// **'Argentina'**
+  String get regionAR;
+
+  /// No description provided for @regionCO.
+  ///
+  /// In en, this message translates to:
+  /// **'Colombia'**
+  String get regionCO;
+
+  /// No description provided for @regionCL.
+  ///
+  /// In en, this message translates to:
+  /// **'Chile'**
+  String get regionCL;
+
+  /// No description provided for @regionES.
+  ///
+  /// In en, this message translates to:
+  /// **'Spain'**
+  String get regionES;
+
+  /// No description provided for @regionGB.
+  ///
+  /// In en, this message translates to:
+  /// **'United Kingdom'**
+  String get regionGB;
+
+  /// No description provided for @regionIE.
+  ///
+  /// In en, this message translates to:
+  /// **'Ireland'**
+  String get regionIE;
+
+  /// No description provided for @regionFR.
+  ///
+  /// In en, this message translates to:
+  /// **'France'**
+  String get regionFR;
+
+  /// No description provided for @regionIT.
+  ///
+  /// In en, this message translates to:
+  /// **'Italy'**
+  String get regionIT;
+
+  /// No description provided for @regionDE.
+  ///
+  /// In en, this message translates to:
+  /// **'Germany'**
+  String get regionDE;
+
+  /// No description provided for @regionJP.
+  ///
+  /// In en, this message translates to:
+  /// **'Japan'**
+  String get regionJP;
+
+  /// No description provided for @regionCN.
+  ///
+  /// In en, this message translates to:
+  /// **'China'**
+  String get regionCN;
+
+  /// No description provided for @regionAU.
+  ///
+  /// In en, this message translates to:
+  /// **'Australia'**
+  String get regionAU;
+
+  /// No description provided for @regionNZ.
+  ///
+  /// In en, this message translates to:
+  /// **'New Zealand'**
+  String get regionNZ;
+
+  /// No description provided for @regionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get regionOther;
+
+  /// No description provided for @settingsEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, accessibility, privacy, downloads and more'**
+  String get settingsEntrySubtitle;
+
+  /// No description provided for @settingsLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get settingsLearning;
+
+  /// No description provided for @settingsRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get settingsRegion;
+
+  /// No description provided for @settingsDailyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get settingsDailyGoal;
+
+  /// No description provided for @settingsDailyGoalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes a day'**
+  String settingsDailyGoalValue(int minutes);
+
+  /// No description provided for @settingsExamDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam date'**
+  String get settingsExamDate;
+
+  /// No description provided for @settingsExamDateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsExamDateNone;
+
+  /// No description provided for @settingsExamDateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear exam date'**
+  String get settingsExamDateClear;
+
+  /// No description provided for @settingsLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get settingsLanguages;
+
+  /// No description provided for @settingsAppLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get settingsAppLanguage;
+
+  /// No description provided for @settingsContentLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Content language'**
+  String get settingsContentLanguage;
+
+  /// No description provided for @settingsSpeechLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition language'**
+  String get settingsSpeechLanguage;
+
+  /// No description provided for @settingsSameAsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as app language'**
+  String get settingsSameAsApp;
+
+  /// No description provided for @settingsSameAsContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as content language'**
+  String get settingsSameAsContent;
+
+  /// No description provided for @settingsLanguagesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Content not yet available in the chosen language is shown in English. Translations are not professionally reviewed yet.'**
+  String get settingsLanguagesNote;
+
+  /// No description provided for @settingsAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility'**
+  String get settingsAccessibility;
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSize;
+
+  /// No description provided for @settingsTextSizeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsTextSizeSystem;
+
+  /// No description provided for @settingsTextSizeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger sizes are applied on top of your device\'s text size.'**
+  String get settingsTextSizeHelp;
+
+  /// No description provided for @settingsReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReduceMotion;
+
+  /// No description provided for @settingsReduceMotionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns off page animations. Your device\'s reduce-motion setting is always followed.'**
+  String get settingsReduceMotionHelp;
+
+  /// No description provided for @settingsVoiceAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'Every voice feature has a typed alternative, and nothing requires precise touch: lists and buttons work with screen readers and keyboards.'**
+  String get settingsVoiceAlternative;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsVoiceProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice processing'**
+  String get settingsVoiceProcessing;
+
+  /// No description provided for @settingsVoiceAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'You accepted the voice notice on {date}.'**
+  String settingsVoiceAccepted(String date);
+
+  /// No description provided for @settingsVoiceNotAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted. The notice is shown the first time you use the microphone.'**
+  String get settingsVoiceNotAccepted;
+
+  /// No description provided for @settingsVoiceWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get settingsVoiceWithdraw;
+
+  /// No description provided for @settingsVoiceWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is off until you accept the notice again.'**
+  String get settingsVoiceWithdrawn;
+
+  /// No description provided for @settingsLocalData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, progress, cases and exams are stored only on this device. Nothing is sent to a server in this build.'**
+  String get settingsLocalData;
+
+  /// No description provided for @settingsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get settingsExport;
+
+  /// No description provided for @settingsExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get settingsExportTitle;
+
+  /// No description provided for @settingsExportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{tables} tables, {rows} records. Copy the JSON to keep it.'**
+  String settingsExportBody(int tables, int rows);
+
+  /// No description provided for @settingsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get settingsCopy;
+
+  /// No description provided for @settingsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get settingsCopied;
+
+  /// No description provided for @settingsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my learning data'**
+  String get settingsDelete;
+
+  /// No description provided for @settingsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all progress, answers, reviews, achievements, cases and exams on this device? This cannot be undone. Your profile, settings and access are kept.'**
+  String get settingsDeleteConfirm;
+
+  /// No description provided for @settingsDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get settingsDeleteAction;
+
+  /// No description provided for @settingsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your learning data was deleted.'**
+  String get settingsDeleted;
+
+  /// No description provided for @settingsDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads'**
+  String get settingsDownloads;
+
+  /// No description provided for @settingsDownloadsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Content is bundled with the app in this build. Downloading, updating and removing packages will arrive with the content service.'**
+  String get settingsDownloadsNote;
+
+  /// No description provided for @settingsPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · {items} items · {channel}'**
+  String settingsPackage(int version, int items, String channel);
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Access and account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsAccountNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts and sync are not available in this build.'**
+  String get settingsAccountNote;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsInAppNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These updates are shown in the app. Notifications on your device need the notification service, which is not connected in this build.'**
+  String get notificationsInAppNote;
+
+  /// No description provided for @inboxReviewsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing now keeps what you\'ve learned.'**
+  String get inboxReviewsBody;
+
+  /// No description provided for @inboxDailyCaseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s clinical case is ready.'**
+  String get inboxDailyCaseBody;
+
+  /// No description provided for @inboxCaseInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Case in progress: {title}'**
+  String inboxCaseInProgress(String title);
+
+  /// No description provided for @inboxCaseInProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you stopped.'**
+  String get inboxCaseInProgressBody;
+
+  /// No description provided for @inboxExamInProgressBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered. Continue where you stopped.'**
+  String inboxExamInProgressBody(int answered, int total);
+
+  /// No description provided for @inboxBaselineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Baseline assessment available'**
+  String get inboxBaselineTitle;
+
+  /// No description provided for @inboxBaselineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It shows your strengths and weaknesses by domain.'**
+  String get inboxBaselineBody;
+
+  /// No description provided for @inboxReassessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a new baseline'**
+  String get inboxReassessTitle;
+
+  /// No description provided for @inboxAchievementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement: {title}'**
+  String inboxAchievementTitle(String title);
 }
 
 class _AppLocalizationsDelegate

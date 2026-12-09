@@ -15,7 +15,7 @@ Each feature in `lib/features/<feature>/` is split by responsibility:
 
 ## Dependency injection and state
 
-Riverpod is both the DI container and state layer. Every repository is exposed through a provider (`contentRepositoryProvider`, `profileRepositoryProvider`, `entitlementRepositoryProvider`, `progressRepositoryProvider`), as are the database (`appDatabaseProvider`, overridden in `main()`), the clock (`clockProvider`) and the bundled-content loader (`bundledPackagesProvider`). Tests replace any of them with `ProviderScope(overrides: …)`.
+Riverpod is both the DI container and state layer. Every repository is exposed through a provider (`contentRepositoryProvider`, `profileRepositoryProvider`, `entitlementRepositoryProvider`, `progressRepositoryProvider`, `personalDataRepositoryProvider` for export and deletion), as are the database (`appDatabaseProvider`, overridden in `main()`), the clock (`clockProvider`) and the bundled-content loader (`bundledPackagesProvider`). Tests replace any of them with `ProviderScope(overrides: …)`.
 
 ## Startup
 
@@ -25,7 +25,7 @@ Riverpod is both the DI container and state layer. Every repository is exposed t
 
 ## Navigation
 
-`go_router` with a `StatefulShellRoute.indexedStack` of five branches (Learn, Practice, Exams, Research, Profile). Full-screen flows (lesson player, case) are pushed on the root navigator. Paths are defined in `Routes` and double as deep-link targets, e.g. `/learn/lesson/<id>`, `/practice/case/<id>`. `AppShell` shows a bottom `NavigationBar` below 600 dp width and a `NavigationRail` above.
+`go_router` with a `StatefulShellRoute.indexedStack` of five branches (Learn, Practice, Exams, Research, Profile). Full-screen flows (lesson player, case, notification center) are pushed on the root navigator; Settings is a child route of Profile. Paths are defined in `Routes` and double as deep-link targets, e.g. `/learn/lesson/<id>`, `/practice/case/<id>`. `AppShell` shows a bottom `NavigationBar` below 600 dp width and a `NavigationRail` above.
 
 ## Data
 
@@ -35,7 +35,7 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 |---|---|---|
 | `content_package` | content | Installed package id + version |
 | `content_item` | content | Typed content items, keyed by (id, locale), JSON payload |
-| `user_profile` | personal | Onboarding answers and preferences |
+| `user_profile` | personal | Onboarding answers and preferences, including content and speech languages, text size and reduced motion (v8) |
 | `user_entitlement` | personal | Trial start, lifetime purchase |
 | `user_lesson_progress` | personal | Resume position and completion per lesson |
 | `user_exercise_attempt` | personal | Every answer with its learning objectives, score and input mode |

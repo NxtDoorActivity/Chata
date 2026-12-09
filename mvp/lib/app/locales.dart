@@ -39,25 +39,25 @@ String matchSupportedTag(Locale device) {
   );
 }
 
-/// Regions offered during onboarding. Names are English for now; localized
-/// region names are tracked in LOCALIZATION.md.
-const regions = <String, String>{
-  'US': 'United States',
-  'CA': 'Canada',
-  'MX': 'Mexico',
-  'BR': 'Brazil',
-  'AR': 'Argentina',
-  'CO': 'Colombia',
-  'CL': 'Chile',
-  'ES': 'Spain',
-  'GB': 'United Kingdom',
-  'IE': 'Ireland',
-  'FR': 'France',
-  'IT': 'Italy',
-  'DE': 'Germany',
-  'JP': 'Japan',
-  'CN': 'China',
-  'AU': 'Australia',
-  'NZ': 'New Zealand',
-  'OTHER': 'Other',
-};
+/// Regions offered during onboarding and in settings, in display order.
+/// Names are localized (`AppLocalizations.region`).
+const regionCodes = <String>[
+  'US',
+  'CA',
+  'MX',
+  'BR',
+  'AR',
+  'CO',
+  'CL',
+  'ES',
+  'GB',
+  'IE',
+  'FR',
+  'IT',
+  'DE',
+  'JP',
+  'CN',
+  'AU',
+  'NZ',
+  'OTHER',
+];

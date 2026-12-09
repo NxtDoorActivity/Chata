@@ -17,6 +17,23 @@ abstract interface class ContentRepository {
   Future<List<ContentItem>> itemsOfType(String type, {required String locale});
 
   Future<ContentItem?> item(String id, {required String locale});
+
+  /// Installed packages, by id.
+  Future<List<InstalledPackage>> installedPackages();
+}
+
+class InstalledPackage {
+  const InstalledPackage({
+    required this.id,
+    required this.version,
+    required this.channel,
+    required this.itemCount,
+  });
+
+  final String id;
+  final int version;
+  final String channel;
+  final int itemCount;
 }
 
 class SqfliteContentRepository implements ContentRepository {
@@ -24,6 +41,25 @@ class SqfliteContentRepository implements ContentRepository {
 
   final AppDatabase _db;
   final Clock _clock;
+
+  @override
+  Future<List<InstalledPackage>> installedPackages() async {
+    final rows = await _db.db.rawQuery('''
+      SELECT p.id, p.version, p.channel, COUNT(i.id) AS items
+      FROM content_package p
+      LEFT JOIN content_item i ON i.package_id = p.id
+      GROUP BY p.id ORDER BY p.id
+    ''');
+    return [
+      for (final r in rows)
+        InstalledPackage(
+          id: r['id']! as String,
+          version: r['version']! as int,
+          channel: r['channel']! as String,
+          itemCount: r['items']! as int,
+        ),
+    ];
+  }
 
   @override
   Future<int> importPackage(ContentPackage package, BuildChannel channel) {
@@ -116,6 +152,11 @@ List<ContentItem> _preferLocale(Iterable<ContentItem> items, String locale) {
 class InMemoryContentRepository implements ContentRepository {
   final _items = <String, ContentItem>{};
   final _packages = <String, int>{};
+  final _installed = <String, InstalledPackage>{};
+
+  @override
+  Future<List<InstalledPackage>> installedPackages() async =>
+      _installed.values.toList()..sort((a, b) => a.id.compareTo(b.id));
 
   @override
   Future<int> importPackage(
@@ -130,6 +171,12 @@ class InMemoryContentRepository implements ContentRepository {
       count++;
     }
     _packages[package.id] = package.version;
+    _installed[package.id] = InstalledPackage(
+      id: package.id,
+      version: package.version,
+      channel: package.channel,
+      itemCount: count,
+    );
     return count;
   }
 

@@ -7,11 +7,19 @@ import '../../content/domain/content.dart';
 import '../domain/curriculum.dart';
 import 'progress_repository.dart';
 
-/// Content language. Follows the interface language until an independent
-/// content-language preference is added (spec §24).
+/// Content language: the learner's choice, or the interface language
+/// (spec §24).
 final contentLocaleProvider = Provider<String>(
   (ref) =>
-      ref.watch(profileProvider).value?.interfaceLocale ??
+      ref.watch(profileProvider).value?.effectiveContentLocale ??
+      ContentLocale.fallback,
+);
+
+/// Speech-recognition language: the learner's choice, or the content
+/// language.
+final speechLanguageProvider = Provider<String>(
+  (ref) =>
+      ref.watch(profileProvider).value?.effectiveSpeechLocale ??
       ContentLocale.fallback,
 );
 

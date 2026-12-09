@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart' show ThemeMode;
+import 'package:material_ui/material_ui.dart' show ThemeMode, ValueGetter;
 
 import '../../learn/domain/curriculum.dart';
 
@@ -66,6 +66,10 @@ class UserProfile {
     required this.themeMode,
     required this.onboardingCompletedAt,
     this.speechNoticeAcceptedAt,
+    this.contentLocale,
+    this.speechLocale,
+    this.textScale,
+    this.reduceMotion = false,
   });
 
   final String interfaceLocale;
@@ -88,28 +92,56 @@ class UserProfile {
   /// §33). Voice input is not started before this is set.
   final DateTime? speechNoticeAcceptedAt;
 
+  /// Content and speech-recognition languages (spec §24). Null follows the
+  /// interface language (speech: the content language).
+  final String? contentLocale;
+  final String? speechLocale;
+
+  /// Text size multiplier on top of the system setting; null follows the
+  /// system only.
+  final double? textScale;
+
+  /// Reduces animation even when the system setting does not.
+  final bool reduceMotion;
+
+  String get effectiveContentLocale => contentLocale ?? interfaceLocale;
+  String get effectiveSpeechLocale => speechLocale ?? effectiveContentLocale;
+
+  /// Nullable fields take a getter so they can be cleared.
   UserProfile copyWith({
     String? interfaceLocale,
+    String? region,
     Profession? profession,
+    ValueGetter<DateTime?>? examDate,
+    int? dailyGoalMinutes,
     ThemeMode? themeMode,
     bool? notifyDailyCase,
     bool? notifyDailyEvidence,
-    DateTime? speechNoticeAcceptedAt,
+    ValueGetter<DateTime?>? speechNoticeAcceptedAt,
+    ValueGetter<String?>? contentLocale,
+    ValueGetter<String?>? speechLocale,
+    ValueGetter<double?>? textScale,
+    bool? reduceMotion,
   }) => UserProfile(
     interfaceLocale: interfaceLocale ?? this.interfaceLocale,
-    region: region,
+    region: region ?? this.region,
     profession: profession ?? this.profession,
     learnerStatus: learnerStatus,
     objectives: objectives,
-    examDate: examDate,
-    dailyGoalMinutes: dailyGoalMinutes,
+    examDate: examDate == null ? this.examDate : examDate(),
+    dailyGoalMinutes: dailyGoalMinutes ?? this.dailyGoalMinutes,
     researchInterests: researchInterests,
     notifyDailyCase: notifyDailyCase ?? this.notifyDailyCase,
     notifyDailyEvidence: notifyDailyEvidence ?? this.notifyDailyEvidence,
     notifyTime: notifyTime,
     themeMode: themeMode ?? this.themeMode,
     onboardingCompletedAt: onboardingCompletedAt,
-    speechNoticeAcceptedAt:
-        speechNoticeAcceptedAt ?? this.speechNoticeAcceptedAt,
+    speechNoticeAcceptedAt: speechNoticeAcceptedAt == null
+        ? this.speechNoticeAcceptedAt
+        : speechNoticeAcceptedAt(),
+    contentLocale: contentLocale == null ? this.contentLocale : contentLocale(),
+    speechLocale: speechLocale == null ? this.speechLocale : speechLocale(),
+    textScale: textScale == null ? this.textScale : textScale(),
+    reduceMotion: reduceMotion ?? this.reduceMotion,
   );
 }

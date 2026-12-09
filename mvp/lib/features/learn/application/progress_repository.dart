@@ -264,6 +264,12 @@ class InMemoryProgressRepository implements ProgressRepository {
   final attempts = <ExerciseAttempt>[];
   final reviews = <String, ReviewItem>{};
 
+  void clear() {
+    _progress.clear();
+    attempts.clear();
+    reviews.clear();
+  }
+
   @override
   Future<List<ReviewItem>> reviewItems() async => reviews.values.toList();
 

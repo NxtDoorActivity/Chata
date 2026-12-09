@@ -49,4 +49,26 @@ extension DomainLabels on AppLocalizations {
     'advanced' => difficultyAdvanced,
     _ => d,
   };
+
+  /// Region names in the interface language (codes from `regionCodes`).
+  String region(String code) => switch (code) {
+    'US' => regionUS,
+    'CA' => regionCA,
+    'MX' => regionMX,
+    'BR' => regionBR,
+    'AR' => regionAR,
+    'CO' => regionCO,
+    'CL' => regionCL,
+    'ES' => regionES,
+    'GB' => regionGB,
+    'IE' => regionIE,
+    'FR' => regionFR,
+    'IT' => regionIT,
+    'DE' => regionDE,
+    'JP' => regionJP,
+    'CN' => regionCN,
+    'AU' => regionAU,
+    'NZ' => regionNZ,
+    _ => regionOther,
+  };
 }

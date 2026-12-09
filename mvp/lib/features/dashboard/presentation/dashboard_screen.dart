@@ -49,7 +49,7 @@ class DashboardScreen extends ConsumerWidget {
                   IconButton(
                     tooltip: l.notificationsTooltip,
                     icon: const Icon(Icons.notifications_none),
-                    onPressed: () => _showNotifications(context),
+                    onPressed: () => context.push(Routes.notifications),
                   ),
                 ],
               ),
@@ -132,21 +132,6 @@ class DashboardScreen extends ConsumerWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-
-  void _showNotifications(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (_) => SafeArea(
-        child: EmptyState(
-          icon: Icons.notifications_none,
-          title: l.notificationsEmptyTitle,
-          message: l.notificationsEmptyBody,
         ),
       ),
     );

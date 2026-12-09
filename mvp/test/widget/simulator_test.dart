@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:mvp_sports_medicine/core/speech/speech_service.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/engagement.dart';
 
 import '../support/harness.dart';
@@ -195,6 +196,59 @@ void main() {
 
     final saved = (await h.cases.active(_case))!;
     expect(saved.difficulty.name, 'advanced');
+  });
+
+  testWidgets('history questions can be spoken, checked, then asked', (
+    tester,
+  ) async {
+    final h = await openEncounter(tester);
+    h.speech.script = ['where does', 'where does it hurt'];
+    await tester.tap(find.byTooltip('Dictate'));
+    await settle(tester);
+    await tapText(tester, 'Continue');
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller!.text, 'where does it hurt');
+    expect(find.textContaining('outside of my shoulder'), findsNothing);
+    expect(h.speech.phrases, contains('where'));
+
+    await tester.tap(find.byTooltip('Ask'));
+    await settle(tester);
+    expect(find.textContaining('outside of my shoulder'), findsOneWidget);
+
+    await ask(tester, 'Any numbness?');
+    final events = (await h.cases.active(_case))!.state['events'] as List;
+    expect(
+      [for (final e in events) (e as Map)['spoken'] ?? false],
+      [true, false],
+    );
+  });
+
+  testWidgets('a recognition failure is shown and nothing is asked', (
+    tester,
+  ) async {
+    final h = await openEncounter(tester);
+    h.speech.initFailure = SpeechFailure.permissionDenied;
+    await tester.tap(find.byTooltip('Dictate'));
+    await settle(tester);
+    await tapText(tester, 'Continue');
+    expect(find.textContaining('Microphone'), findsOneWidget);
+    expect(await h.cases.active(_case), isNull);
+  });
+
+  testWidgets('advanced assessments can be named aloud', (tester) async {
+    final h = await openEncounter(tester, level: 'Advanced');
+    await tapText(tester, 'Examination');
+    h.speech.script = ['hawkins'];
+    await tester.tap(find.byTooltip('Dictate').last);
+    await settle(tester);
+    await tapText(tester, 'Continue');
+    await tester.tap(find.byTooltip('Perform'));
+    await settle(tester);
+    expect(find.textContaining('Positive: reproduces'), findsOneWidget);
+    expect(h.speech.phrases, contains('Hawkins–Kennedy test'));
+    final events = (await h.cases.active(_case))!.state['events'] as List;
+    expect((events.single as Map)['spoken'], isTrue);
   });
 
   testWidgets('an unfinished evaluation can be resumed', (tester) async {

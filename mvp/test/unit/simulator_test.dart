@@ -134,6 +134,25 @@ void main() {
       },
     );
 
+    test('spoken input is recorded; guided questions never are', () {
+      var e = Encounter(demo)
+          .ask('where does it hurt', testNow, spoken: true)
+          .ask('', testNow, intentId: 'h.onset', spoken: true)
+          .request('hawkins', testNow, spoken: true);
+      e = Encounter.fromJson(demo, e.toJson());
+      expect([for (final x in e.events) x.spoken], [true, false, true]);
+    });
+
+    test('recognizer hints give nothing away', () {
+      final hints = Encounter(demo).questionPhrases.join(' ').toLowerCase();
+      for (final h in demo.history) {
+        expect(hints, isNot(contains(h.reply.toLowerCase())));
+      }
+      for (final word in ['tendin', 'tubercle', 'positive', 'arc']) {
+        expect(hints, isNot(contains(word)), reason: word);
+      }
+    });
+
     test('unknown ids are rejected', () {
       expect(
         () => Encounter(demo).perform('x.nope', testNow),

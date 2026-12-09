@@ -3,6 +3,7 @@
 ## Unreleased
 
 Added
+- Voice questions in the clinical simulator: speak a history question or, at advanced level, the name of an assessment; the transcript is shown for checking before it is sent.
 - Completed clinical cases earn XP (once per case per day), count toward streaks, and add evidence to the mastery of the learning objectives they apply. The report shows XP earned, mastery changes and recommended lessons. New achievements: First case, Safe and thorough.
 - Demo case linked to two rotator cuff objectives (case facts version 3).
 - Simulator difficulty levels, chosen on the case intro: beginner (suggested questions, relevant assessments, teaching notes), intermediate (suggestions on request, full searchable list) and advanced (no suggestions; assessments named from memory). The level is shown during the case and in the report.
@@ -34,7 +35,7 @@ Fixed
 - Review screen header no longer overflows when the demo label is shown on narrow screens.
 
 Changed
-- The speech processing notice is shared by voice recall and note dictation.
+- The speech processing notice is shared by voice recall, note dictation and simulator voice questions.
 - The simulator's Finish button moved to the Note tab.
 - Profile separates demonstrated performance (lessons, mastery) from activity (streak, XP, achievements).
 - Lessons are listed in curriculum order (subject, unit, chapter).

@@ -1,8 +1,8 @@
 # Clinical Simulator — Design
 
-Status: **in progress** (milestone 4). Implemented (D-020): the `clinicalCase` facts item, kept apart from the intro; the deterministic encounter engine (`lib/features/simulator/domain/`); History, Examination, Assessment, Plan and Note (SOAP, D-021) tabs; beginner, intermediate and advanced levels (D-022); results feeding XP, streaks, achievements and mastery, with recommended lessons in the report (D-023); rubric scoring with safety caps; the report with timeline; saved, resumable sessions (`user_case_session`); one unreviewed demo case.
+Status: **in progress** (milestone 4). Implemented (D-020): the `clinicalCase` facts item, kept apart from the intro; the deterministic encounter engine (`lib/features/simulator/domain/`); History, Examination, Assessment, Plan and Note (SOAP, D-021) tabs; beginner, intermediate and advanced levels (D-022); results feeding XP, streaks, achievements and mastery, with recommended lessons in the report (D-023); spoken questions and assessment requests (D-024); rubric scoring with safety caps; the report with timeline; saved, resumable sessions (`user_case_session`); one unreviewed demo case.
 
-Not yet built: voice questions, the interactive body model for observation and palpation (waits for artwork, D-016), animations, emergency scenarios, scenario selection, references in the report, and an optional LLM interpreter.
+Not yet built: the interactive body model for observation and palpation (waits for artwork, D-016), animations, emergency scenarios, scenario selection, references in the report, and an optional LLM interpreter.
 
 ## Principles
 

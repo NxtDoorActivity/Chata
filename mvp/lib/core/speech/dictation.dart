@@ -42,13 +42,16 @@ Future<bool> confirmSpeechNotice(BuildContext context, WidgetRef ref) async {
 }
 
 /// A microphone button that appends dictated text to [controller] on a new
-/// line. The text stays editable; nothing is stored but the text itself.
+/// line, or replaces it with [replace]. The text stays editable; nothing is
+/// stored but the text itself.
 class DictationButton extends ConsumerStatefulWidget {
   const DictationButton({
     super.key,
     required this.controller,
     required this.onChanged,
     this.phrases = const [],
+    this.replace = false,
+    this.onMessage,
   });
 
   final TextEditingController controller;
@@ -56,6 +59,13 @@ class DictationButton extends ConsumerStatefulWidget {
 
   /// Vocabulary hints for the recognizer.
   final List<String> phrases;
+
+  /// Replace the field's text instead of adding a line.
+  final bool replace;
+
+  /// When set, the button is a compact icon and status messages (listening,
+  /// failures) go here for the parent to show.
+  final ValueChanged<String?>? onMessage;
 
   @override
   ConsumerState<DictationButton> createState() => _DictationButtonState();
@@ -84,7 +94,9 @@ class _DictationButtonState extends ConsumerState<DictationButton> {
       return;
     }
     final before = widget.controller.text;
-    final prefix = before.trim().isEmpty ? '' : '${before.trimRight()}\n';
+    final prefix = widget.replace || before.trim().isEmpty
+        ? ''
+        : '${before.trimRight()}\n';
     var heard = false;
     setState(() => _listening = true);
     await speech.listen(
@@ -121,6 +133,20 @@ class _DictationButtonState extends ConsumerState<DictationButton> {
       SpeechFailure.failed => l.voiceFailed,
       null => _listening ? l.voiceListening : null,
     };
+    if (widget.onMessage case final report?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => report(message));
+      return _listening
+          ? IconButton(
+              tooltip: l.voiceStop,
+              icon: const Icon(Icons.stop),
+              onPressed: _stop,
+            )
+          : IconButton(
+              tooltip: l.dictate,
+              icon: const Icon(Icons.mic_none),
+              onPressed: _start,
+            );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

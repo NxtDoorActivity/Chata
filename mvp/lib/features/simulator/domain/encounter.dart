@@ -12,6 +12,7 @@ class EncounterEvent {
     this.targetId,
     this.match = MatchKind.matched,
     this.repeat = false,
+    this.spoken = false,
   });
 
   factory EncounterEvent.fromJson(Map<String, dynamic> j) => EncounterEvent(
@@ -21,6 +22,7 @@ class EncounterEvent {
     targetId: j['target'] as String?,
     match: MatchKind.values.byName(j['match'] as String? ?? 'matched'),
     repeat: j['repeat'] as bool? ?? false,
+    spoken: j['spoken'] as bool? ?? false,
   );
 
   final EventKind kind;
@@ -36,6 +38,10 @@ class EncounterEvent {
   /// A recalled assessment that had already been performed.
   final bool repeat;
 
+  /// The input came from speech recognition (kept for reviewing recognition
+  /// quality; never used in scoring).
+  final bool spoken;
+
   Map<String, dynamic> toJson() => {
     'kind': kind.name,
     'at': at.toUtc().toIso8601String(),
@@ -43,6 +49,7 @@ class EncounterEvent {
     'target': ?targetId,
     if (kind == EventKind.question || input != null) 'match': match.name,
     if (repeat) 'repeat': true,
+    if (spoken) 'spoken': true,
   };
 }
 
@@ -214,6 +221,19 @@ class Encounter {
   List<HistoryIntent> get suggestedQuestions =>
       offersSuggestions ? _case.history : const [];
 
+  /// Recognizer vocabulary hints for history questions: the intents'
+  /// question words. They contain no findings.
+  List<String> get questionPhrases => {
+    for (final h in _case.history)
+      for (final g in h.keywords)
+        for (final k in g) k.replaceAll('*', ''),
+  }.toList();
+
+  /// Recognizer hints for naming assessments: every label and alias.
+  List<String> get examPhrases => [
+    for (final x in _case.exam) ...[x.label, ...x.aliases],
+  ];
+
   /// Assessments listed for choosing; results stay hidden until performed.
   /// Beginners see only relevant ones; advanced learners see none.
   List<ExamItem> get examOptions => switch (difficulty) {
@@ -230,7 +250,14 @@ class Encounter {
   /// Treatment and disposition options, in authored order.
   List<ManagementOption> get managementOptions => _case.management;
 
-  Encounter ask(String question, DateTime at, {String? intentId}) {
+  /// Asks a history question, typed or [spoken], or a guided one by
+  /// [intentId].
+  Encounter ask(
+    String question,
+    DateTime at, {
+    String? intentId,
+    bool spoken = false,
+  }) {
     final IntentMatch m = intentId != null
         ? _guided(intentId)
         : IntentMatcher.match(_case.history, question);
@@ -241,6 +268,7 @@ class Encounter {
         input: intentId == null ? question.trim() : null,
         targetId: m.intent?.id,
         match: m.kind,
+        spoken: spoken && intentId == null,
       ),
     );
   }
@@ -263,7 +291,7 @@ class Encounter {
 
   /// Performs an assessment named from memory. A name the case does not
   /// know is recorded, and reveals nothing.
-  Encounter request(String name, DateTime at) {
+  Encounter request(String name, DateTime at, {bool spoken = false}) {
     final m = ExamMatcher.match(_case.exam, name);
     if (m.item != null && isPerformed(m.item!.id)) {
       return _with(
@@ -274,6 +302,7 @@ class Encounter {
           targetId: m.item!.id,
           match: MatchKind.matched,
           repeat: true,
+          spoken: spoken,
         ),
       );
     }
@@ -284,6 +313,7 @@ class Encounter {
         input: name.trim(),
         targetId: m.item?.id,
         match: m.kind,
+        spoken: spoken,
       ),
     );
   }

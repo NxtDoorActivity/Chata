@@ -118,11 +118,21 @@ class _HistoryTabState extends ConsumerState<_HistoryTab> {
     super.dispose();
   }
 
+  /// The question came from speech (the learner may have corrected it).
+  bool _spoken = false;
+  String? _voiceMessage;
+
+  void _onVoiceMessage(String? m) {
+    if (mounted && m != _voiceMessage) setState(() => _voiceMessage = m);
+  }
+
   void _send() {
     final q = _input.text.trim();
     if (q.isEmpty) return;
+    final spoken = _spoken;
     _input.clear();
-    ref.read(encounterProvider(widget.caseId).notifier).ask(q);
+    _spoken = false;
+    ref.read(encounterProvider(widget.caseId).notifier).ask(q, spoken: spoken);
   }
 
   @override
@@ -189,25 +199,45 @@ class _HistoryTabState extends ConsumerState<_HistoryTab> {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 8, 12),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: TextField(
-                    controller: _input,
-                    textInputAction: TextInputAction.send,
-                    onSubmitted: (_) => _send(),
-                    decoration: InputDecoration(
-                      hintText: l.encounterAskHint,
-                      border: const OutlineInputBorder(),
-                      isDense: true,
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _input,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => _send(),
+                        decoration: InputDecoration(
+                          hintText: l.encounterAskHint,
+                          border: const OutlineInputBorder(),
+                          isDense: true,
+                        ),
+                      ),
+                    ),
+                    DictationButton(
+                      controller: _input,
+                      replace: true,
+                      phrases: e.questionPhrases,
+                      onChanged: (_) => _spoken = true,
+                      onMessage: _onVoiceMessage,
+                    ),
+                    IconButton(
+                      tooltip: l.encounterAsk,
+                      icon: const Icon(Icons.send),
+                      onPressed: _send,
+                    ),
+                  ],
+                ),
+                if (_voiceMessage case final m?)
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      m,
+                      style: TextStyle(color: t.textSecondary, fontSize: 13),
                     ),
                   ),
-                ),
-                IconButton(
-                  tooltip: l.encounterAsk,
-                  icon: const Icon(Icons.send),
-                  onPressed: _send,
-                ),
               ],
             ),
           ),
@@ -316,11 +346,22 @@ class _ExamTabState extends ConsumerState<_ExamTab> {
     super.dispose();
   }
 
+  bool _spoken = false;
+  String? _voiceMessage;
+
+  void _onVoiceMessage(String? m) {
+    if (mounted && m != _voiceMessage) setState(() => _voiceMessage = m);
+  }
+
   void _request() {
     final name = _recall.text.trim();
     if (name.isEmpty) return;
+    final spoken = _spoken;
     _recall.clear();
-    ref.read(encounterProvider(widget.caseId).notifier).request(name);
+    _spoken = false;
+    ref
+        .read(encounterProvider(widget.caseId).notifier)
+        .request(name, spoken: spoken);
   }
 
   /// Advanced: assessments are named from memory; nothing is listed.
@@ -347,6 +388,13 @@ class _ExamTabState extends ConsumerState<_ExamTab> {
                 ),
               ),
             ),
+            DictationButton(
+              controller: _recall,
+              replace: true,
+              phrases: e.examPhrases,
+              onChanged: (_) => _spoken = true,
+              onMessage: _onVoiceMessage,
+            ),
             IconButton(
               tooltip: l.encounterPerform,
               icon: const Icon(Icons.play_arrow),
@@ -354,6 +402,14 @@ class _ExamTabState extends ConsumerState<_ExamTab> {
             ),
           ],
         ),
+        if (_voiceMessage case final m?)
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              m,
+              style: TextStyle(color: t.textSecondary, fontSize: 13),
+            ),
+          ),
         const SizedBox(height: 8),
         for (final r in e.examRequests.reversed)
           if (r.item != null && r.repeat)

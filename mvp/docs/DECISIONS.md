@@ -99,6 +99,8 @@ Plan options stay a list at every level for now, and anatomical labels wait for 
 - *Mastery.* Each case lists the lesson learning objectives it applies. The list is kept with the hidden facts, because objective names can hint at the diagnosis. Each case's latest score is added to each of those objectives' accuracy as one more item. A case can't replace answering every exercise or retention across days, so cases alone give at most Developing, and a weak case result can lower accuracy. Recommendations therefore reflect simulator performance through mastery.
 - *Report.* At submission the app records XP earned, each case objective's mastery level before and after, and lessons with a case objective below Proficient. These are stored with the session because mastery moves on afterwards, and the report shows them with "XP reflects activity, not clinical skill".
 
+**D-024 Voice questions in the simulator.** The history question field and the advanced assessment field each have a microphone button. It uses the speech notice and recognizer from voice recall (D-015). The transcript replaces the field's text, and the learner checks or corrects it before tapping Ask or Perform, so a misheard question is never sent unseen. Recognition hints are the intents' question words and the assessments' names, which contain no findings (tested). Each timeline event records whether its text came from speech, for reviewing recognition quality; scoring never uses it. Failures show a message and send nothing. Guided questions are never marked as spoken.
+
 ## Open questions
 
 | ID | Question | Recommendation |

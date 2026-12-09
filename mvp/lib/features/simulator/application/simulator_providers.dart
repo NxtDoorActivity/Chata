@@ -321,13 +321,16 @@ class EncounterController extends AsyncNotifier<EncounterSession> {
     ref.invalidate(activeCaseSessionProvider(caseId));
   }
 
-  Future<void> ask(String question, {String? intentId}) =>
-      _apply((e, now) => e.ask(question, now, intentId: intentId));
+  Future<void> ask(String question, {String? intentId, bool spoken = false}) =>
+      _apply(
+        (e, now) => e.ask(question, now, intentId: intentId, spoken: spoken),
+      );
 
   Future<void> perform(String itemId) =>
       _apply((e, now) => e.perform(itemId, now));
 
-  Future<void> request(String name) => _apply((e, now) => e.request(name, now));
+  Future<void> request(String name, {bool spoken = false}) =>
+      _apply((e, now) => e.request(name, now, spoken: spoken));
 
   Future<void> editDraft(EncounterDraft Function(EncounterDraft d) f) =>
       _apply((e, _) => e.withDraft(f(e.draft)));

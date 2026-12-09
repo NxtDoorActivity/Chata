@@ -87,3 +87,96 @@ abstract final class IntentMatcher {
     return false;
   }
 }
+
+class ExamMatch {
+  const ExamMatch(this.kind, [this.item]);
+
+  final MatchKind kind;
+  final ExamItem? item;
+}
+
+/// Maps an assessment named from memory (advanced difficulty) to one of the
+/// case's assessments, by its label or an alias.
+///
+/// The whole request is compared with each name, ignoring filler words
+/// ("palpate", "test", "check") and spacing, with the recall grader's typo
+/// tolerance. The closest name wins; a tie is ambiguous. Assessments the
+/// case does not list are never invented.
+abstract final class ExamMatcher {
+  static const ignore = {
+    'a',
+    'an',
+    'the',
+    'of',
+    'for',
+    'to',
+    'on',
+    'i',
+    'will',
+    'lets',
+    'let',
+    'please',
+    'do',
+    'perform',
+    'performing',
+    'check',
+    'checking',
+    'assess',
+    'assessing',
+    'assessment',
+    'test',
+    'tests',
+    'testing',
+    'sign',
+    'palpate',
+    'palpating',
+    'palpation',
+    'observe',
+    'look',
+    'at',
+    'measure',
+    'right',
+    'left',
+    'shoulder',
+    'his',
+    'her',
+    'their',
+    'patient',
+    's',
+  };
+
+  static String _key(String s) => [
+    for (final t in RecallGrader.normalize(s).split(' '))
+      if (t.isNotEmpty && !ignore.contains(t)) t,
+  ].join();
+
+  static ExamMatch match(List<ExamItem> items, String request) {
+    final q = _key(request);
+    if (q.isEmpty) return const ExamMatch(MatchKind.unrecognized);
+    int? best;
+    final winners = <ExamItem>{};
+    for (final x in items) {
+      for (final form in [x.label, ...x.aliases]) {
+        final k = _key(form);
+        if (k.isEmpty) continue;
+        final longer = k.length > q.length ? k : q;
+        final tolerance = RecallGrader.typoTolerance(longer);
+        final d = RecallGrader.editDistance(q, k, limit: tolerance);
+        if (d > tolerance) continue;
+        if (best == null || d < best) {
+          best = d;
+          winners
+            ..clear()
+            ..add(x);
+        } else if (d == best) {
+          winners.add(x);
+        }
+      }
+    }
+    return switch (winners.length) {
+      0 => const ExamMatch(MatchKind.unrecognized),
+      1 => ExamMatch(MatchKind.matched, winners.single),
+      _ => const ExamMatch(MatchKind.ambiguous),
+    };
+  }
+}

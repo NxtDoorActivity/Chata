@@ -11,6 +11,7 @@ class EncounterEvent {
     this.input,
     this.targetId,
     this.match = MatchKind.matched,
+    this.repeat = false,
   });
 
   factory EncounterEvent.fromJson(Map<String, dynamic> j) => EncounterEvent(
@@ -19,6 +20,7 @@ class EncounterEvent {
     input: j['input'] as String?,
     targetId: j['target'] as String?,
     match: MatchKind.values.byName(j['match'] as String? ?? 'matched'),
+    repeat: j['repeat'] as bool? ?? false,
   );
 
   final EventKind kind;
@@ -31,12 +33,16 @@ class EncounterEvent {
   final String? targetId;
   final MatchKind match;
 
+  /// A recalled assessment that had already been performed.
+  final bool repeat;
+
   Map<String, dynamic> toJson() => {
     'kind': kind.name,
     'at': at.toUtc().toIso8601String(),
     'input': ?input,
     'target': ?targetId,
-    if (kind == EventKind.question) 'match': match.name,
+    if (kind == EventKind.question || input != null) 'match': match.name,
+    if (repeat) 'repeat': true,
   };
 }
 
@@ -117,6 +123,24 @@ class HistoryExchange {
   final HistoryIntent? intent;
 }
 
+/// An assessment named from memory and its outcome. [item] is null when
+/// the case has no such assessment.
+class ExamRequest {
+  const ExamRequest({
+    required this.input,
+    required this.match,
+    required this.item,
+    this.repeat = false,
+  });
+
+  final String? input;
+
+  /// Named again after it was already performed.
+  final bool repeat;
+  final MatchKind match;
+  final ExamItem? item;
+}
+
 /// A finding the learner has obtained, which can be cited as evidence.
 class DiscoveredFinding {
   const DiscoveredFinding({
@@ -142,6 +166,7 @@ class Encounter {
     this._case, {
     this.events = const [],
     this.draft = const EncounterDraft(),
+    this.difficulty = CaseDifficulty.intermediate,
   });
 
   factory Encounter.fromJson(ClinicalCase c, Map<String, dynamic> j) =>
@@ -154,21 +179,53 @@ class Encounter {
         draft: EncounterDraft.fromJson(
           (j['draft'] as Map?)?.cast<String, dynamic>() ?? const {},
         ),
+        difficulty: CaseDifficulty.parse(j['difficulty'] as String?),
       );
 
   final ClinicalCase _case;
   final List<EncounterEvent> events;
   final EncounterDraft draft;
+  final CaseDifficulty difficulty;
+
+  /// Difficulty can change only before the first action.
+  bool get started => events.isNotEmpty;
+
+  Encounter withDifficulty(CaseDifficulty d) {
+    if (started) throw StateError('Difficulty is fixed once started');
+    return Encounter(_case, draft: draft, difficulty: d);
+  }
+
+  /// Beginner: suggestions always shown. Intermediate: on request.
+  /// Advanced: none.
+  bool get offersSuggestions => difficulty != CaseDifficulty.advanced;
+  bool get suggestionsShownByDefault => difficulty == CaseDifficulty.beginner;
+
+  /// Advanced learners name assessments from memory.
+  bool get examByRecall => difficulty == CaseDifficulty.advanced;
+
+  /// Beginners get a teaching note after each assessment.
+  bool get showsTeachingNotes => difficulty == CaseDifficulty.beginner;
 
   String get caseId => _case.caseId;
   int get caseVersion => _case.version;
 
   /// Questions offered as guided prompts. Their wording never contains a
   /// finding.
-  List<HistoryIntent> get suggestedQuestions => _case.history;
+  List<HistoryIntent> get suggestedQuestions =>
+      offersSuggestions ? _case.history : const [];
 
-  /// Assessments that can be performed; results stay hidden until then.
-  List<ExamItem> get examOptions => _case.exam;
+  /// Assessments listed for choosing; results stay hidden until performed.
+  /// Beginners see only relevant ones; advanced learners see none.
+  List<ExamItem> get examOptions => switch (difficulty) {
+    CaseDifficulty.beginner => [
+      for (final x in _case.exam)
+        if (x.relevance != Relevance.unnecessary &&
+            x.relevance != Relevance.contraindicated)
+          x,
+    ],
+    CaseDifficulty.intermediate => _case.exam,
+    CaseDifficulty.advanced => const [],
+  };
 
   /// Treatment and disposition options, in authored order.
   List<ManagementOption> get managementOptions => _case.management;
@@ -204,11 +261,54 @@ class Encounter {
     );
   }
 
-  Encounter withDraft(EncounterDraft d) =>
-      Encounter(_case, events: events, draft: d);
+  /// Performs an assessment named from memory. A name the case does not
+  /// know is recorded, and reveals nothing.
+  Encounter request(String name, DateTime at) {
+    final m = ExamMatcher.match(_case.exam, name);
+    if (m.item != null && isPerformed(m.item!.id)) {
+      return _with(
+        EncounterEvent(
+          kind: EventKind.exam,
+          at: at,
+          input: name.trim(),
+          targetId: m.item!.id,
+          match: MatchKind.matched,
+          repeat: true,
+        ),
+      );
+    }
+    return _with(
+      EncounterEvent(
+        kind: EventKind.exam,
+        at: at,
+        input: name.trim(),
+        targetId: m.item?.id,
+        match: m.kind,
+      ),
+    );
+  }
 
-  Encounter _with(EncounterEvent e) =>
-      Encounter(_case, events: [...events, e], draft: draft);
+  /// Assessment requests in order, for the free-recall view.
+  List<ExamRequest> get examRequests => [
+    for (final e in events)
+      if (e.kind == EventKind.exam)
+        ExamRequest(
+          input: e.input,
+          match: e.match,
+          item: e.targetId == null ? null : _case.examItem(e.targetId!),
+          repeat: e.repeat,
+        ),
+  ];
+
+  Encounter withDraft(EncounterDraft d) =>
+      Encounter(_case, events: events, draft: d, difficulty: difficulty);
+
+  Encounter _with(EncounterEvent e) => Encounter(
+    _case,
+    events: [...events, e],
+    draft: draft,
+    difficulty: difficulty,
+  );
 
   List<HistoryExchange> get exchanges => [
     for (final e in events)
@@ -231,7 +331,8 @@ class Encounter {
   /// Performed exam items, in the order they were performed.
   List<ExamItem> get performed => [
     for (final e in events)
-      if (e.kind == EventKind.exam) ?_case.examItem(e.targetId!),
+      if (e.kind == EventKind.exam && e.targetId != null && !e.repeat)
+        ?_case.examItem(e.targetId!),
   ];
 
   /// Every fact obtained so far, history first, for citing as evidence.
@@ -305,11 +406,15 @@ class Encounter {
   String describe(EncounterEvent e) => switch (e.kind) {
     EventKind.question =>
       e.input ?? _case.intent(e.targetId ?? '')?.prompt ?? '',
-    EventKind.exam => _case.examItem(e.targetId!)?.label ?? e.targetId!,
+    EventKind.exam =>
+      e.targetId == null
+          ? e.input ?? ''
+          : _case.examItem(e.targetId!)?.label ?? e.targetId!,
   };
 
   Map<String, dynamic> toJson() => {
     'events': [for (final e in events) e.toJson()],
     'draft': draft.toJson(),
+    'difficulty': difficulty.name,
   };
 }

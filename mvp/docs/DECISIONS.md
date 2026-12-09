@@ -86,6 +86,13 @@ All weights and thresholds are initial values for clinical rubric review. The de
 
 The matching is conservative: it can miss unusual wording, but never credits a contradiction. Rubrics and the example note need clinical review.
 
+**D-022 Simulator difficulty levels.** The learner picks a level on the case intro. It defaults to the case's own level, is stored with the session, and is fixed once the first question or assessment is made. Findings, rubrics and scoring are the same at every level; only guidance differs (spec §18.13).
+- *Beginner.* Suggested questions are shown. The exam list shows only assessments relevant to the case (unnecessary and contraindicated ones are left out). Each performed assessment shows its teaching note, labelled "Teaching note" and set apart from the clinical finding.
+- *Intermediate.* Suggested questions are hidden behind "Show suggested questions". The full exam list is searchable. Feedback comes in the report.
+- *Advanced.* No suggested questions and no exam list. The learner names each assessment. The name is compared as a whole with each assessment's label and aliases, ignoring filler words ("palpate", "test", "check") and spacing, with the grader's typo tolerance. The closest wins, and a tie is reported as ambiguous. A name the case doesn't list gets "not available in this case", is kept on the timeline, and reveals nothing. Naming an assessment again is shown as already performed.
+
+Plan options stay a list at every level for now, and anatomical labels wait for the body-model artwork (D-016). The report shows the level. Scores are not adjusted by level, so a beginner score and an advanced score are not equivalent; the level is shown so they aren't read as if they were.
+
 ## Open questions
 
 | ID | Question | Recommendation |

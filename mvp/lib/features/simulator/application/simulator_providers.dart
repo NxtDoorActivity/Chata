@@ -37,6 +37,9 @@ class CaseSession {
   final bool? safetyFlagged;
 
   bool get isComplete => completedAt != null;
+
+  CaseDifficulty get difficulty =>
+      CaseDifficulty.parse(state['difficulty'] as String?);
 }
 
 abstract interface class CaseSessionRepository {
@@ -166,6 +169,24 @@ final activeCaseSessionProvider = FutureProvider.family<CaseSession?, String>(
   (ref, caseId) => ref.watch(caseSessionRepositoryProvider).active(caseId),
 );
 
+/// The difficulty chosen on the case intro for the next new session; null
+/// means the case's own level.
+class ChosenDifficulty extends Notifier<CaseDifficulty?> {
+  ChosenDifficulty(this.caseId);
+
+  final String caseId;
+
+  @override
+  CaseDifficulty? build() => null;
+
+  void choose(CaseDifficulty d) => state = d;
+}
+
+final chosenDifficultyProvider =
+    NotifierProvider.family<ChosenDifficulty, CaseDifficulty?, String>(
+      ChosenDifficulty.new,
+    );
+
 class EncounterSession {
   const EncounterSession(this.session, this.encounter);
 
@@ -188,6 +209,10 @@ class EncounterController extends AsyncNotifier<EncounterSession> {
     if (active != null && active.caseVersion == c.version) {
       return EncounterSession(active, Encounter.fromJson(c, active.state));
     }
+    final intro = await ref.read(clinicalCaseIntroProvider(caseId).future);
+    final difficulty =
+        ref.read(chosenDifficultyProvider(caseId)) ??
+        CaseDifficulty.parse(intro?.difficulty);
     final now = ref.read(clockProvider)();
     return EncounterSession(
       CaseSession(
@@ -196,9 +221,9 @@ class EncounterController extends AsyncNotifier<EncounterSession> {
         caseVersion: c.version,
         startedAt: now,
         updatedAt: now,
-        state: const {},
+        state: {'difficulty': difficulty.name},
       ),
-      Encounter(c),
+      Encounter(c, difficulty: difficulty),
     );
   }
 
@@ -224,6 +249,8 @@ class EncounterController extends AsyncNotifier<EncounterSession> {
 
   Future<void> perform(String itemId) =>
       _apply((e, now) => e.perform(itemId, now));
+
+  Future<void> request(String name) => _apply((e, now) => e.request(name, now));
 
   Future<void> editDraft(EncounterDraft Function(EncounterDraft d) f) =>
       _apply((e, _) => e.withDraft(f(e.draft)));

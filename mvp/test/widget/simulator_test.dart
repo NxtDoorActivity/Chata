@@ -5,10 +5,14 @@ import '../support/harness.dart';
 
 const _case = 'case.demo.shoulder_volleyball';
 
-Future<Harness> openEncounter(WidgetTester tester) async {
+Future<Harness> openEncounter(WidgetTester tester, {String? level}) async {
   final h = Harness(profile: testProfile());
   await h.pump(tester, size: const Size(400, 1000));
   await tapText(tester, 'Shoulder pain in a volleyball athlete');
+  if (level != null) {
+    await reveal(tester, level);
+    await tapText(tester, level);
+  }
   await reveal(tester, 'Begin evaluation');
   await tapText(tester, 'Begin evaluation');
   return h;
@@ -33,7 +37,7 @@ void main() {
     expect(find.textContaining("can't answer that"), findsOneWidget);
     expect(find.text('Not understood'), findsOneWidget);
 
-    await tapText(tester, 'Suggested questions');
+    // Beginner (the case's level) shows suggestions without asking.
     await tapText(tester, 'Any numbness or tingling in your arm or hand?');
     expect(find.textContaining('nothing like that'), findsOneWidget);
     expect(find.text('Denied'), findsOneWidget);
@@ -132,6 +136,52 @@ void main() {
       (saved.state['draft'] as Map)['note']['subjective'],
       'Volleyball athlete.\nathlete reports shoulder pain',
     );
+  });
+
+  testWidgets('beginners get a teaching note apart from the finding', (
+    tester,
+  ) async {
+    await openEncounter(tester);
+    expect(find.text('Evaluation · Beginner'), findsOneWidget);
+    await tapText(tester, 'Examination');
+    await tester.enterText(find.byType(TextField), 'bicipital');
+    await settle(tester);
+    await tapText(tester, 'Bicipital groove');
+    expect(find.textContaining('Not tender.'), findsOneWidget);
+    expect(find.textContaining('Teaching note: A non-tender'), findsOneWidget);
+  });
+
+  testWidgets('intermediate hides suggestions until asked', (tester) async {
+    await openEncounter(tester, level: 'Intermediate');
+    expect(find.text('Show suggested questions'), findsOneWidget);
+    expect(find.text('Where exactly does it hurt?'), findsNothing);
+    await tapText(tester, 'Show suggested questions');
+    expect(find.text('Where exactly does it hurt?'), findsOneWidget);
+  });
+
+  testWidgets('advanced: no suggestions, assessments named from memory', (
+    tester,
+  ) async {
+    final h = await openEncounter(tester, level: 'Advanced');
+    expect(find.text('Evaluation · Advanced'), findsOneWidget);
+    expect(find.textContaining('suggested questions'), findsNothing);
+
+    await tapText(tester, 'Examination');
+    expect(find.text('Bicipital groove'), findsNothing);
+    Future<void> perform(String name) async {
+      await tester.enterText(find.byType(TextField), name);
+      await tester.tap(find.byTooltip('Perform'));
+      await settle(tester);
+    }
+
+    await perform('Lachman test');
+    expect(find.textContaining("isn't available in this case"), findsOneWidget);
+    await perform('hawkins');
+    expect(find.textContaining('Positive: reproduces'), findsOneWidget);
+    expect(find.textContaining('Teaching note'), findsNothing);
+
+    final saved = (await h.cases.active(_case))!;
+    expect(saved.difficulty.name, 'advanced');
   });
 
   testWidgets('an unfinished evaluation can be resumed', (tester) async {

@@ -9,6 +9,8 @@ import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../learn/application/learn_providers.dart';
 import '../../simulator/application/simulator_providers.dart';
+import '../../simulator/domain/clinical_case.dart';
+import '../../simulator/presentation/finding_labels.dart';
 
 /// Patient introduction (spec §18.2). Shows presenting information only;
 /// the diagnosis and examination findings are never part of this view.
@@ -112,12 +114,39 @@ class _Start extends ConsumerWidget {
     final facts = ref.watch(clinicalCaseProvider(caseId)).value;
     final active = ref.watch(activeCaseSessionProvider(caseId)).value;
     final last = ref.watch(caseHistoryProvider(caseId)).value?.firstOrNull;
+    final intro = ref.watch(clinicalCaseIntroProvider(caseId)).value;
     if (facts == null) {
       return StatusPill(l.caseSimulatorPending, icon: Icons.construction);
     }
+    final resuming = active != null && active.caseVersion == facts.version;
+    final chosen =
+        ref.watch(chosenDifficultyProvider(caseId)) ??
+        CaseDifficulty.parse(intro?.difficulty);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(l.caseLevel, style: const TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        if (resuming)
+          Text(l.difficulty(active.difficulty.name))
+        else ...[
+          SegmentedButton<CaseDifficulty>(
+            segments: [
+              for (final d in CaseDifficulty.values)
+                ButtonSegment(value: d, label: Text(l.difficulty(d.name))),
+            ],
+            selected: {chosen},
+            onSelectionChanged: (s) => ref
+                .read(chosenDifficultyProvider(caseId).notifier)
+                .choose(s.single),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            difficultyHelp(l, chosen),
+            style: TextStyle(color: context.tokens.textSecondary),
+          ),
+        ],
+        const SizedBox(height: 16),
         if (last?.score case final score?) ...[
           Text(
             l.caseLastResult(l.percent((score * 100).round())),
@@ -127,11 +156,7 @@ class _Start extends ConsumerWidget {
         ],
         FilledButton(
           onPressed: () => context.push(Routes.encounter(caseId)),
-          child: Text(
-            active != null && active.caseVersion == facts.version
-                ? l.caseResume
-                : l.caseBegin,
-          ),
+          child: Text(resuming ? l.caseResume : l.caseBegin),
         ),
       ],
     );

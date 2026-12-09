@@ -2345,6 +2345,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Example note'**
   String get reportNoteExample;
+
+  /// No description provided for @caseLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get caseLevel;
+
+  /// No description provided for @levelBeginnerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested questions, a list of relevant assessments, and a teaching note after each one.'**
+  String get levelBeginnerHelp;
+
+  /// No description provided for @levelIntermediateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested questions on request and a searchable list of every assessment.'**
+  String get levelIntermediateHelp;
+
+  /// No description provided for @levelAdvancedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'No suggestions. Name each question and assessment from memory; feedback comes after you submit.'**
+  String get levelAdvancedHelp;
+
+  /// No description provided for @encounterShowSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show suggested questions'**
+  String get encounterShowSuggestions;
+
+  /// No description provided for @encounterRecallIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Name an assessment to perform, such as a test or a structure to palpate. Only assessments in this case can be performed.'**
+  String get encounterRecallIntro;
+
+  /// No description provided for @encounterRecallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment to perform'**
+  String get encounterRecallHint;
+
+  /// No description provided for @encounterPerform.
+  ///
+  /// In en, this message translates to:
+  /// **'Perform'**
+  String get encounterPerform;
+
+  /// No description provided for @encounterExamUnrecognized.
+  ///
+  /// In en, this message translates to:
+  /// **'That assessment isn\'t available in this case. Check the name, or try another assessment.'**
+  String get encounterExamUnrecognized;
+
+  /// No description provided for @encounterExamAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'That could mean more than one assessment. Be more specific.'**
+  String get encounterExamAmbiguous;
+
+  /// No description provided for @encounterExamRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Already performed.'**
+  String get encounterExamRepeat;
+
+  /// No description provided for @teachingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching note'**
+  String get teachingNote;
+
+  /// No description provided for @reportLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level: {level}'**
+  String reportLevel(String level);
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/labels.dart';
 import '../../../app/router.dart';
 import '../../../core/speech/dictation.dart';
 import '../../../core/theme/mvp_tokens.dart';
@@ -31,7 +32,13 @@ class EncounterScreen extends ConsumerWidget {
       length: 5,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l.encounterTitle),
+          title: Text(
+            [
+              l.encounterTitle,
+              if (encounter.value?.encounter.difficulty case final d?)
+                l.difficulty(d.name),
+            ].join(' · '),
+          ),
           leading: IconButton(
             tooltip: l.commonClose,
             icon: const Icon(Icons.close),
@@ -85,16 +92,22 @@ class _HistoryTabState extends ConsumerState<_HistoryTab> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
 
+  void _showLatest() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
+  });
+
+  @override
+  void initState() {
+    super.initState();
+    // A resumed conversation opens at its latest answer.
+    if (widget.encounter.exchanges.isNotEmpty) _showLatest();
+  }
+
   @override
   void didUpdateWidget(_HistoryTab old) {
     super.didUpdateWidget(old);
-    // Bring each new answer into view.
     if (widget.encounter.events.length > old.encounter.events.length) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) {
-          _scroll.jumpTo(_scroll.position.maxScrollExtent);
-        }
-      });
+      _showLatest();
     }
   }
 
@@ -126,38 +139,50 @@ class _HistoryTabState extends ConsumerState<_HistoryTab> {
     return Column(
       children: [
         Expanded(
-          child: ListView(
+          // Built in full (it stays short) so scrolling to the latest
+          // answer lands exactly.
+          child: SingleChildScrollView(
             controller: _scroll,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            children: [
-              Text(
-                l.encounterHistoryIntro,
-                style: TextStyle(color: t.textSecondary),
-              ),
-              const SizedBox(height: 12),
-              if (remaining.isNotEmpty)
-                ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  title: Text(l.encounterSuggested),
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final h in remaining)
-                          ActionChip(
-                            label: Text(h.prompt),
-                            onPressed: () => ref
-                                .read(encounterProvider(widget.caseId).notifier)
-                                .ask(h.prompt, intentId: h.id),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                  ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l.encounterHistoryIntro,
+                  style: TextStyle(color: t.textSecondary),
                 ),
-              for (final x in e.exchanges) _Exchange(x),
-            ],
+                const SizedBox(height: 12),
+                if (remaining.isNotEmpty)
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    initiallyExpanded: e.suggestionsShownByDefault,
+                    title: Text(
+                      e.suggestionsShownByDefault
+                          ? l.encounterSuggested
+                          : l.encounterShowSuggestions,
+                    ),
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final h in remaining)
+                            ActionChip(
+                              label: Text(h.prompt),
+                              onPressed: () => ref
+                                  .read(
+                                    encounterProvider(widget.caseId).notifier,
+                                  )
+                                  .ask(h.prompt, intentId: h.id),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  ),
+                for (final x in e.exchanges) _Exchange(x),
+              ],
+            ),
           ),
         ),
         SafeArea(
@@ -283,8 +308,81 @@ class _ExamTabState extends ConsumerState<_ExamTab> {
     return [x.label, ...x.aliases].any((s) => s.toLowerCase().contains(q));
   }
 
+  final _recall = TextEditingController();
+
+  @override
+  void dispose() {
+    _recall.dispose();
+    super.dispose();
+  }
+
+  void _request() {
+    final name = _recall.text.trim();
+    if (name.isEmpty) return;
+    _recall.clear();
+    ref.read(encounterProvider(widget.caseId).notifier).request(name);
+  }
+
+  /// Advanced: assessments are named from memory; nothing is listed.
+  Widget _recallView(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    final e = widget.encounter;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      children: [
+        Text(l.encounterRecallIntro, style: TextStyle(color: t.textSecondary)),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _recall,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _request(),
+                decoration: InputDecoration(
+                  hintText: l.encounterRecallHint,
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+            ),
+            IconButton(
+              tooltip: l.encounterPerform,
+              icon: const Icon(Icons.play_arrow),
+              onPressed: _request,
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (final r in e.examRequests.reversed)
+          if (r.item != null && r.repeat)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.replay),
+              title: Text(r.item!.label),
+              subtitle: Text(l.encounterExamRepeat),
+            )
+          else if (r.item != null)
+            _ExamTile(item: r.item!, performed: true, onPerform: () {})
+          else
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.help_outline),
+              title: Text(r.input ?? ''),
+              subtitle: Text(
+                r.match == MatchKind.ambiguous
+                    ? l.encounterExamAmbiguous
+                    : l.encounterExamUnrecognized,
+              ),
+            ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (widget.encounter.examByRecall) return _recallView(context);
     final l = AppLocalizations.of(context);
     final t = context.tokens;
     final items = widget.encounter.examOptions.where(_matches).toList();
@@ -316,6 +414,9 @@ class _ExamTabState extends ConsumerState<_ExamTab> {
               _ExamTile(
                 item: x,
                 performed: widget.encounter.isPerformed(x.id),
+                teachingNote: widget.encounter.showsTeachingNotes
+                    ? x.feedback
+                    : null,
                 onPerform: () => ref
                     .read(encounterProvider(widget.caseId).notifier)
                     .perform(x.id),
@@ -331,11 +432,15 @@ class _ExamTile extends StatelessWidget {
     required this.item,
     required this.performed,
     required this.onPerform,
+    this.teachingNote,
   });
 
   final ExamItem item;
   final bool performed;
   final VoidCallback onPerform;
+
+  /// Grading guidance for beginners, shown apart from the clinical finding.
+  final String? teachingNote;
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +460,7 @@ class _ExamTile extends StatelessWidget {
       );
     }
     final kind = findingKindOf(item);
-    return ListTile(
+    final tile = ListTile(
       contentPadding: EdgeInsets.zero,
       leading: kind != null
           ? Icon(kind.icon, color: kind.color(t))
@@ -372,6 +477,32 @@ class _ExamTile extends StatelessWidget {
         ].join('\n'),
       ),
       isThreeLine: true,
+    );
+    if (teachingNote == null) return tile;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        tile,
+        Card(
+          margin: const EdgeInsets.only(left: 40, bottom: 8),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.school_outlined, size: 18, color: t.textSecondary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '${l.teachingNote}: $teachingNote',
+                    style: TextStyle(color: t.textSecondary, fontSize: 13),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

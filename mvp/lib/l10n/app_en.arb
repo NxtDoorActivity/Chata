@@ -677,5 +677,25 @@
   "reportNoteInaccurate": "Inaccurate",
   "reportNoteUnassessed": "Documented but not assessed",
   "reportNoteUnassessedDetail": "You did not perform this in the encounter, so it should not be in your note.",
-  "reportNoteExample": "Example note"
+  "reportNoteExample": "Example note",
+  "caseLevel": "Level",
+  "levelBeginnerHelp": "Suggested questions, a list of relevant assessments, and a teaching note after each one.",
+  "levelIntermediateHelp": "Suggested questions on request and a searchable list of every assessment.",
+  "levelAdvancedHelp": "No suggestions. Name each question and assessment from memory; feedback comes after you submit.",
+  "encounterShowSuggestions": "Show suggested questions",
+  "encounterRecallIntro": "Name an assessment to perform, such as a test or a structure to palpate. Only assessments in this case can be performed.",
+  "encounterRecallHint": "Assessment to perform",
+  "encounterPerform": "Perform",
+  "encounterExamUnrecognized": "That assessment isn't available in this case. Check the name, or try another assessment.",
+  "encounterExamAmbiguous": "That could mean more than one assessment. Be more specific.",
+  "encounterExamRepeat": "Already performed.",
+  "teachingNote": "Teaching note",
+  "reportLevel": "Level: {level}",
+  "@reportLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  }
 }

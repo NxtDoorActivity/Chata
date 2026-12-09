@@ -58,3 +58,9 @@ String soapLabel(AppLocalizations l, SoapSection s) => switch (s) {
   SoapSection.assessment => l.noteAssessment,
   SoapSection.plan => l.notePlan,
 };
+
+String difficultyHelp(AppLocalizations l, CaseDifficulty d) => switch (d) {
+  CaseDifficulty.beginner => l.levelBeginnerHelp,
+  CaseDifficulty.intermediate => l.levelIntermediateHelp,
+  CaseDifficulty.advanced => l.levelAdvancedHelp,
+};

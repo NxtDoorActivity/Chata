@@ -1302,4 +1302,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reportNoteExample => 'Example note';
+
+  @override
+  String get caseLevel => 'Level';
+
+  @override
+  String get levelBeginnerHelp =>
+      'Suggested questions, a list of relevant assessments, and a teaching note after each one.';
+
+  @override
+  String get levelIntermediateHelp =>
+      'Suggested questions on request and a searchable list of every assessment.';
+
+  @override
+  String get levelAdvancedHelp =>
+      'No suggestions. Name each question and assessment from memory; feedback comes after you submit.';
+
+  @override
+  String get encounterShowSuggestions => 'Show suggested questions';
+
+  @override
+  String get encounterRecallIntro =>
+      'Name an assessment to perform, such as a test or a structure to palpate. Only assessments in this case can be performed.';
+
+  @override
+  String get encounterRecallHint => 'Assessment to perform';
+
+  @override
+  String get encounterPerform => 'Perform';
+
+  @override
+  String get encounterExamUnrecognized =>
+      'That assessment isn\'t available in this case. Check the name, or try another assessment.';
+
+  @override
+  String get encounterExamAmbiguous =>
+      'That could mean more than one assessment. Be more specific.';
+
+  @override
+  String get encounterExamRepeat => 'Already performed.';
+
+  @override
+  String get teachingNote => 'Teaching note';
+
+  @override
+  String reportLevel(String level) {
+    return 'Level: $level';
+  }
 }

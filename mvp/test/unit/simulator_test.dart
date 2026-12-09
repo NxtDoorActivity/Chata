@@ -158,6 +158,94 @@ void main() {
     });
   });
 
+  group('difficulty', () {
+    Encounter at(CaseDifficulty d) => Encounter(demo, difficulty: d);
+
+    test('guidance narrows from beginner to advanced', () {
+      final beginner = at(CaseDifficulty.beginner);
+      expect(beginner.suggestionsShownByDefault, isTrue);
+      expect(beginner.showsTeachingNotes, isTrue);
+      expect(
+        beginner.examOptions.map((x) => x.relevance),
+        isNot(contains(Relevance.unnecessary)),
+      );
+
+      final intermediate = at(CaseDifficulty.intermediate);
+      expect(intermediate.suggestedQuestions, isNotEmpty);
+      expect(intermediate.suggestionsShownByDefault, isFalse);
+      expect(intermediate.examOptions, hasLength(demo.exam.length));
+
+      final advanced = at(CaseDifficulty.advanced);
+      expect(advanced.suggestedQuestions, isEmpty);
+      expect(advanced.examOptions, isEmpty);
+      expect(advanced.examByRecall, isTrue);
+      expect(advanced.showsTeachingNotes, isFalse);
+    });
+
+    test('difficulty is fixed once the encounter starts', () {
+      final e = at(CaseDifficulty.beginner);
+      expect(
+        e.withDifficulty(CaseDifficulty.advanced).difficulty,
+        CaseDifficulty.advanced,
+      );
+      expect(
+        () => e
+            .ask('Where does it hurt?', testNow)
+            .withDifficulty(CaseDifficulty.advanced),
+        throwsStateError,
+      );
+    });
+
+    test('assessments named from memory map to the case list', () {
+      String? named(String request) =>
+          ExamMatcher.match(demo.exam, request).item?.id;
+      expect(named('Hawkins'), 'x.st_hawkins');
+      expect(named('hawkins-kennedy test'), 'x.st_hawkins');
+      expect(named('palpate the AC joint'), 'x.palp_ac');
+      expect(named("Neer's test"), 'x.st_neer');
+      expect(named('neers'), 'x.st_neer');
+      expect(named('empty can'), 'x.st_empty_can');
+      expect(named('ER strength'), 'x.mmt_er');
+      expect(named('passive abduction'), 'x.rom_abduction_passive');
+      expect(named('Lachman test'), isNull);
+      expect(named(''), isNull);
+    });
+
+    test('a name that fits two assessments is ambiguous', () {
+      final items = [
+        for (final id in ['a', 'b'])
+          ExamItem.fromJson({
+            'id': id,
+            'category': 'specialTest',
+            'label': 'Test $id',
+            'aliases': ['shared'],
+            'result': 'R',
+          }),
+      ];
+      expect(ExamMatcher.match(items, 'shared').kind, MatchKind.ambiguous);
+    });
+
+    test('recalled assessments reveal only what the case has', () {
+      var e = at(CaseDifficulty.advanced)
+          .request('Lachman test', testNow)
+          .request('hawkins', testNow)
+          .request('Hawkins–Kennedy', testNow);
+      expect(e.performed.map((x) => x.id), ['x.st_hawkins']);
+      expect(e.discovered, hasLength(1));
+      expect(e.examRequests.map((r) => (r.item?.id, r.repeat)), [
+        (null, false),
+        ('x.st_hawkins', false),
+        ('x.st_hawkins', true),
+      ]);
+      expect(e.describe(e.events.first), 'Lachman test');
+
+      e = Encounter.fromJson(demo, e.toJson());
+      expect(e.difficulty, CaseDifficulty.advanced);
+      expect(e.performed, hasLength(1));
+      expect(e.examRequests.last.repeat, isTrue);
+    });
+  });
+
   group('scoring', () {
     test('a thorough, safe run scores fully', () {
       final r = CaseScorer.score(demo, strongRun());

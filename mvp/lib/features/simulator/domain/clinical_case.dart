@@ -17,6 +17,17 @@ enum ManagementKind { appropriate, acceptable, unnecessary, unsafe }
 
 enum SoapSection { subjective, objective, assessment, plan }
 
+/// How much guidance an encounter gives (spec §18.13). Findings are the
+/// same at every level; only prompts and how assessments are chosen differ.
+enum CaseDifficulty {
+  beginner,
+  intermediate,
+  advanced;
+
+  static CaseDifficulty parse(String? name) =>
+      values.asNameMap()[name] ?? intermediate;
+}
+
 T _enum<T extends Enum>(List<T> values, Object? name, T fallback) =>
     name == null ? fallback : values.byName(name as String);
 

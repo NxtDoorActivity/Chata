@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/labels.dart';
 import '../../../app/router.dart';
 import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/widgets/section.dart';
@@ -67,6 +68,11 @@ class _Report extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
       children: [
+        Text(
+          l.reportLevel(l.difficulty(v.encounter.difficulty.name)),
+          style: secondary,
+        ),
+        const SizedBox(height: 8),
         Text(l.reportOverall, style: secondary),
         Text(
           l.percent(_pct(r.overall)),

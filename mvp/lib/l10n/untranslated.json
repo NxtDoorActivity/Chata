@@ -342,7 +342,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "es": [
@@ -688,7 +701,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "es_ES": [
@@ -1034,7 +1060,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "fr": [
@@ -1380,7 +1419,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "it": [
@@ -1726,7 +1778,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "ja": [
@@ -2072,7 +2137,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "pt": [
@@ -2418,7 +2496,20 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ],
 
   "zh": [
@@ -2764,6 +2855,19 @@
     "reportNoteInaccurate",
     "reportNoteUnassessed",
     "reportNoteUnassessedDetail",
-    "reportNoteExample"
+    "reportNoteExample",
+    "caseLevel",
+    "levelBeginnerHelp",
+    "levelIntermediateHelp",
+    "levelAdvancedHelp",
+    "encounterShowSuggestions",
+    "encounterRecallIntro",
+    "encounterRecallHint",
+    "encounterPerform",
+    "encounterExamUnrecognized",
+    "encounterExamAmbiguous",
+    "encounterExamRepeat",
+    "teachingNote",
+    "reportLevel"
   ]
 }

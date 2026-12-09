@@ -105,6 +105,31 @@ void main() {
     expect(loaded.learnerStatus, LearnerStatus.undergraduate);
   });
 
+  test('voice notice and answer input mode are stored', () async {
+    final profiles = SqfliteProfileRepository(db, () => testNow);
+    await profiles.save(
+      testProfile().copyWith(speechNoticeAcceptedAt: testNow),
+    );
+    expect((await profiles.load())!.speechNoticeAcceptedAt, testNow.toUtc());
+
+    await SqfliteProgressRepository(db).recordAttempt(
+      ExerciseAttempt(
+        exerciseId: 'ex.rc.recall_teres_minor_nerve',
+        lessonId: 'lesson.anatomy.shoulder.rotator_cuff',
+        objectiveIds: const ['lo.anatomy.rc.innervation'],
+        correct: true,
+        answer: const ['axillary nerve'],
+        answeredAt: testNow,
+        score: 1,
+        inputMode: AnswerInputMode.voice,
+      ),
+      exerciseIndex: 5,
+      exerciseCount: 7,
+    );
+    final row = (await db.db.query('user_exercise_attempt')).single;
+    expect(row['input_mode'], 'voice');
+  });
+
   test('trial start is recorded once', () async {
     final repo = SqfliteEntitlementRepository(db);
     final first = await repo.startTrial(testNow);

@@ -126,7 +126,8 @@ class RecallGrade {
 /// and distractor. The closest match claims those tokens, so an exact known
 /// wrong answer ("teres major") always beats a fuzzy right one
 /// ("teres minor"). Small typos are tolerated in proportion to term length;
-/// short terms and abbreviations must match exactly.
+/// short terms and abbreviations must match exactly. Spacing is ignored, so
+/// a term split or joined by speech recognition still matches.
 abstract final class RecallGrader {
   static RecallGrade grade(AnswerRubric rubric, String answer) {
     final ignore = {for (final w in rubric.ignoreWords) normalize(w)};
@@ -147,11 +148,23 @@ abstract final class RecallGrader {
     for (final target in targets) {
       final n = target.tokens.length;
       final expected = target.tokens.join(' ');
+      final compact = target.tokens.join();
       final tolerance = typoTolerance(expected);
-      for (var start = 0; start + n <= tokens.length; start++) {
-        final window = tokens.sublist(start, start + n).join(' ');
-        final d = editDistance(window, expected, limit: tolerance);
-        if (d <= tolerance) candidates.add(_Match(start, n, target, d));
+      // Windows one shorter to two longer than the term, compared without
+      // spaces, so "supra spinatus" (common in speech transcripts) or
+      // "teresminor" still match.
+      for (var size = math.max(1, n - 1); size <= n + 2; size++) {
+        for (var start = 0; start + size <= tokens.length; start++) {
+          final words = tokens.sublist(start, start + size);
+          var d = editDistance(words.join(), compact, limit: tolerance);
+          if (size == n) {
+            d = math.min(
+              d,
+              editDistance(words.join(' '), expected, limit: tolerance),
+            );
+          }
+          if (d <= tolerance) candidates.add(_Match(start, size, target, d));
+        }
       }
     }
     candidates.sort((a, b) {

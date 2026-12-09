@@ -95,6 +95,7 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
     List<String> answer,
     bool correct, {
     double? score,
+    AnswerInputMode? inputMode,
   }) async {
     await ref
         .read(progressRepositoryProvider)
@@ -107,6 +108,7 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
             answer: answer,
             answeredAt: ref.read(clockProvider)(),
             score: score,
+            inputMode: inputMode,
           ),
           exerciseIndex: _index,
           exerciseCount: lesson.exercises.length,
@@ -168,11 +170,12 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
                 key: ValueKey(e.id),
                 exercise: e,
                 isLast: _index + 1 == total,
-                onAnswered: (answer, grade) => _answered(
+                onAnswered: (answer, grade, mode) => _answered(
                   e,
                   [answer],
                   grade.outcome == AnswerOutcome.correct,
                   score: grade.score,
+                  inputMode: mode,
                 ),
                 onNext: _next,
               ),

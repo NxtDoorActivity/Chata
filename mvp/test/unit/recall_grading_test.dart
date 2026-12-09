@@ -126,14 +126,46 @@ void main() {
     test('short terms and abbreviations must match exactly', () {
       expect(g(cox, 'COX').outcome, AnswerOutcome.correct);
       expect(g(cox, 'COX-2').outcome, AnswerOutcome.correct);
-      expect(
-        g(cox, 'cyclo-oxygenase').outcome,
-        AnswerOutcome.incorrect,
-        reason: 'split word is two tokens; rubric must list it if accepted',
-      );
+      expect(g(cox, 'cyclo-oxygenase').outcome, AnswerOutcome.correct);
       expect(g(cox, 'cyclooxygenaze').outcome, AnswerOutcome.correct);
       expect(g(cox, 'lox').outcome, AnswerOutcome.incorrect);
       expect(g(cox, 'box').outcome, AnswerOutcome.incorrect);
+    });
+  });
+
+  group('speech transcripts', () {
+    test('split and joined words still match', () {
+      expect(
+        g(
+          cuff,
+          'supra spinatus infra spinatus teres minor and sub scapularis',
+        ).outcome,
+        AnswerOutcome.correct,
+      );
+      expect(
+        g(cuff, 'supraspinatus infraspinatus teresminor subscapularis').score,
+        1,
+      );
+    });
+
+    test('a joined distractor is still a distractor', () {
+      final r = g(cuff, 'supraspinatus infraspinatus teresmajor subscapularis');
+      expect(r.score, lessThan(1));
+      expect(r.distractorsHit, hasLength(1));
+    });
+
+    test('a mishearing within tolerance is credited with the spelling', () {
+      final r = g(
+        cuff,
+        'super spinatus, infraspinatus, teres minor, subscapularis',
+      );
+      expect(r.score, 1);
+      expect(
+        r.components
+            .firstWhere((c) => c.component.id == 'ss')
+            .spellingCorrected,
+        isTrue,
+      );
     });
   });
 

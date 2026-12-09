@@ -7,37 +7,6 @@ import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
 
 import '../support/harness.dart';
 
-Future<void> tapText(WidgetTester tester, String text) async {
-  await reveal(tester, text);
-  await tester.ensureVisible(find.text(text).first);
-  await tester.tap(find.text(text).first);
-  await settle(tester);
-}
-
-/// Scrolls the visible list until [text] is built (lists build lazily).
-Future<void> reveal(WidgetTester tester, String text) async {
-  if (find.text(text).evaluate().isNotEmpty) return;
-  await tester.scrollUntilVisible(
-    find.text(text),
-    200,
-    scrollable: find.byType(Scrollable).hitTestable().first,
-  );
-}
-
-Future<void> resumeAt(Harness h, String lessonId, int index, int count) =>
-    h.progress.recordAttempt(
-      ExerciseAttempt(
-        exerciseId: 'seed',
-        lessonId: lessonId,
-        objectiveIds: const [],
-        correct: true,
-        answer: const [],
-        answeredAt: testNow,
-      ),
-      exerciseIndex: index - 1,
-      exerciseCount: count,
-    );
-
 void main() {
   testWidgets('new user completes onboarding and lands on the dashboard', (
     tester,

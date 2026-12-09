@@ -53,6 +53,10 @@ class SqfliteProfileRepository implements ProfileRepository {
       onboardingCompletedAt: DateTime.parse(
         r['onboarding_completed_at']! as String,
       ),
+      speechNoticeAcceptedAt: switch (r['speech_notice_accepted_at']) {
+        final String s => DateTime.parse(s),
+        _ => null,
+      },
     );
   }
 
@@ -76,6 +80,9 @@ class SqfliteProfileRepository implements ProfileRepository {
       'theme_mode': p.themeMode.name,
       'onboarding_completed_at': p.onboardingCompletedAt
           .toUtc()
+          .toIso8601String(),
+      'speech_notice_accepted_at': p.speechNoticeAcceptedAt
+          ?.toUtc()
           .toIso8601String(),
       'updated_at': _clock().toUtc().toIso8601String(),
     }, conflictAlgorithm: ConflictAlgorithm.replace);

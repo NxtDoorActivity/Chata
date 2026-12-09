@@ -17,7 +17,7 @@ Content items carry a `locale`; lookups prefer the user's locale and fall back t
 
 ## Planned preferences
 
-Separate interface language, content language, anatomical terminology language and speech recognition language, plus region. Today a single `interfaceLocale` drives both interface and content (`contentLocaleProvider`), which is the extension point.
+Separate interface language, content language, anatomical terminology language and speech recognition language, plus region. Today a single `interfaceLocale` drives interface, content and speech recognition (`contentLocaleProvider`, mapped by `speechLocaleFor`; es-419 uses es-MX), which is the extension point. Voice recall in ja-JP and zh-CN also needs a word splitter for the grader (D-013).
 
 ## Terminology
 

@@ -65,6 +65,7 @@ class UserProfile {
     required this.notifyTime,
     required this.themeMode,
     required this.onboardingCompletedAt,
+    this.speechNoticeAcceptedAt,
   });
 
   final String interfaceLocale;
@@ -83,12 +84,17 @@ class UserProfile {
   final ThemeMode themeMode;
   final DateTime onboardingCompletedAt;
 
+  /// When the learner acknowledged how voice answers are processed (spec
+  /// §33). Voice input is not started before this is set.
+  final DateTime? speechNoticeAcceptedAt;
+
   UserProfile copyWith({
     String? interfaceLocale,
     Profession? profession,
     ThemeMode? themeMode,
     bool? notifyDailyCase,
     bool? notifyDailyEvidence,
+    DateTime? speechNoticeAcceptedAt,
   }) => UserProfile(
     interfaceLocale: interfaceLocale ?? this.interfaceLocale,
     region: region,
@@ -103,5 +109,7 @@ class UserProfile {
     notifyTime: notifyTime,
     themeMode: themeMode ?? this.themeMode,
     onboardingCompletedAt: onboardingCompletedAt,
+    speechNoticeAcceptedAt:
+        speechNoticeAcceptedAt ?? this.speechNoticeAcceptedAt,
   );
 }

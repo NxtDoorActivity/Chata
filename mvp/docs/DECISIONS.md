@@ -18,9 +18,10 @@ Architectural decisions (D-) and open questions (Q-) that need an owner's answer
 | `path` | Database file path joining. |
 | `intl`, `flutter_localizations` | ARB-based localization with plurals; date formatting per locale. |
 | `material_ui`, `cupertino_ui` | See D-002. |
+| `speech_to_text` (BSD-3-Clause) | Voice recall through the platform recognizers (Apple Speech, Android SpeechRecognizer): no service fee, requests on-device recognition, returns text only (D-015). Wrapped by `SpeechService` so tests use a fake. |
 | `sqflite_common_ffi` (dev) | Runs the real SQLite schema and repositories in unit tests on Linux. |
 
-Deferred until their milestone, to avoid unused dependencies: secure storage (`flutter_secure_storage`), speech (`speech_to_text` or platform APIs), purchases (`in_app_purchase`), notifications (`flutter_local_notifications`), networking (`http`/`dio`).
+Deferred until their milestone, to avoid unused dependencies: secure storage (`flutter_secure_storage`), purchases (`in_app_purchase`), notifications (`flutter_local_notifications`), networking (`http`/`dio`).
 
 **D-004 Content as versioned packages.** All educational content, curricula and exam blueprints are JSON `ContentPackage`s of typed `ContentItem`s (id, type, version, locale, review status, payload) stored in `content_item`. Bundled packages and future downloads use the same importer. Exam structure and curricula change through content updates, not app releases (§20, §37).
 
@@ -44,13 +45,15 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 
 **D-014 Matching, sequencing and fill in the blank.** Every drag interaction has a non-drag path: matching works by tapping an answer and then an item, sequencing by move-up and move-down buttons. Answer and item order come from a stable shuffle seeded by the exercise id, so a learner sees the same arrangement each time and an exercise never starts solved. Partial credit is a per-exercise content flag (as for recall rubrics); sequencing credits the longest run of items in the right relative order. Fill-in-the-blank reuses the typed recall grader for each blank instead of a second matching engine. Matching misconceptions are tied to a specific wrong pairing.
 
+**D-015 Voice recall.** Voice answers use the platform speech recognizers through `speech_to_text`, behind a `SpeechService` interface. On-device recognition is requested. iOS then refuses rather than sending audio to a server. Android uses its on-device recognizer where one exists (Android 12 or later) and otherwise the system speech service, which may process audio online. Because of that Android fallback, a one-time notice explains processing before the first microphone use, and its acceptance date is stored in the profile. The transcript fills the same answer field as typing, so the learner sees and can correct it, and both are graded by the typed recall grader with equal weight. The grader ignores spacing ("supra spinatus") to absorb common transcription splits. Rubric terms and distractor forms are passed together as vocabulary hints, so recognition of terminology improves without favouring the right answer. Recognition failures (no speech, declined permission, unsupported language) show a message and record nothing. Each attempt stores whether it was typed or spoken, for later review of recognition quality; grading never uses it. No audio is stored. The recognition language follows the content locale (es-419 maps to es-MX); a separate speech-language preference is still planned.
+
 ## Open questions
 
 | ID | Question | Recommendation |
 |---|---|---|
 | Q-01 | Backend for accounts, sync, content delivery, publication retrieval | Supabase (Postgres, auth, storage; self-hostable, so lower lock-in) or Firebase. Compare in COST_ESTIMATES.md before choosing. Not needed until milestone 6/8. |
 | Q-02 | Purchase verification service | Direct App Store Server API / Google Play Developer API from our backend (no fee) vs RevenueCat (free tier, then revenue share). |
-| Q-03 | Speech recognition | On-device platform recognizers via `speech_to_text`; verify medical vocabulary accuracy per locale. |
+| Q-03 | Speech recognition | Package decided (D-015). Still open: measure medical-vocabulary accuracy per locale on real devices before relying on voice in exams. |
 | Q-04 | Natural-language question interpretation for the simulator | Start with a deterministic local intent matcher (synonym dictionaries per case). Optional LLM interpretation later, schema-validated, only mapping to existing intents. |
 | Q-05 | Body font | Headings decided (D-011). Body: platform sans for now; Inter (SIL OFL) if a bundled body font is wanted. |
 | Q-06 | Approved logo and dashboard renders | Placeholder kept for now (D-012). Add the files (SVG preferred) under `mvp/assets/brand/` when ready. |

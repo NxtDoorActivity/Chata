@@ -3,6 +3,9 @@
 ## Unreleased
 
 Added
+- Voice recall: answer recall questions by speaking, with a one-time processing notice, an editable transcript, on-device recognition requested, and typing as an always-available alternative with equal scoring.
+- Grader ignores spacing, so split or joined words from speech transcripts still match.
+- Schema version 3: voice notice date on the profile and input mode (typed or voice) on attempts.
 - Matching (tap or drag), sequencing (drag or move buttons) and fill-in-the-blank exercises, with per-pair, per-position and per-blank feedback and optional partial credit.
 - Demo exercises (unreviewed): lever-class matching, brachial plexus and prostaglandin-pathway sequencing, p-value and MCID fill in the blank. Demo package version 3.
 - Typed recall exercises (spec §17) with a deterministic rubric grader: synonyms and abbreviations, accent and punctuation folding, length-scaled typo tolerance with the correct spelling shown, multi-part answers with partial credit, and known-wrong answers that give targeted feedback and block hedging.

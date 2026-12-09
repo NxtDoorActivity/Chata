@@ -29,7 +29,7 @@ Bundled packages: `assets/content/demo/demo_content_v1.json` (all `demo_unreview
 
 Exercise (`kind: multipleChoice | multipleSelect`): `id`, `prompt`, `options[] {id, text}`, `correctOptionIds[]`, `explanation`, `misconceptions {optionId: text}` (wrong options only), `clinicalApplication`, `objectiveIds[]` (must exist in the lesson). Validity is checked in `test/unit/content_test.dart`.
 
-Exercise (`kind: typedRecall`): `id`, `prompt`, `rubric` (an `answerRubric`, below), `explanation`, `misconceptions` (unused; distractor feedback lives in the rubric), `clinicalApplication`, `objectiveIds[]`.
+Exercise (`kind: typedRecall`), answered by typing or voice: `id`, `prompt`, `rubric` (an `answerRubric`, below), `explanation`, `misconceptions` (unused; distractor feedback lives in the rubric), `clinicalApplication`, `objectiveIds[]`.
 
 Exercise (`kind: matching`): `pairs[] {id, prompt, answer}`, `extraAnswers[] {id, text}` (answers that match nothing), `misconceptions[] {pairId, answerId, text}` (feedback for a specific wrong pairing; `answerId` is a pair id or an extra answer id), `partialCredit` (one share per pair), plus the common fields. Answers are shown in a stable shuffled order.
 
@@ -52,7 +52,7 @@ Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimate
 
 | Type | Key fields | Milestone |
 |---|---|---|
-| `exercise.*` (voiceRecall, hotspot, labelling) | `answerRubric` (voice recall reuses the typed recall grader) | 3 |
+| `exercise.*` (hotspot, labelling) | structure ids, `answerRubric` | 3 |
 | `anatomyAsset` | vector file, view (anterior…), layer (superficial/deep), region | 3 |
 | `anatomyStructure` | stable id (e.g. `struct.shoulder.ac_joint`), names per locale, origin, insertion, action, innervation, relations | 3 |
 | `anatomyHotspot` | structure id, asset id, polygon/path | 3 |

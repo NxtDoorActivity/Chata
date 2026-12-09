@@ -270,7 +270,7 @@
   "accessUnlock": "Unlock lifetime access",
   "accessOneTime": "One-time purchase. No subscriptions.",
   "accessStoreNotConnected": "Store purchases are not connected in this development build.",
-  "exerciseRecallInstruction": "Answer from memory. Small spelling slips are accepted.",
+  "exerciseRecallInstruction": "Answer from memory by typing or speaking. Small spelling slips are accepted.",
   "recallFieldLabel": "Your answer",
   "feedbackPartial": "Partly correct",
   "recallParts": "{earned} of {total} parts",
@@ -355,5 +355,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "voiceStart": "Answer by voice",
+  "voiceStop": "Stop listening",
+  "voiceRetry": "Speak again",
+  "voiceListening": "Listening… Say your answer.",
+  "voiceReviewTranscript": "Check the transcript and correct it if needed before checking.",
+  "voiceUnavailable": "Voice input isn’t available for this language on this device. You can type your answer instead.",
+  "voicePermissionDenied": "Microphone or speech recognition access was declined. You can type your answer, or allow access in your device settings.",
+  "voiceNoSpeech": "Nothing was recognised. Try again or type your answer.",
+  "voiceFailed": "Voice input stopped unexpectedly. Try again or type your answer.",
+  "voiceNoticeTitle": "Voice answers",
+  "voiceNoticeBody": "Your device’s speech service turns what you say into text, which appears in the answer box for you to check. The app asks for on-device recognition. On some devices the system speech service (Apple or Google) may process audio online. The app does not record or keep audio. Spoken and typed answers are graded the same way, and recognition problems never count against you.",
+  "voiceNoticeAccept": "Continue",
+  "voiceNoticeDecline": "Not now"
 }

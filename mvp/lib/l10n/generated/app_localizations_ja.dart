@@ -568,7 +568,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exerciseRecallInstruction =>
-      'Answer from memory. Small spelling slips are accepted.';
+      'Answer from memory by typing or speaking. Small spelling slips are accepted.';
 
   @override
   String get recallFieldLabel => 'Your answer';
@@ -659,4 +659,49 @@ class AppLocalizationsJa extends AppLocalizations {
   String clozeExpected(int number, String answer) {
     return 'Blank $number: $answer';
   }
+
+  @override
+  String get voiceStart => 'Answer by voice';
+
+  @override
+  String get voiceStop => 'Stop listening';
+
+  @override
+  String get voiceRetry => 'Speak again';
+
+  @override
+  String get voiceListening => 'Listening… Say your answer.';
+
+  @override
+  String get voiceReviewTranscript =>
+      'Check the transcript and correct it if needed before checking.';
+
+  @override
+  String get voiceUnavailable =>
+      'Voice input isn’t available for this language on this device. You can type your answer instead.';
+
+  @override
+  String get voicePermissionDenied =>
+      'Microphone or speech recognition access was declined. You can type your answer, or allow access in your device settings.';
+
+  @override
+  String get voiceNoSpeech =>
+      'Nothing was recognised. Try again or type your answer.';
+
+  @override
+  String get voiceFailed =>
+      'Voice input stopped unexpectedly. Try again or type your answer.';
+
+  @override
+  String get voiceNoticeTitle => 'Voice answers';
+
+  @override
+  String get voiceNoticeBody =>
+      'Your device’s speech service turns what you say into text, which appears in the answer box for you to check. The app asks for on-device recognition. On some devices the system speech service (Apple or Google) may process audio online. The app does not record or keep audio. Spoken and typed answers are graded the same way, and recognition problems never count against you.';
+
+  @override
+  String get voiceNoticeAccept => 'Continue';
+
+  @override
+  String get voiceNoticeDecline => 'Not now';
 }

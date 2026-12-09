@@ -1095,7 +1095,7 @@ abstract class AppLocalizations {
   /// No description provided for @exerciseRecallInstruction.
   ///
   /// In en, this message translates to:
-  /// **'Answer from memory. Small spelling slips are accepted.'**
+  /// **'Answer from memory by typing or speaking. Small spelling slips are accepted.'**
   String get exerciseRecallInstruction;
 
   /// No description provided for @recallFieldLabel.
@@ -1241,6 +1241,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blank {number}: {answer}'**
   String clozeExpected(int number, String answer);
+
+  /// No description provided for @voiceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer by voice'**
+  String get voiceStart;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get voiceStop;
+
+  /// No description provided for @voiceRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak again'**
+  String get voiceRetry;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… Say your answer.'**
+  String get voiceListening;
+
+  /// No description provided for @voiceReviewTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the transcript and correct it if needed before checking.'**
+  String get voiceReviewTranscript;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input isn’t available for this language on this device. You can type your answer instead.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @voicePermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone or speech recognition access was declined. You can type your answer, or allow access in your device settings.'**
+  String get voicePermissionDenied;
+
+  /// No description provided for @voiceNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was recognised. Try again or type your answer.'**
+  String get voiceNoSpeech;
+
+  /// No description provided for @voiceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input stopped unexpectedly. Try again or type your answer.'**
+  String get voiceFailed;
+
+  /// No description provided for @voiceNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice answers'**
+  String get voiceNoticeTitle;
+
+  /// No description provided for @voiceNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device’s speech service turns what you say into text, which appears in the answer box for you to check. The app asks for on-device recognition. On some devices the system speech service (Apple or Google) may process audio online. The app does not record or keep audio. Spoken and typed answers are graded the same way, and recognition problems never count against you.'**
+  String get voiceNoticeBody;
+
+  /// No description provided for @voiceNoticeAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get voiceNoticeAccept;
+
+  /// No description provided for @voiceNoticeDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get voiceNoticeDecline;
 }
 
 class _AppLocalizationsDelegate

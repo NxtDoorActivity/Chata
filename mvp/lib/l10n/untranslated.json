@@ -158,7 +158,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "es": [
@@ -320,7 +333,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "es_ES": [
@@ -482,7 +508,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "fr": [
@@ -644,7 +683,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "it": [
@@ -806,7 +858,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "ja": [
@@ -968,7 +1033,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "pt": [
@@ -1130,7 +1208,20 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ],
 
   "zh": [
@@ -1292,6 +1383,19 @@
     "sequenceMoveDown",
     "sequenceCorrectOrder",
     "clozeBlankLabel",
-    "clozeExpected"
+    "clozeExpected",
+    "voiceStart",
+    "voiceStop",
+    "voiceRetry",
+    "voiceListening",
+    "voiceReviewTranscript",
+    "voiceUnavailable",
+    "voicePermissionDenied",
+    "voiceNoSpeech",
+    "voiceFailed",
+    "voiceNoticeTitle",
+    "voiceNoticeBody",
+    "voiceNoticeAccept",
+    "voiceNoticeDecline"
   ]
 }

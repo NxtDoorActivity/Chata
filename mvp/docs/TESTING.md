@@ -7,7 +7,7 @@ flutter analyze
 flutter test
 ```
 
-Latest results (2026-12-08, typed recall, Flutter 3.50.2, Linux container): `flutter analyze` — no issues; `flutter test` — **120 tests passed** (after matching, sequencing and fill in the blank). Milestone 1 ended at 81.
+Latest results (2026-12-08, typed recall, Flutter 3.50.2, Linux container): `flutter analyze` — no issues; `flutter test` — **131 tests passed** (2026-12-09, after voice recall). Milestone 1 ended at 81.
 
 ## Suites
 
@@ -15,6 +15,7 @@ Latest results (2026-12-08, typed recall, Flutter 3.50.2, Linux container): `flu
 |---|---|
 | `test/unit/recall_grading_test.dart` | Normalisation and accents, edit distance, typo tolerance by length, synonyms and abbreviations, multi-part partial credit, all-or-nothing rubrics, closest-match (teres major vs minor), hedging, distractor penalties, ignore words, empty answers |
 | `test/unit/structured_exercises_test.dart` | Stable shuffle, longest-run scoring, matching per-pair credit and misconceptions, sequencing partial credit and invalid orders, cloze segments, per-blank grading, abbreviations, spelling and distractors |
+| `test/widget/voice_recall_test.dart` | Voice recall with a scripted fake recognizer: processing notice, transcript fills the field, correction before checking, declined notice, declined permission, nothing recognised, unsupported language, input mode recorded, speech locale mapping |
 | `test/unit/entitlement_test.dart` | Trial start, 14-day boundary, days remaining, lifetime override, trial recorded once |
 | `test/unit/content_test.dart` | Release policy (production installs only published), demo package fully labelled, 18/29 subject curricula, exercise answer-key validity, recall and blank rubric consistency, matching/sequence/cloze well-formed and solvable, case intro has no diagnosis/findings, grading, BOC blueprint, locale fallback |
 | `test/unit/database_test.dart` | Real SQLite via FFI: schema/migrations, profile round-trip, trial recorded once, versioned import, v1 to v2 upgrade keeps attempts, progress survives content deletion, restart keeps attempt history |
@@ -27,7 +28,8 @@ Widget tests use `test/support/harness.dart`, which overrides repositories with 
 ## Not yet possible in this environment
 
 - iOS and Android builds and device/integration tests: the container has no Xcode and no Android SDK. Integration tests (`integration_test/`) should be added once a device or emulator is available.
-- Purchase, notification, speech and sync tests: features not built.
+- Real speech recognition (accuracy, accents, permissions dialogs, on-device availability): needs iOS and Android devices; the app flow is tested with a fake.
+- Purchase, notification and sync tests: features not built.
 - Screen reader passes (VoiceOver/TalkBack) and manual accessibility review.
 
 ## Policy

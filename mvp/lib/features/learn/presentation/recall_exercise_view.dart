@@ -1,13 +1,21 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/app_state.dart';
+import '../../../core/speech/speech_service.dart';
 import '../../../core/theme/mvp_tokens.dart';
+import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../application/learn_providers.dart';
+import '../application/progress_repository.dart';
 import '../domain/curriculum.dart';
 import '../domain/recall_grading.dart';
 
 /// Typed active recall (spec §17): no answer choices, no suggestions that
-/// could reveal the answer, deterministic rubric grading.
-class RecallExerciseView extends StatefulWidget {
+/// could reveal the answer, deterministic rubric grading. Voice input fills
+/// the same text field, so the learner sees and can correct the transcript,
+/// and spoken and typed answers are graded identically.
+class RecallExerciseView extends ConsumerStatefulWidget {
   const RecallExerciseView({
     super.key,
     required this.exercise,
@@ -18,17 +26,26 @@ class RecallExerciseView extends StatefulWidget {
 
   final RecallExercise exercise;
   final bool isLast;
-  final Future<void> Function(String answer, RecallGrade grade) onAnswered;
+  final Future<void> Function(
+    String answer,
+    RecallGrade grade,
+    AnswerInputMode mode,
+  )
+  onAnswered;
   final VoidCallback onNext;
 
   @override
-  State<RecallExerciseView> createState() => _RecallExerciseViewState();
+  ConsumerState<RecallExerciseView> createState() => _RecallExerciseViewState();
 }
 
-class _RecallExerciseViewState extends State<RecallExerciseView> {
+class _RecallExerciseViewState extends ConsumerState<RecallExerciseView> {
   final _controller = TextEditingController();
   RecallGrade? _grade;
   bool _saving = false;
+  bool _listening = false;
+  bool _usedVoice = false;
+  SpeechFailure? _speechFailure;
+  SpeechService? _speech;
 
   RecallExercise get e => widget.exercise;
 
@@ -40,8 +57,83 @@ class _RecallExerciseViewState extends State<RecallExerciseView> {
 
   @override
   void dispose() {
+    if (_listening) _speech?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  /// Shows the processing notice once, before the first microphone use.
+  Future<bool> _confirmNotice() async {
+    final profile = ref.read(profileProvider).value;
+    if (profile == null) return false;
+    if (profile.speechNoticeAcceptedAt != null) return true;
+    final l = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.mic_none),
+        title: Text(l.voiceNoticeTitle),
+        content: Text(l.voiceNoticeBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l.voiceNoticeDecline),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.voiceNoticeAccept),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return false;
+    final now = ref.read(clockProvider)();
+    await ref
+        .read(profileProvider.notifier)
+        .edit((p) => p.copyWith(speechNoticeAcceptedAt: now));
+    return true;
+  }
+
+  Future<void> _startVoice() async {
+    if (_listening || _grade != null) return;
+    if (!await _confirmNotice() || !mounted) return;
+    final speech = ref.read(speechServiceProvider);
+    _speech = speech;
+    setState(() => _speechFailure = null);
+    final failure = await speech.initialize();
+    if (!mounted) return;
+    if (failure != null) {
+      setState(() => _speechFailure = failure);
+      return;
+    }
+    final before = _controller.text;
+    setState(() => _listening = true);
+    await speech.listen(
+      localeId: speechLocaleFor(ref.read(contentLocaleProvider)),
+      phrases: [
+        for (final c in e.rubric.components) ...[c.display, ...c.accepted],
+        for (final d in e.rubric.distractors) ...d.forms,
+      ],
+      onResult: (words, _) {
+        if (!mounted || words.trim().isEmpty) return;
+        _controller.text = words;
+        _usedVoice = true;
+      },
+      onDone: (failure) {
+        if (!mounted) return;
+        setState(() {
+          _listening = false;
+          if (failure != null && _controller.text == before) {
+            _speechFailure = failure;
+          }
+        });
+      },
+    );
+  }
+
+  Future<void> _stopVoice() async {
+    await _speech?.stop();
+    if (mounted) setState(() => _listening = false);
   }
 
   Future<void> _check() async {
@@ -49,7 +141,13 @@ class _RecallExerciseViewState extends State<RecallExerciseView> {
     if (answer.isEmpty || _grade != null || _saving) return;
     final grade = e.grade(answer);
     setState(() => _saving = true);
-    await widget.onAnswered(answer, grade);
+    if (_listening) await _speech?.cancel();
+    _listening = false;
+    await widget.onAnswered(
+      answer,
+      grade,
+      _usedVoice ? AnswerInputMode.voice : AnswerInputMode.typed,
+    );
     if (!mounted) return;
     setState(() {
       _saving = false;
@@ -95,6 +193,7 @@ class _RecallExerciseViewState extends State<RecallExerciseView> {
                   border: const OutlineInputBorder(),
                 ),
               ),
+              if (!checked) _voiceControls(context),
               if (_grade case final g?) _feedback(context, g),
             ],
           ),
@@ -272,6 +371,53 @@ class _RecallExerciseViewState extends State<RecallExerciseView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: children,
         ),
+      ),
+    );
+  }
+
+  Widget _voiceControls(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+    final message = switch (_speechFailure) {
+      SpeechFailure.unavailable => l.voiceUnavailable,
+      SpeechFailure.permissionDenied => l.voicePermissionDenied,
+      SpeechFailure.noSpeech => l.voiceNoSpeech,
+      SpeechFailure.failed => l.voiceFailed,
+      null =>
+        _listening
+            ? l.voiceListening
+            : _usedVoice
+            ? l.voiceReviewTranscript
+            : null,
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _listening
+              ? FilledButton.tonalIcon(
+                  onPressed: _stopVoice,
+                  icon: const Icon(Icons.stop),
+                  label: Text(l.voiceStop),
+                )
+              : OutlinedButton.icon(
+                  onPressed: _saving ? null : _startVoice,
+                  icon: const Icon(Icons.mic_none),
+                  label: Text(_usedVoice ? l.voiceRetry : l.voiceStart),
+                ),
+          if (message != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  message,
+                  style: TextStyle(color: t.textSecondary, fontSize: 13),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

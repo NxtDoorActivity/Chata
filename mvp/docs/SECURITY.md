@@ -15,7 +15,7 @@
 | Authentication | Backend-provided auth with secure token storage; biometric unlock optional |
 | Transport | HTTPS only; certificate pinning to be evaluated |
 | Purchases | Server-side receipt / purchase-token verification; no client-only unlock |
-| Microphone | Request only when voice recall is used; explain purpose; no raw audio retained by default; disclose any cloud processing |
+| Microphone | Implemented (D-015): permission requested only on first voice answer, after an in-app notice that discloses possible online processing on Android; usage strings in `Info.plist`; `RECORD_AUDIO` in the Android manifest; no audio stored by the app. Needs privacy review before release |
 | Account deletion and export | In-app deletion; export of personal data |
 | Backend access | Row-level access controls per user |
 | AI | No user data sent to a model without disclosure; structured, validated outputs |

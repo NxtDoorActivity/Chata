@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mvp_sports_medicine/app/mvp_app.dart';
+import 'package:mvp_sports_medicine/core/speech/speech_service.dart';
 import 'package:mvp_sports_medicine/core/time/clock.dart';
 import 'package:mvp_sports_medicine/features/content/data/bundled_content.dart';
 import 'package:mvp_sports_medicine/features/content/data/content_repository.dart';
@@ -15,6 +16,8 @@ import 'package:mvp_sports_medicine/features/learn/application/progress_reposito
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
+
+import 'fake_speech.dart';
 
 /// Fixed test time: Tuesday 8 December 2026, 09:30 local.
 final testNow = DateTime(2026, 12, 8, 9, 30);
@@ -54,6 +57,7 @@ class Harness {
   final InMemoryProfileRepository profiles;
   final InMemoryEntitlementRepository entitlements;
   final progress = InMemoryProgressRepository();
+  final speech = FakeSpeechService();
 
   Future<void> pump(
     WidgetTester tester, {
@@ -73,6 +77,7 @@ class Harness {
           profileRepositoryProvider.overrideWithValue(profiles),
           entitlementRepositoryProvider.overrideWithValue(entitlements),
           progressRepositoryProvider.overrideWithValue(progress),
+          speechServiceProvider.overrideWithValue(speech),
         ],
         child: const MvpApp(),
       ),
@@ -82,3 +87,34 @@ class Harness {
 }
 
 Future<void> settle(WidgetTester tester) => tester.pumpAndSettle();
+
+Future<void> tapText(WidgetTester tester, String text) async {
+  await reveal(tester, text);
+  await tester.ensureVisible(find.text(text).first);
+  await tester.tap(find.text(text).first);
+  await settle(tester);
+}
+
+/// Scrolls the visible list until [text] is built (lists build lazily).
+Future<void> reveal(WidgetTester tester, String text) async {
+  if (find.text(text).evaluate().isNotEmpty) return;
+  await tester.scrollUntilVisible(
+    find.text(text),
+    200,
+    scrollable: find.byType(Scrollable).hitTestable().first,
+  );
+}
+
+Future<void> resumeAt(Harness h, String lessonId, int index, int count) =>
+    h.progress.recordAttempt(
+      ExerciseAttempt(
+        exerciseId: 'seed',
+        lessonId: lessonId,
+        objectiveIds: const [],
+        correct: true,
+        answer: const [],
+        answeredAt: testNow,
+      ),
+      exerciseIndex: index - 1,
+      exerciseCount: count,
+    );

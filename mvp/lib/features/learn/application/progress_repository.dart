@@ -36,6 +36,7 @@ class ExerciseAttempt {
     required this.answer,
     required this.answeredAt,
     this.score,
+    this.inputMode,
   });
 
   final String exerciseId;
@@ -47,7 +48,13 @@ class ExerciseAttempt {
 
   /// Partial-credit score (0–1) where the exercise awards one.
   final double? score;
+
+  /// How a free-text answer was given, for recognition-quality review.
+  /// Grading never depends on it.
+  final AnswerInputMode? inputMode;
 }
+
+enum AnswerInputMode { typed, voice }
 
 /// Personal learning records. Attempts are kept per learning objective so
 /// mastery and spaced repetition (milestone 7) can be computed from them.
@@ -106,6 +113,7 @@ class SqfliteProgressRepository implements ProgressRepository {
         'answer': jsonEncode(a.answer),
         'answered_at': now,
         'score': a.score,
+        'input_mode': a.inputMode?.name,
       });
       final existing = await txn.query(
         'user_lesson_progress',

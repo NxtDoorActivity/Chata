@@ -3,6 +3,8 @@
 ## Unreleased
 
 Added
+- Exam engine for BOC preparation: a baseline assessment with the integrity statement, practice exams (quick, short, single domain, mixed, full and custom), study and exam modes, optional timing, flags, a question grid, autosave and resume, submission confirmation and history. Results by domain, subject, body region, clinical skill and learning objective, time, every question with its explanation, a study plan by weakest domain, and comparison with the original baseline. Scores are raw percentages, never scaled scores.
+- 25 original demo BOC-style questions, 5 per domain, marked unreviewed. Exam answers count toward XP, streaks and mastery. Database version 7 (`user_exam_session`).
 - Voice questions in the clinical simulator: speak a history question or, at advanced level, the name of an assessment; the transcript is shown for checking before it is sent.
 - Completed clinical cases earn XP (once per case per day), count toward streaks, and add evidence to the mastery of the learning objectives they apply. The report shows XP earned, mastery changes and recommended lessons. New achievements: First case, Safe and thorough.
 - Demo case linked to two rotator cuff objectives (case facts version 3).

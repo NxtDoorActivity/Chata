@@ -9,6 +9,7 @@ import '../domain/mastery.dart';
 import '../domain/recommendations.dart';
 import '../domain/spaced_repetition.dart';
 import 'learn_providers.dart';
+import '../../exams/application/exam_providers.dart';
 import '../../simulator/application/simulator_providers.dart';
 import 'progress_repository.dart';
 
@@ -93,6 +94,7 @@ final masteryProvider = FutureProvider<List<LessonMastery>>((ref) async {
   };
   final today = ref.watch(todayProvider);
   final cases = await ref.watch(caseEvidenceProvider.future);
+  final exams = await ref.watch(examEvidenceProvider.future);
   return [
     for (final lesson in lessons)
       LessonMastery(lesson, [
@@ -107,6 +109,7 @@ final masteryProvider = FutureProvider<List<LessonMastery>>((ref) async {
                 items: [for (final e in exercises) ?items[e.id]],
                 today: today,
                 caseScores: cases[o.id] ?? const [],
+                examScores: exams[o.id] ?? const [],
               ),
             ),
       ]),

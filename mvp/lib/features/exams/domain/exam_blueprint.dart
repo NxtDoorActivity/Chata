@@ -13,6 +13,8 @@ class ExamBlueprint {
     required this.domains,
     required this.baseline,
     required this.formats,
+    this.practiceSecondsPerQuestion,
+    this.tagLabels = const {},
   });
 
   factory ExamBlueprint.fromContent(ContentItem item) {
@@ -46,8 +48,14 @@ class ExamBlueprint {
             questionCount: f['questionCount'] as int,
             singleDomain: f['singleDomain'] as bool? ?? false,
             timeLimitMinutes: f['timeLimitMinutes'] as int?,
+            custom: f['custom'] as bool? ?? false,
           ),
       ],
+      practiceSecondsPerQuestion: p['practiceSecondsPerQuestion'] as int?,
+      tagLabels: {
+        for (final e in ((p['tagLabels'] as Map?) ?? const {}).entries)
+          e.key as String: (e.value as Map).cast<String, String>(),
+      },
     );
   }
 
@@ -62,6 +70,17 @@ class ExamBlueprint {
   final List<ExamDomain> domains;
   final BaselineConfig? baseline;
   final List<ExamFormat> formats;
+
+  /// Time allowed per question in timed practice. Draft, not official
+  /// timing; null means timed practice is unavailable.
+  final int? practiceSecondsPerQuestion;
+
+  /// Display names for question tags, by tag kind (`region`, `skill`).
+  final Map<String, Map<String, String>> tagLabels;
+
+  ExamFormat? format(String id) => formats.where((f) => f.id == id).firstOrNull;
+
+  ExamDomain? domain(String id) => domains.where((d) => d.id == id).firstOrNull;
 }
 
 class ExamDomain {
@@ -90,10 +109,14 @@ class ExamFormat {
     required this.questionCount,
     this.singleDomain = false,
     this.timeLimitMinutes,
+    this.custom = false,
   });
 
   final String id;
   final int questionCount;
   final bool singleDomain;
   final int? timeLimitMinutes;
+
+  /// The learner chooses the count and domains.
+  final bool custom;
 }

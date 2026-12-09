@@ -1,13 +1,13 @@
 {
   "packageId": "config.exam_blueprints",
-  "version": 1,
+  "version": 2,
   "channel": "config",
   "notice": "Domain names follow the product specification. Official terminology, weights, timing and item counts must be verified against the current BOC Practice Analysis and FSBPT NPTE content outline before production (status: draft).",
   "items": [
     {
       "id": "blueprint.boc",
       "type": "examBlueprint",
-      "version": 1,
+      "version": 2,
       "locale": "en-US",
       "reviewStatus": "draft",
       "payload": {
@@ -16,20 +16,102 @@
         "shortName": "BOC",
         "verification": "pending_official_verification",
         "domains": [
-          {"id": "boc.d1", "number": 1, "title": "Risk Reduction, Wellness and Health Literacy", "weight": null},
-          {"id": "boc.d2", "number": 2, "title": "Assessment, Evaluation and Diagnosis", "weight": null},
-          {"id": "boc.d3", "number": 3, "title": "Critical Incident Management", "weight": null},
-          {"id": "boc.d4", "number": 4, "title": "Therapeutic Intervention", "weight": null},
-          {"id": "boc.d5", "number": 5, "title": "Health Administration and Professional Responsibility", "weight": null}
+          {
+            "id": "boc.d1",
+            "number": 1,
+            "title": "Risk Reduction, Wellness and Health Literacy",
+            "weight": null
+          },
+          {
+            "id": "boc.d2",
+            "number": 2,
+            "title": "Assessment, Evaluation and Diagnosis",
+            "weight": null
+          },
+          {
+            "id": "boc.d3",
+            "number": 3,
+            "title": "Critical Incident Management",
+            "weight": null
+          },
+          {
+            "id": "boc.d4",
+            "number": 4,
+            "title": "Therapeutic Intervention",
+            "weight": null
+          },
+          {
+            "id": "boc.d5",
+            "number": 5,
+            "title": "Health Administration and Professional Responsibility",
+            "weight": null
+          }
         ],
-        "baseline": {"questionCount": 100, "perDomain": 20, "hints": false, "immediateFeedback": false},
+        "baseline": {
+          "questionCount": 100,
+          "perDomain": 20,
+          "hints": false,
+          "immediateFeedback": false
+        },
         "formats": [
-          {"id": "quick", "questionCount": 10},
-          {"id": "short", "questionCount": 25},
-          {"id": "domain", "questionCount": 50, "singleDomain": true},
-          {"id": "mixed", "questionCount": 100},
-          {"id": "full", "questionCount": 175, "timeLimitMinutes": null}
-        ]
+          {
+            "id": "quick",
+            "questionCount": 10
+          },
+          {
+            "id": "short",
+            "questionCount": 25
+          },
+          {
+            "id": "domain",
+            "questionCount": 50,
+            "singleDomain": true
+          },
+          {
+            "id": "mixed",
+            "questionCount": 100
+          },
+          {
+            "id": "full",
+            "questionCount": 175,
+            "timeLimitMinutes": null
+          },
+          {
+            "id": "custom",
+            "questionCount": 20,
+            "custom": true
+          }
+        ],
+        "practiceSecondsPerQuestion": 60,
+        "tagLabels": {
+          "region": {
+            "knee": "Knee",
+            "ankle": "Ankle",
+            "shoulder": "Shoulder",
+            "cervical": "Cervical spine",
+            "head": "Head"
+          },
+          "skill": {
+            "environmental_safety": "Environmental safety",
+            "program_design": "Prevention program design",
+            "screening": "Screening",
+            "patient_education": "Patient education",
+            "special_tests": "Special tests",
+            "clinical_decision_rules": "Clinical decision rules",
+            "neurological_screen": "Neurological screening",
+            "emergency_care": "Emergency care",
+            "concussion_management": "Concussion management",
+            "modality_safety": "Modality safety",
+            "modality_parameters": "Modality parameters",
+            "exercise_prescription": "Exercise prescription",
+            "pharmacology": "Pharmacology",
+            "tissue_healing": "Tissue healing",
+            "confidentiality": "Confidentiality",
+            "documentation": "Documentation",
+            "emergency_planning": "Emergency planning",
+            "evidence_appraisal": "Evidence appraisal"
+          }
+        }
       }
     },
     {
@@ -43,12 +125,20 @@
         "name": "NPTE Preparation (United States)",
         "shortName": "NPTE",
         "verification": "pending_official_verification",
-        "regions": ["US"],
+        "regions": [
+          "US"
+        ],
         "domains": [],
         "baseline": null,
         "formats": [
-          {"id": "quick", "questionCount": 10},
-          {"id": "short", "questionCount": 25}
+          {
+            "id": "quick",
+            "questionCount": 10
+          },
+          {
+            "id": "short",
+            "questionCount": 25
+          }
         ]
       }
     }

@@ -49,6 +49,7 @@ void main() {
         'user_review_item',
         'user_achievement',
         'user_case_session',
+        'user_exam_session',
       ]),
     );
   });

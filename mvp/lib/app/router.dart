@@ -6,6 +6,9 @@ import '../core/time/clock.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/entitlement/domain/entitlement.dart';
 import '../features/entitlement/presentation/access_screen.dart';
+import '../features/exams/presentation/exam_result_screen.dart';
+import '../features/exams/presentation/exam_session_screen.dart';
+import '../features/exams/presentation/exam_setup_screen.dart';
 import '../features/exams/presentation/exams_screen.dart';
 import '../features/learn/presentation/lesson_screen.dart';
 import '../features/learn/presentation/subjects_screen.dart';
@@ -39,6 +42,14 @@ abstract final class Routes {
       '/practice/case/$caseId/report/${Uri.encodeComponent(sessionId)}';
   static const review = '/practice/review';
   static const exams = '/exams';
+  static String examSetup({String? format, String? domain}) => Uri(
+    path: '/exams/new',
+    queryParameters: {'format': ?format, 'domain': ?domain},
+  ).toString();
+  static String examSession(String id) =>
+      '/exams/session/${Uri.encodeComponent(id)}';
+  static String examResult(String id) =>
+      '/exams/result/${Uri.encodeComponent(id)}';
   static const research = '/research';
   static const profile = '/profile';
   static const mastery = '/profile/mastery';
@@ -168,6 +179,28 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.exams,
                 builder: (_, _) => const ExamsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, s) => ExamSetupScreen(
+                      format: s.uri.queryParameters['format'],
+                      domain: s.uri.queryParameters['domain'],
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'session/:id',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, s) =>
+                        ExamSessionScreen(sessionId: s.pathParameters['id']!),
+                  ),
+                  GoRoute(
+                    path: 'result/:id',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, s) =>
+                        ExamResultScreen(sessionId: s.pathParameters['id']!),
+                  ),
+                ],
               ),
             ],
           ),

@@ -11,6 +11,7 @@ import 'content_repository.dart';
 const bundledPackageAssets = <String>[
   'assets/content/demo/demo_content_v1.json',
   'assets/content/config/exam_blueprints_v1.json',
+  'assets/content/demo/boc_demo_questions_v1.json',
 ];
 
 typedef PackageLoader = Future<List<ContentPackage>> Function();

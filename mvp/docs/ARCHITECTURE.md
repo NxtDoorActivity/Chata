@@ -42,6 +42,7 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | `user_review_item` | personal | Spaced-repetition state per answered exercise: streak, interval, ease, lapses, due day, recent scores (updated in the same transaction as each answer) |
 | `user_achievement` | personal | Achievements unlocked, with the time each was first earned |
 | `user_case_session` | personal | One run of a clinical case: timeline of questions and assessments, assessment and plan draft, completion time, score and safety flag |
+| `user_exam_session` | personal | One exam sitting: spec, drawn questions and option order, answers, flags, checked and hinted questions, time per question, acknowledgment and submission times, correct and total counts. Submitted rows are never changed or deleted |
 
 ## Data model coverage (spec §31)
 
@@ -57,6 +58,7 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | Achievement | `Achievement` / `user_achievement` |
 | ClinicalCase (facts) | `ClinicalCase` / `content_item` type `clinicalCase` |
 | CaseSession | `CaseSession`, `Encounter` / `user_case_session` |
+| Question, Examination session and result | `ExamQuestion` / `content_item` (`examQuestion`); `ExamSession` / `user_exam_session`; `ExamResult` computed on demand |
 | MasteryRecord | `ObjectiveMastery`, computed from review items (not stored, so it can never drift from the evidence) |
 | ExaminationBlueprint | `examBlueprint` content items; `ExamBlueprint` |
 | ClinicalCase (intro only) | `clinicalCaseIntro`; `ClinicalCaseIntro` |
@@ -64,7 +66,7 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | PurchaseEntitlement | `Entitlement` / `user_entitlement` |
 | LocalizationRecord | `locale` on content items; ARB files |
 
-All other entities in §31 (Question, AnswerRubric, Anatomy*, Examination session/result, the clinical case finding types and rubrics, SOAPDocumentation, Research*, Bookmark, Annotation, ReadingHistory, DownloadedContent, Achievement, SynchronizationRecord) are specified in [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md), [CLINICAL_SIMULATOR.md](CLINICAL_SIMULATOR.md) and [RESEARCH_SYSTEM.md](RESEARCH_SYSTEM.md) and will be added with their milestones.
+All other entities in §31 (AnswerRubric, Anatomy*, the clinical case finding types and rubrics, SOAPDocumentation, Research*, Bookmark, Annotation, ReadingHistory, DownloadedContent, Achievement, SynchronizationRecord) are specified in [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md), [CLINICAL_SIMULATOR.md](CLINICAL_SIMULATOR.md) and [RESEARCH_SYSTEM.md](RESEARCH_SYSTEM.md) and will be added with their milestones.
 
 ## Errors
 

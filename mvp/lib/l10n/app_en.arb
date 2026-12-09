@@ -732,5 +732,308 @@
         "type": "int"
       }
     }
-  }
+  },
+  "examsDemoBank": "Practice questions are demo content: original questions, not professionally reviewed and not taken from any official examination.",
+  "examsResumeTitle": "Exam in progress",
+  "examsResumeBody": "{answered} of {total} answered",
+  "@examsResumeBody": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsResume": "Resume",
+  "examsDiscard": "Discard",
+  "examsDiscardConfirm": "Discard the exam in progress? Its answers will be lost.",
+  "examsBaselineStart": "Start baseline",
+  "examsBaselineRetake": "Retake baseline",
+  "examsBaselineRecommended": "Recommended first. It shows your strengths and weaknesses by domain and builds your study plan.",
+  "examsBaselineOriginal": "Original baseline: {percent}% on {date}",
+  "@examsBaselineOriginal": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "examsBaselineReassess": "It has been {days} days since your last baseline. Retaking it shows your progress; your original result is kept.",
+  "@examsBaselineReassess": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "examsNewExam": "New practice exam",
+  "examsFormatQuick": "Quick",
+  "examsFormatShort": "Short",
+  "examsFormatDomain": "Single domain",
+  "examsFormatMixed": "Mixed",
+  "examsFormatFull": "Full simulated exam",
+  "examsFormatCustom": "Custom",
+  "examsChooseDomain": "Domain",
+  "examsChooseDomains": "Domains",
+  "examsQuestionCount": "Questions",
+  "examsModeStudy": "Study",
+  "examsModeExam": "Exam",
+  "examsModeStudyHelp": "Feedback, explanations and hints after each question.",
+  "examsModeExamHelp": "No hints, feedback or grading until you submit.",
+  "examsTimed": "Timed",
+  "examsTimedHelp": "{minutes} minutes for {count} questions. This is practice timing, not the official exam's.",
+  "@examsTimedHelp": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsStart": "Start",
+  "examsShortfall": "The demo bank has {available} questions for this choice, so this exam will have {available} instead of {requested}.",
+  "@examsShortfall": {
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "requested": {
+        "type": "int"
+      }
+    }
+  },
+  "examsNoQuestions": "No questions are available for this choice yet.",
+  "examsReplaceConfirm": "Starting a new exam discards the one in progress.",
+  "examsHistory": "History",
+  "examsHistoryItem": "{percent}% · {correct} of {total} correct",
+  "@examsHistoryItem": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsKindBaseline": "Baseline",
+  "examsKindPractice": "Practice",
+  "examsFocusNext": "Focus next",
+  "examsPractiseDomain": "Practise this domain",
+  "examsProgressByDomain": "Progress by domain",
+  "examsDomainProgress": "{percent}% across {total} questions",
+  "@examsDomainProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsDomainBaseline": "Baseline {percent}%",
+  "@examsDomainBaseline": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "examsIntegrityTitle": "Before you begin",
+  "examsIntegrityStatement": "Please refrain from using outside resources, including textbooks, notes, search engines and artificial intelligence, when answering these questions. This assessment is designed to identify your current strengths and weaknesses so that MVP can personalize your learning experience.",
+  "examsIntegrityAgree": "I understand and will answer without outside resources",
+  "examsBegin": "Begin",
+  "examsQuestionOf": "Question {number} of {total}",
+  "@examsQuestionOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsFlag": "Flag for review",
+  "examsUnflag": "Remove flag",
+  "examsFlagged": "Flagged",
+  "examsNavigator": "All questions",
+  "examsPrevious": "Previous",
+  "examsNext": "Next",
+  "examsReview": "Review and submit",
+  "examsCheck": "Check answer",
+  "examsHint": "Show hint",
+  "examsHintLabel": "Hint",
+  "examsExplanation": "Explanation",
+  "examsReferences": "References",
+  "examsReferencesPending": "No references yet. They are added during professional review.",
+  "examsCorrectAnswer": "Correct answer: {answer}",
+  "@examsCorrectAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "examsTimeRemaining": "{time} left",
+  "@examsTimeRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "examsTimeElapsed": "{time} elapsed",
+  "@examsTimeElapsed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "examsAnswered": "Answered",
+  "examsUnanswered": "Unanswered",
+  "examsCurrent": "Current",
+  "examsClearAnswer": "Clear answer",
+  "examsSubmitTitle": "Submit exam?",
+  "examsSubmitBody": "{answered} of {total} questions answered.",
+  "@examsSubmitBody": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsSubmitUnanswered": "{count, plural, =1{1 unanswered question will be marked incorrect.} other{{count} unanswered questions will be marked incorrect.}}",
+  "@examsSubmitUnanswered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsSubmitFlagged": "{count, plural, =1{1 question is still flagged.} other{{count} questions are still flagged.}}",
+  "@examsSubmitFlagged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsSubmit": "Submit",
+  "examsKeepWorking": "Keep working",
+  "examsTimeUp": "Time is up, so your exam was submitted.",
+  "examsResultTitle": "Results",
+  "examsResultScore": "{correct} of {total} correct",
+  "@examsResultScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsResultPercent": "{percent}%",
+  "@examsResultPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "examsResultNotScaled": "Percentage of demo questions answered correctly. This is not an official BOC scaled score and does not predict your result.",
+  "examsResultTime": "Time: {time}",
+  "@examsResultTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "examsResultPace": "About {time} per answered question",
+  "@examsResultPace": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "examsByDomain": "By domain",
+  "examsBySubject": "By subject",
+  "examsByRegion": "By body region",
+  "examsBySkill": "By clinical skill",
+  "examsByObjective": "By learning objective",
+  "examsVsBaseline": "Compared with your original baseline",
+  "examsChange": "{before}% → {after}%",
+  "@examsChange": {
+    "placeholders": {
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
+    }
+  },
+  "examsStudyPlan": "Your study plan",
+  "examsStudyPlanEmpty": "Every domain is at 80% or above. Keep practising with mixed exams.",
+  "examsStudyLessons": "Lessons to review",
+  "examsQuestions": "Questions",
+  "examsFilterAll": "All",
+  "examsFilterIncorrect": "Incorrect",
+  "examsFilterFlagged": "Flagged",
+  "examsYourAnswer": "Your answer: {answer}",
+  "@examsYourAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "examsNoAnswer": "Not answered",
+  "examsMissing": "{count, plural, =1{1 question is no longer in the bank and was not scored.} other{{count} questions are no longer in the bank and were not scored.}}",
+  "@examsMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsDone": "Done",
+  "examsOriginalBaseline": "Original baseline",
+  "masteryExams": "{count, plural, =1{1 exam question} other{{count} exam questions}}",
+  "@masteryExams": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examsCorrectOption": "Correct answer",
+  "examsYourChoice": "Your answer",
+  "examsQuestionNumber": "Question {number}",
+  "@examsQuestionNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "examsMode": "Mode"
 }

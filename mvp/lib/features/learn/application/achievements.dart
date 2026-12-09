@@ -6,6 +6,7 @@ import '../../../core/time/clock.dart';
 import '../domain/engagement.dart';
 import 'learn_providers.dart';
 import 'progress_repository.dart';
+import '../../exams/application/exam_providers.dart';
 import '../../simulator/application/simulator_providers.dart';
 import 'review_providers.dart';
 
@@ -105,6 +106,7 @@ final activityProvider = FutureProvider<List<ActivityRecord>>((ref) async {
   return [
     ...await ref.watch(progressRepositoryProvider).activity(),
     ...await ref.watch(caseActivityProvider.future),
+    ...await ref.watch(examActivityProvider.future),
   ];
 });
 

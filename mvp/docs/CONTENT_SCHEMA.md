@@ -14,7 +14,7 @@
 
 A package is installed only if its version is newer than the installed one; the older copy's items are replaced. `reviewStatus` is one of `draft`, `under_review`, `changes_requested`, `approved`, `published`, `archived`, `demo_unreviewed`. Production builds install only `published` (DECISIONS D-005). Items are stored per locale; lookups fall back to `en-US`.
 
-Bundled packages: `assets/content/demo/demo_content_v1.json` (all `demo_unreviewed`), `assets/content/config/exam_blueprints_v1.json` (`draft`, unverified).
+Bundled packages: `assets/content/demo/demo_content_v1.json` (all `demo_unreviewed`), `assets/content/config/exam_blueprints_v1.json` (`draft`, unverified), `assets/content/demo/boc_demo_questions_v1.json` (all `demo_unreviewed`).
 
 ## Item types in use
 
@@ -57,7 +57,10 @@ The simulator test checks ids are unique, key evidence exists, every guided ques
 `clinicalCaseIds[]`, `evidenceLessonIds[]`, `evidenceTopic`. The app picks by local day index.
 
 ### `examBlueprint`
-`profession`, `name`, `shortName`, `verification` (`pending_official_verification|verified`), `domains[] {id, number, title, weight}`, `baseline {questionCount, perDomain, hints, immediateFeedback}`, `formats[] {id, questionCount, singleDomain, timeLimitMinutes}`.
+`profession`, `name`, `shortName`, `verification` (`pending_official_verification|verified`), `domains[] {id, number, title, weight}`, `baseline {questionCount, perDomain, hints, immediateFeedback}`, `formats[] {id, questionCount, singleDomain, timeLimitMinutes, custom}`, `practiceSecondsPerQuestion` (draft timing for timed practice), `tagLabels {region: {id: label}, skill: {id: label}}`.
+
+### `examQuestion`
+`blueprintId`, `domainId`, `subjectId`, `stem`, `options[] {id, text}` (four in the demo bank), `answer` (an option id; checked on load), `explanation`, optional `hint` (study mode only), `objectiveIds[]` (lesson learning objectives; feed mastery), optional `region` and `skill` (keys of the blueprint's `tagLabels`), `references[]` (reviewer-supplied citations only; never generated). Questions must be original; never copy protected examination items (DECISIONS D-025).
 
 ## Planned types
 
@@ -67,7 +70,7 @@ The simulator test checks ids are unique, key evidence exists, every guided ques
 | `anatomyAsset` | vector file, view (anterior…), layer (superficial/deep), region | 3 |
 | `anatomyStructure` | stable id (e.g. `struct.shoulder.ac_joint`), names per locale, origin, insertion, action, innervation, relations | 3 |
 | `anatomyHotspot` | structure id, asset id, polygon/path | 3 |
-| `question` | stem, options, key, explanation, references, blueprint domain, subject, objectives, difficulty | 5 |
+| Clinical testlet | shared scenario with several `examQuestion`s | 5 |
 | `researchSummary` | see RESEARCH_SYSTEM.md | 6 |
 
 ## Editorial metadata (spec §29)

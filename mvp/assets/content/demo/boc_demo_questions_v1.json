@@ -1,0 +1,927 @@
+{
+  "packageId": "demo.boc_questions",
+  "version": 1,
+  "channel": "demo",
+  "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Original BOC-style practice questions written for development, not professionally reviewed and not taken from any official examination. Must not ship in production builds.",
+  "items": [
+    {
+      "id": "examq.boc.demo.001",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d1",
+        "subjectId": "injury_prevention",
+        "stem": "A high school football team begins preseason practice in hot, humid weather. Which approach best reduces the risk of exertional heat illness?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Practise in full equipment from the first day so athletes adapt faster"
+          },
+          {
+            "id": "b",
+            "text": "Increase practice duration, intensity and equipment gradually over about two weeks"
+          },
+          {
+            "id": "c",
+            "text": "Limit fluid intake during practice to avoid stomach upset"
+          },
+          {
+            "id": "d",
+            "text": "Schedule two full-equipment practices a day from the first day"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Heat acclimatization is a gradual increase in exposure to heat, practice length, intensity and protective equipment over roughly 10 to 14 days. Rushing full equipment or double sessions, or restricting fluids, raises the risk.",
+        "objectiveIds": [],
+        "references": [],
+        "hint": "Think about how the body adapts to heat.",
+        "skill": "environmental_safety"
+      }
+    },
+    {
+      "id": "examq.boc.demo.002",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d1",
+        "subjectId": "injury_prevention",
+        "stem": "During an outdoor practice, thunder is heard. After everyone has reached a safe shelter, what is the minimum time to wait after the last thunder or lightning before resuming activity?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 minutes"
+          },
+          {
+            "id": "b",
+            "text": "10 minutes"
+          },
+          {
+            "id": "c",
+            "text": "15 minutes"
+          },
+          {
+            "id": "d",
+            "text": "30 minutes"
+          }
+        ],
+        "answer": "d",
+        "explanation": "A common lightning-safety rule is to wait at least 30 minutes after the last thunder or lightning; the clock restarts with each new strike or thunderclap.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "environmental_safety"
+      }
+    },
+    {
+      "id": "examq.boc.demo.003",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d1",
+        "subjectId": "injury_prevention",
+        "stem": "A program aims to reduce anterior cruciate ligament injuries in female soccer players. Which component is most supported for this goal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Static stretching before practice only"
+          },
+          {
+            "id": "b",
+            "text": "Neuromuscular training that includes landing and cutting technique"
+          },
+          {
+            "id": "c",
+            "text": "Wearing a prophylactic knee brace during all activity"
+          },
+          {
+            "id": "d",
+            "text": "Reducing total training volume by half"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Neuromuscular training programs that teach landing, cutting, balance and strength are associated with lower ACL injury rates. Static stretching alone has not shown the same effect.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "knee",
+        "skill": "program_design"
+      }
+    },
+    {
+      "id": "examq.boc.demo.004",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d1",
+        "subjectId": "general_medical_conditions",
+        "stem": "What is the primary purpose of the pre-participation physical examination?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To identify conditions that may predispose an athlete to injury or illness"
+          },
+          {
+            "id": "b",
+            "text": "To decide which athletes start in competition"
+          },
+          {
+            "id": "c",
+            "text": "To measure sport-specific performance"
+          },
+          {
+            "id": "d",
+            "text": "To replace the athlete's regular primary care visits"
+          }
+        ],
+        "answer": "a",
+        "explanation": "The pre-participation examination screens for conditions that could put an athlete at risk during participation. It is not a performance test and does not replace routine primary care.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "screening"
+      }
+    },
+    {
+      "id": "examq.boc.demo.005",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d1",
+        "subjectId": "psychosocial_aspects",
+        "stem": "After explaining a home exercise program, the athletic trainer asks the patient to describe the exercises in their own words. This technique is called:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Motivational interviewing"
+          },
+          {
+            "id": "b",
+            "text": "Teach-back"
+          },
+          {
+            "id": "c",
+            "text": "Informed consent"
+          },
+          {
+            "id": "d",
+            "text": "Shared decision-making"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Teach-back checks understanding by asking the patient to restate the information. It supports health literacy by revealing gaps the clinician can then clarify.",
+        "objectiveIds": [],
+        "references": [],
+        "hint": "The patient teaches the information back.",
+        "skill": "patient_education"
+      }
+    },
+    {
+      "id": "examq.boc.demo.006",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "A valgus stress test performed with the knee in about 30 degrees of flexion primarily assesses which structure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lateral collateral ligament"
+          },
+          {
+            "id": "b",
+            "text": "Medial collateral ligament"
+          },
+          {
+            "id": "c",
+            "text": "Posterior cruciate ligament"
+          },
+          {
+            "id": "d",
+            "text": "Lateral meniscus"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Valgus stress opens the medial joint line, stressing the medial collateral ligament. At about 30 degrees of flexion the cruciates and posterior capsule are less taut, isolating the MCL.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "knee",
+        "skill": "special_tests"
+      }
+    },
+    {
+      "id": "examq.boc.demo.007",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "The Lachman test is used to assess the integrity of which ligament?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Anterior cruciate ligament"
+          },
+          {
+            "id": "b",
+            "text": "Posterior cruciate ligament"
+          },
+          {
+            "id": "c",
+            "text": "Medial collateral ligament"
+          },
+          {
+            "id": "d",
+            "text": "Patellar ligament"
+          }
+        ],
+        "answer": "a",
+        "explanation": "The Lachman test translates the tibia anteriorly on the femur at about 20 to 30 degrees of knee flexion to assess the anterior cruciate ligament.",
+        "objectiveIds": [],
+        "references": [],
+        "hint": "Which ligament resists anterior tibial translation?",
+        "region": "knee",
+        "skill": "special_tests"
+      }
+    },
+    {
+      "id": "examq.boc.demo.008",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "Using the Ottawa ankle rules, which finding indicates that ankle radiographs are needed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Swelling over the anterior talofibular ligament"
+          },
+          {
+            "id": "b",
+            "text": "Bruising around the lateral malleolus"
+          },
+          {
+            "id": "c",
+            "text": "Inability to bear weight for four steps both immediately and at evaluation"
+          },
+          {
+            "id": "d",
+            "text": "Pain with passive plantar flexion and inversion"
+          }
+        ],
+        "answer": "c",
+        "explanation": "The Ottawa ankle rules call for radiographs with malleolar-zone pain plus bone tenderness at the posterior edge or tip of either malleolus, or inability to bear weight for four steps both immediately after injury and at evaluation. Swelling and bruising alone are not criteria.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "ankle",
+        "skill": "clinical_decision_rules"
+      }
+    },
+    {
+      "id": "examq.boc.demo.009",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "Reduced sensation over the thumb and lateral forearm most closely corresponds to which dermatome?",
+        "options": [
+          {
+            "id": "a",
+            "text": "C5"
+          },
+          {
+            "id": "b",
+            "text": "C6"
+          },
+          {
+            "id": "c",
+            "text": "C7"
+          },
+          {
+            "id": "d",
+            "text": "C8"
+          }
+        ],
+        "answer": "b",
+        "explanation": "The C6 dermatome typically covers the lateral forearm and thumb. C5 covers the lateral arm, C7 the middle finger and C8 the little finger and medial forearm. Dermatome maps vary between sources.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "cervical",
+        "skill": "neurological_screen"
+      }
+    },
+    {
+      "id": "examq.boc.demo.010",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "The empty can test, with the arm elevated in the scapular plane and internally rotated, is designed mainly to stress which muscle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Infraspinatus"
+          },
+          {
+            "id": "b",
+            "text": "Subscapularis"
+          },
+          {
+            "id": "c",
+            "text": "Supraspinatus"
+          },
+          {
+            "id": "d",
+            "text": "Teres minor"
+          }
+        ],
+        "answer": "c",
+        "explanation": "The empty can (Jobe) test loads the supraspinatus; pain or weakness against resistance suggests supraspinatus involvement.",
+        "objectiveIds": [
+          "lo.anatomy.rc.actions"
+        ],
+        "references": [],
+        "region": "shoulder",
+        "skill": "special_tests"
+      }
+    },
+    {
+      "id": "examq.boc.demo.011",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "subjectId": "emergency_medicine",
+        "stem": "A football player collapses during summer practice, is confused and has a rectal temperature of 41.5 °C (106.7 °F). What is the best immediate management?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Move to shade, give oral fluids and observe"
+          },
+          {
+            "id": "b",
+            "text": "Transport to the hospital before any cooling"
+          },
+          {
+            "id": "c",
+            "text": "Begin whole-body cold-water immersion on site"
+          },
+          {
+            "id": "d",
+            "text": "Apply ice packs to the forehead only"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Exertional heat stroke is treated by rapid whole-body cooling, ideally cold-water immersion on site, before transport (\"cool first, transport second\"). Delaying cooling increases the risk of organ damage and death.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "emergency_care"
+      }
+    },
+    {
+      "id": "examq.boc.demo.012",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "subjectId": "emergency_medicine",
+        "stem": "When performing CPR on an adult, what chest compression rate is recommended?",
+        "options": [
+          {
+            "id": "a",
+            "text": "60 to 80 per minute"
+          },
+          {
+            "id": "b",
+            "text": "80 to 100 per minute"
+          },
+          {
+            "id": "c",
+            "text": "100 to 120 per minute"
+          },
+          {
+            "id": "d",
+            "text": "130 to 150 per minute"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Adult CPR guidelines recommend compressions at 100 to 120 per minute, with full chest recoil between compressions.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "emergency_care"
+      }
+    },
+    {
+      "id": "examq.boc.demo.013",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "subjectId": "emergency_medicine",
+        "stem": "An athlete stung by a bee develops hives, wheezing and lip swelling. What is the first-line treatment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Oral antihistamine"
+          },
+          {
+            "id": "b",
+            "text": "Intramuscular epinephrine"
+          },
+          {
+            "id": "c",
+            "text": "Inhaled bronchodilator only"
+          },
+          {
+            "id": "d",
+            "text": "Ice applied to the sting site"
+          }
+        ],
+        "answer": "b",
+        "explanation": "These signs indicate anaphylaxis. Intramuscular epinephrine is first-line; antihistamines and bronchodilators are only adjuncts. Activate emergency medical services.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "emergency_care"
+      }
+    },
+    {
+      "id": "examq.boc.demo.014",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "subjectId": "general_medical_conditions",
+        "stem": "An alert athlete with type 1 diabetes becomes shaky and sweaty during practice, and a glucose meter shows low blood glucose. What should be given first?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fast-acting oral carbohydrate, such as juice or glucose tablets"
+          },
+          {
+            "id": "b",
+            "text": "A dose of insulin"
+          },
+          {
+            "id": "c",
+            "text": "A high-protein snack"
+          },
+          {
+            "id": "d",
+            "text": "Water only, then continued practice"
+          }
+        ],
+        "answer": "a",
+        "explanation": "A conscious athlete with hypoglycemia should take about 15 grams of fast-acting carbohydrate, then recheck glucose after about 15 minutes. Insulin would lower glucose further.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "emergency_care"
+      }
+    },
+    {
+      "id": "examq.boc.demo.015",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "subjectId": "emergency_medicine",
+        "stem": "A soccer player appears dazed after a head-to-head collision and reports a headache. Symptoms improve after 10 minutes. What is the appropriate decision?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Return to play once symptoms resolve"
+          },
+          {
+            "id": "b",
+            "text": "Return to play if balance testing is normal"
+          },
+          {
+            "id": "c",
+            "text": "Remove from play with no return the same day"
+          },
+          {
+            "id": "d",
+            "text": "Return to play at reduced intensity"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Any athlete with a suspected concussion should be removed from play and not return the same day, even if symptoms improve. Return follows a graded, medically supervised progression.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "head",
+        "skill": "concussion_management"
+      }
+    },
+    {
+      "id": "examq.boc.demo.016",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d4",
+        "subjectId": "therapeutic_modalities",
+        "stem": "Which condition is a contraindication to cryotherapy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Acute ankle sprain"
+          },
+          {
+            "id": "b",
+            "text": "Cold urticaria"
+          },
+          {
+            "id": "c",
+            "text": "Delayed-onset muscle soreness"
+          },
+          {
+            "id": "d",
+            "text": "Muscle spasm"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Cold urticaria is a hypersensitivity to cold that produces hives and can cause systemic reactions, so cryotherapy is contraindicated. The other conditions are common reasons to use cold.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "modality_safety"
+      }
+    },
+    {
+      "id": "examq.boc.demo.017",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d4",
+        "subjectId": "therapeutic_modalities",
+        "stem": "Compared with 1 MHz, therapeutic ultrasound at 3 MHz is best suited to treating:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Deep tissues, such as the hip joint capsule"
+          },
+          {
+            "id": "b",
+            "text": "Superficial tissues, such as the patellar tendon"
+          },
+          {
+            "id": "c",
+            "text": "Any depth equally"
+          },
+          {
+            "id": "d",
+            "text": "Bone fractures only"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Higher frequency is absorbed more quickly, so 3 MHz heats more superficial tissue (roughly 1 to 2 cm) and 1 MHz reaches deeper tissue.",
+        "objectiveIds": [],
+        "references": [],
+        "hint": "Higher frequency is absorbed sooner.",
+        "skill": "modality_parameters"
+      }
+    },
+    {
+      "id": "examq.boc.demo.018",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d4",
+        "subjectId": "therapeutic_exercise",
+        "stem": "Which exercise is a closed kinetic chain exercise for the lower extremity?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Seated knee extension on a machine"
+          },
+          {
+            "id": "b",
+            "text": "Straight leg raise"
+          },
+          {
+            "id": "c",
+            "text": "Body-weight squat"
+          },
+          {
+            "id": "d",
+            "text": "Prone hamstring curl"
+          }
+        ],
+        "answer": "c",
+        "explanation": "In a closed kinetic chain exercise the distal segment is fixed, as the feet are in a squat. The other options move the foot freely.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "knee",
+        "skill": "exercise_prescription"
+      }
+    },
+    {
+      "id": "examq.boc.demo.019",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d4",
+        "subjectId": "pharmacology",
+        "stem": "Nonsteroidal anti-inflammatory drugs reduce prostaglandin production mainly by inhibiting which enzyme?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Cyclooxygenase"
+          },
+          {
+            "id": "b",
+            "text": "Phospholipase A2"
+          },
+          {
+            "id": "c",
+            "text": "Acetylcholinesterase"
+          },
+          {
+            "id": "d",
+            "text": "Monoamine oxidase"
+          }
+        ],
+        "answer": "a",
+        "explanation": "NSAIDs inhibit cyclooxygenase (COX-1 and COX-2), which converts arachidonic acid into prostaglandins.",
+        "objectiveIds": [
+          "lo.pharm.nsaid.mechanism"
+        ],
+        "references": [],
+        "skill": "pharmacology"
+      }
+    },
+    {
+      "id": "examq.boc.demo.020",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d4",
+        "subjectId": "therapeutic_rehabilitation",
+        "stem": "During which phase of tissue healing are collagen fibres reorganised along lines of stress?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Inflammatory phase"
+          },
+          {
+            "id": "b",
+            "text": "Proliferative phase"
+          },
+          {
+            "id": "c",
+            "text": "Maturation (remodelling) phase"
+          },
+          {
+            "id": "d",
+            "text": "Hemostasis"
+          }
+        ],
+        "answer": "c",
+        "explanation": "In the maturation or remodelling phase, collagen is reorganised and strengthened along the lines of applied stress. Controlled loading during this phase guides that alignment.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "tissue_healing"
+      }
+    },
+    {
+      "id": "examq.boc.demo.021",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d5",
+        "subjectId": "healthcare_administration",
+        "stem": "A local reporter asks the athletic trainer about a player's injury. Before sharing identifiable health information, the athletic trainer should have:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Permission from the head coach"
+          },
+          {
+            "id": "b",
+            "text": "The athlete's written authorization"
+          },
+          {
+            "id": "c",
+            "text": "Approval from the athletic director"
+          },
+          {
+            "id": "d",
+            "text": "Nothing, because injuries in public games are public information"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Identifiable health information should not be disclosed to the media without the athlete's written authorization. A coach or administrator cannot give that consent for the athlete.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "confidentiality"
+      }
+    },
+    {
+      "id": "examq.boc.demo.022",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d5",
+        "subjectId": "healthcare_administration",
+        "stem": "In a SOAP note, which section contains the clinician's interpretation of the findings?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Subjective"
+          },
+          {
+            "id": "b",
+            "text": "Objective"
+          },
+          {
+            "id": "c",
+            "text": "Assessment"
+          },
+          {
+            "id": "d",
+            "text": "Plan"
+          }
+        ],
+        "answer": "c",
+        "explanation": "The Assessment section holds the clinician's interpretation, such as the clinical impression and problem list. Subjective holds the patient's report, Objective the measured findings and Plan the next steps.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "documentation"
+      }
+    },
+    {
+      "id": "examq.boc.demo.023",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d5",
+        "subjectId": "healthcare_administration",
+        "stem": "Which element should a venue-specific emergency action plan include?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The athlete's season statistics"
+          },
+          {
+            "id": "b",
+            "text": "Directions and access routes for emergency medical services to that venue"
+          },
+          {
+            "id": "c",
+            "text": "The team's travel schedule"
+          },
+          {
+            "id": "d",
+            "text": "A list of the opposing team's injuries"
+          }
+        ],
+        "answer": "b",
+        "explanation": "An emergency action plan should be specific to each venue, with EMS access routes, the location of emergency equipment, communication methods and personnel roles, and be rehearsed regularly.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "emergency_planning"
+      }
+    },
+    {
+      "id": "examq.boc.demo.024",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d5",
+        "subjectId": "healthcare_administration",
+        "stem": "An athletic trainer finds an error in a paper treatment record. What is the correct way to correct it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use correction fluid and write the correct entry"
+          },
+          {
+            "id": "b",
+            "text": "Remove the page and rewrite the record"
+          },
+          {
+            "id": "c",
+            "text": "Draw a single line through the error, write the correction, then initial and date it"
+          },
+          {
+            "id": "d",
+            "text": "Scribble over the error until it cannot be read"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Errors should be corrected so the original stays legible: a single line through it, the correction, and the clinician's initials and date. Obscuring or removing entries can look like tampering.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "documentation"
+      }
+    },
+    {
+      "id": "examq.boc.demo.025",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d5",
+        "subjectId": "research_ebp",
+        "stem": "A study reports a statistically significant improvement (p = 0.03) in a pain score, but the change is smaller than the minimal clinically important difference. What is the best interpretation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The improvement is clinically meaningful because p < 0.05"
+          },
+          {
+            "id": "b",
+            "text": "The improvement is unlikely to be due to chance, but may not matter to patients"
+          },
+          {
+            "id": "c",
+            "text": "The study proves the treatment does not work"
+          },
+          {
+            "id": "d",
+            "text": "The minimal clinically important difference is irrelevant once p < 0.05"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Statistical significance indicates the result is unlikely to be due to chance. Whether it matters to patients depends on its size relative to the minimal clinically important difference.",
+        "objectiveIds": [
+          "lo.ebp.mcid",
+          "lo.ebp.clinical_significance"
+        ],
+        "references": [],
+        "skill": "evidence_appraisal"
+      }
+    }
+  ]
+}

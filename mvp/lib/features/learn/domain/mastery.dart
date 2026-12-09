@@ -15,6 +15,7 @@ class ObjectiveMastery {
     required this.accuracy,
     required this.decayed,
     this.caseCount = 0,
+    this.examCount = 0,
   });
 
   final String objectiveId;
@@ -32,6 +33,9 @@ class ObjectiveMastery {
 
   /// Completed clinical cases that apply this objective.
   final int caseCount;
+
+  /// Exam questions answered that test this objective.
+  final int examCount;
 }
 
 /// Rules (all thresholds documented and tested):
@@ -50,6 +54,8 @@ class ObjectiveMastery {
 ///   to the accuracy as one more item. Cases cannot replace answering every
 ///   exercise or retention across days, so cases alone give at most
 ///   Developing (DECISIONS D-023).
+/// * Exam questions: the latest outcome of each question testing the
+///   objective counts the same way, with the same limit (D-025).
 abstract final class Mastery {
   static const proficientAccuracy = 0.6;
   static const strongAccuracy = 0.8;
@@ -63,8 +69,13 @@ abstract final class Mastery {
     required List<ReviewItem> items,
     required LocalDay today,
     List<double> caseScores = const [],
+    List<double> examScores = const [],
   }) {
-    final scores = [for (final i in items) i.recentAccuracy, ...caseScores];
+    final scores = [
+      for (final i in items) i.recentAccuracy,
+      ...caseScores,
+      ...examScores,
+    ];
     if (scores.isEmpty) {
       return ObjectiveMastery(
         objectiveId: objectiveId,
@@ -104,6 +115,7 @@ abstract final class Mastery {
       accuracy: accuracy,
       decayed: decayed,
       caseCount: caseScores.length,
+      examCount: examScores.length,
     );
   }
 }

@@ -12,6 +12,7 @@ import 'package:mvp_sports_medicine/features/content/data/content_repository.dar
 import 'package:mvp_sports_medicine/features/content/domain/content.dart';
 import 'package:mvp_sports_medicine/features/entitlement/data/entitlement_repository.dart';
 import 'package:mvp_sports_medicine/features/entitlement/domain/entitlement.dart';
+import 'package:mvp_sports_medicine/features/exams/application/exam_providers.dart';
 import 'package:mvp_sports_medicine/features/learn/application/achievements.dart';
 import 'package:mvp_sports_medicine/features/learn/application/progress_repository.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
@@ -63,6 +64,7 @@ class Harness {
   final speech = FakeSpeechService();
   final achievements = InMemoryAchievementRepository();
   final cases = InMemoryCaseSessionRepository();
+  final exams = InMemoryExamSessionRepository();
 
   Future<void> pump(
     WidgetTester tester, {
@@ -85,6 +87,7 @@ class Harness {
           speechServiceProvider.overrideWithValue(speech),
           achievementRepositoryProvider.overrideWithValue(achievements),
           caseSessionRepositoryProvider.overrideWithValue(cases),
+          examSessionRepositoryProvider.overrideWithValue(exams),
         ],
         child: const MvpApp(),
       ),

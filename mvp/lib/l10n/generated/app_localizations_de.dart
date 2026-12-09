@@ -1395,4 +1395,394 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get examsDemoBank =>
+      'Practice questions are demo content: original questions, not professionally reviewed and not taken from any official examination.';
+
+  @override
+  String get examsResumeTitle => 'Exam in progress';
+
+  @override
+  String examsResumeBody(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String get examsResume => 'Resume';
+
+  @override
+  String get examsDiscard => 'Discard';
+
+  @override
+  String get examsDiscardConfirm =>
+      'Discard the exam in progress? Its answers will be lost.';
+
+  @override
+  String get examsBaselineStart => 'Start baseline';
+
+  @override
+  String get examsBaselineRetake => 'Retake baseline';
+
+  @override
+  String get examsBaselineRecommended =>
+      'Recommended first. It shows your strengths and weaknesses by domain and builds your study plan.';
+
+  @override
+  String examsBaselineOriginal(int percent, String date) {
+    return 'Original baseline: $percent% on $date';
+  }
+
+  @override
+  String examsBaselineReassess(int days) {
+    return 'It has been $days days since your last baseline. Retaking it shows your progress; your original result is kept.';
+  }
+
+  @override
+  String get examsNewExam => 'New practice exam';
+
+  @override
+  String get examsFormatQuick => 'Quick';
+
+  @override
+  String get examsFormatShort => 'Short';
+
+  @override
+  String get examsFormatDomain => 'Single domain';
+
+  @override
+  String get examsFormatMixed => 'Mixed';
+
+  @override
+  String get examsFormatFull => 'Full simulated exam';
+
+  @override
+  String get examsFormatCustom => 'Custom';
+
+  @override
+  String get examsChooseDomain => 'Domain';
+
+  @override
+  String get examsChooseDomains => 'Domains';
+
+  @override
+  String get examsQuestionCount => 'Questions';
+
+  @override
+  String get examsModeStudy => 'Study';
+
+  @override
+  String get examsModeExam => 'Exam';
+
+  @override
+  String get examsModeStudyHelp =>
+      'Feedback, explanations and hints after each question.';
+
+  @override
+  String get examsModeExamHelp =>
+      'No hints, feedback or grading until you submit.';
+
+  @override
+  String get examsTimed => 'Timed';
+
+  @override
+  String examsTimedHelp(int minutes, int count) {
+    return '$minutes minutes for $count questions. This is practice timing, not the official exam\'s.';
+  }
+
+  @override
+  String get examsStart => 'Start';
+
+  @override
+  String examsShortfall(int available, int requested) {
+    return 'The demo bank has $available questions for this choice, so this exam will have $available instead of $requested.';
+  }
+
+  @override
+  String get examsNoQuestions =>
+      'No questions are available for this choice yet.';
+
+  @override
+  String get examsReplaceConfirm =>
+      'Starting a new exam discards the one in progress.';
+
+  @override
+  String get examsHistory => 'History';
+
+  @override
+  String examsHistoryItem(int percent, int correct, int total) {
+    return '$percent% · $correct of $total correct';
+  }
+
+  @override
+  String get examsKindBaseline => 'Baseline';
+
+  @override
+  String get examsKindPractice => 'Practice';
+
+  @override
+  String get examsFocusNext => 'Focus next';
+
+  @override
+  String get examsPractiseDomain => 'Practise this domain';
+
+  @override
+  String get examsProgressByDomain => 'Progress by domain';
+
+  @override
+  String examsDomainProgress(int percent, int total) {
+    return '$percent% across $total questions';
+  }
+
+  @override
+  String examsDomainBaseline(int percent) {
+    return 'Baseline $percent%';
+  }
+
+  @override
+  String get examsIntegrityTitle => 'Before you begin';
+
+  @override
+  String get examsIntegrityStatement =>
+      'Please refrain from using outside resources, including textbooks, notes, search engines and artificial intelligence, when answering these questions. This assessment is designed to identify your current strengths and weaknesses so that MVP can personalize your learning experience.';
+
+  @override
+  String get examsIntegrityAgree =>
+      'I understand and will answer without outside resources';
+
+  @override
+  String get examsBegin => 'Begin';
+
+  @override
+  String examsQuestionOf(int number, int total) {
+    return 'Question $number of $total';
+  }
+
+  @override
+  String get examsFlag => 'Flag for review';
+
+  @override
+  String get examsUnflag => 'Remove flag';
+
+  @override
+  String get examsFlagged => 'Flagged';
+
+  @override
+  String get examsNavigator => 'All questions';
+
+  @override
+  String get examsPrevious => 'Previous';
+
+  @override
+  String get examsNext => 'Next';
+
+  @override
+  String get examsReview => 'Review and submit';
+
+  @override
+  String get examsCheck => 'Check answer';
+
+  @override
+  String get examsHint => 'Show hint';
+
+  @override
+  String get examsHintLabel => 'Hint';
+
+  @override
+  String get examsExplanation => 'Explanation';
+
+  @override
+  String get examsReferences => 'References';
+
+  @override
+  String get examsReferencesPending =>
+      'No references yet. They are added during professional review.';
+
+  @override
+  String examsCorrectAnswer(String answer) {
+    return 'Correct answer: $answer';
+  }
+
+  @override
+  String examsTimeRemaining(String time) {
+    return '$time left';
+  }
+
+  @override
+  String examsTimeElapsed(String time) {
+    return '$time elapsed';
+  }
+
+  @override
+  String get examsAnswered => 'Answered';
+
+  @override
+  String get examsUnanswered => 'Unanswered';
+
+  @override
+  String get examsCurrent => 'Current';
+
+  @override
+  String get examsClearAnswer => 'Clear answer';
+
+  @override
+  String get examsSubmitTitle => 'Submit exam?';
+
+  @override
+  String examsSubmitBody(int answered, int total) {
+    return '$answered of $total questions answered.';
+  }
+
+  @override
+  String examsSubmitUnanswered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unanswered questions will be marked incorrect.',
+      one: '1 unanswered question will be marked incorrect.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String examsSubmitFlagged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions are still flagged.',
+      one: '1 question is still flagged.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examsSubmit => 'Submit';
+
+  @override
+  String get examsKeepWorking => 'Keep working';
+
+  @override
+  String get examsTimeUp => 'Time is up, so your exam was submitted.';
+
+  @override
+  String get examsResultTitle => 'Results';
+
+  @override
+  String examsResultScore(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String examsResultPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get examsResultNotScaled =>
+      'Percentage of demo questions answered correctly. This is not an official BOC scaled score and does not predict your result.';
+
+  @override
+  String examsResultTime(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String examsResultPace(String time) {
+    return 'About $time per answered question';
+  }
+
+  @override
+  String get examsByDomain => 'By domain';
+
+  @override
+  String get examsBySubject => 'By subject';
+
+  @override
+  String get examsByRegion => 'By body region';
+
+  @override
+  String get examsBySkill => 'By clinical skill';
+
+  @override
+  String get examsByObjective => 'By learning objective';
+
+  @override
+  String get examsVsBaseline => 'Compared with your original baseline';
+
+  @override
+  String examsChange(int before, int after) {
+    return '$before% → $after%';
+  }
+
+  @override
+  String get examsStudyPlan => 'Your study plan';
+
+  @override
+  String get examsStudyPlanEmpty =>
+      'Every domain is at 80% or above. Keep practising with mixed exams.';
+
+  @override
+  String get examsStudyLessons => 'Lessons to review';
+
+  @override
+  String get examsQuestions => 'Questions';
+
+  @override
+  String get examsFilterAll => 'All';
+
+  @override
+  String get examsFilterIncorrect => 'Incorrect';
+
+  @override
+  String get examsFilterFlagged => 'Flagged';
+
+  @override
+  String examsYourAnswer(String answer) {
+    return 'Your answer: $answer';
+  }
+
+  @override
+  String get examsNoAnswer => 'Not answered';
+
+  @override
+  String examsMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions are no longer in the bank and were not scored.',
+      one: '1 question is no longer in the bank and was not scored.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examsDone => 'Done';
+
+  @override
+  String get examsOriginalBaseline => 'Original baseline';
+
+  @override
+  String masteryExams(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exam questions',
+      one: '1 exam question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examsCorrectOption => 'Correct answer';
+
+  @override
+  String get examsYourChoice => 'Your answer';
+
+  @override
+  String examsQuestionNumber(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get examsMode => 'Mode';
 }

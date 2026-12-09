@@ -2489,6 +2489,618 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 clinical case} other{{count} clinical cases}}'**
   String masteryCases(int count);
+
+  /// No description provided for @examsDemoBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice questions are demo content: original questions, not professionally reviewed and not taken from any official examination.'**
+  String get examsDemoBank;
+
+  /// No description provided for @examsResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam in progress'**
+  String get examsResumeTitle;
+
+  /// No description provided for @examsResumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String examsResumeBody(int answered, int total);
+
+  /// No description provided for @examsResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get examsResume;
+
+  /// No description provided for @examsDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get examsDiscard;
+
+  /// No description provided for @examsDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard the exam in progress? Its answers will be lost.'**
+  String get examsDiscardConfirm;
+
+  /// No description provided for @examsBaselineStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start baseline'**
+  String get examsBaselineStart;
+
+  /// No description provided for @examsBaselineRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake baseline'**
+  String get examsBaselineRetake;
+
+  /// No description provided for @examsBaselineRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended first. It shows your strengths and weaknesses by domain and builds your study plan.'**
+  String get examsBaselineRecommended;
+
+  /// No description provided for @examsBaselineOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original baseline: {percent}% on {date}'**
+  String examsBaselineOriginal(int percent, String date);
+
+  /// No description provided for @examsBaselineReassess.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been {days} days since your last baseline. Retaking it shows your progress; your original result is kept.'**
+  String examsBaselineReassess(int days);
+
+  /// No description provided for @examsNewExam.
+  ///
+  /// In en, this message translates to:
+  /// **'New practice exam'**
+  String get examsNewExam;
+
+  /// No description provided for @examsFormatQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get examsFormatQuick;
+
+  /// No description provided for @examsFormatShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get examsFormatShort;
+
+  /// No description provided for @examsFormatDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Single domain'**
+  String get examsFormatDomain;
+
+  /// No description provided for @examsFormatMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get examsFormatMixed;
+
+  /// No description provided for @examsFormatFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full simulated exam'**
+  String get examsFormatFull;
+
+  /// No description provided for @examsFormatCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get examsFormatCustom;
+
+  /// No description provided for @examsChooseDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain'**
+  String get examsChooseDomain;
+
+  /// No description provided for @examsChooseDomains.
+  ///
+  /// In en, this message translates to:
+  /// **'Domains'**
+  String get examsChooseDomains;
+
+  /// No description provided for @examsQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get examsQuestionCount;
+
+  /// No description provided for @examsModeStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get examsModeStudy;
+
+  /// No description provided for @examsModeExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get examsModeExam;
+
+  /// No description provided for @examsModeStudyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback, explanations and hints after each question.'**
+  String get examsModeStudyHelp;
+
+  /// No description provided for @examsModeExamHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'No hints, feedback or grading until you submit.'**
+  String get examsModeExamHelp;
+
+  /// No description provided for @examsTimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed'**
+  String get examsTimed;
+
+  /// No description provided for @examsTimedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes for {count} questions. This is practice timing, not the official exam\'s.'**
+  String examsTimedHelp(int minutes, int count);
+
+  /// No description provided for @examsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get examsStart;
+
+  /// No description provided for @examsShortfall.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo bank has {available} questions for this choice, so this exam will have {available} instead of {requested}.'**
+  String examsShortfall(int available, int requested);
+
+  /// No description provided for @examsNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions are available for this choice yet.'**
+  String get examsNoQuestions;
+
+  /// No description provided for @examsReplaceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a new exam discards the one in progress.'**
+  String get examsReplaceConfirm;
+
+  /// No description provided for @examsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get examsHistory;
+
+  /// No description provided for @examsHistoryItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% · {correct} of {total} correct'**
+  String examsHistoryItem(int percent, int correct, int total);
+
+  /// No description provided for @examsKindBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Baseline'**
+  String get examsKindBaseline;
+
+  /// No description provided for @examsKindPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get examsKindPractice;
+
+  /// No description provided for @examsFocusNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus next'**
+  String get examsFocusNext;
+
+  /// No description provided for @examsPractiseDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise this domain'**
+  String get examsPractiseDomain;
+
+  /// No description provided for @examsProgressByDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress by domain'**
+  String get examsProgressByDomain;
+
+  /// No description provided for @examsDomainProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% across {total} questions'**
+  String examsDomainProgress(int percent, int total);
+
+  /// No description provided for @examsDomainBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Baseline {percent}%'**
+  String examsDomainBaseline(int percent);
+
+  /// No description provided for @examsIntegrityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you begin'**
+  String get examsIntegrityTitle;
+
+  /// No description provided for @examsIntegrityStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Please refrain from using outside resources, including textbooks, notes, search engines and artificial intelligence, when answering these questions. This assessment is designed to identify your current strengths and weaknesses so that MVP can personalize your learning experience.'**
+  String get examsIntegrityStatement;
+
+  /// No description provided for @examsIntegrityAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand and will answer without outside resources'**
+  String get examsIntegrityAgree;
+
+  /// No description provided for @examsBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get examsBegin;
+
+  /// No description provided for @examsQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total}'**
+  String examsQuestionOf(int number, int total);
+
+  /// No description provided for @examsFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag for review'**
+  String get examsFlag;
+
+  /// No description provided for @examsUnflag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove flag'**
+  String get examsUnflag;
+
+  /// No description provided for @examsFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get examsFlagged;
+
+  /// No description provided for @examsNavigator.
+  ///
+  /// In en, this message translates to:
+  /// **'All questions'**
+  String get examsNavigator;
+
+  /// No description provided for @examsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get examsPrevious;
+
+  /// No description provided for @examsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get examsNext;
+
+  /// No description provided for @examsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and submit'**
+  String get examsReview;
+
+  /// No description provided for @examsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check answer'**
+  String get examsCheck;
+
+  /// No description provided for @examsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show hint'**
+  String get examsHint;
+
+  /// No description provided for @examsHintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get examsHintLabel;
+
+  /// No description provided for @examsExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get examsExplanation;
+
+  /// No description provided for @examsReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References'**
+  String get examsReferences;
+
+  /// No description provided for @examsReferencesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'No references yet. They are added during professional review.'**
+  String get examsReferencesPending;
+
+  /// No description provided for @examsCorrectAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer: {answer}'**
+  String examsCorrectAnswer(String answer);
+
+  /// No description provided for @examsTimeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left'**
+  String examsTimeRemaining(String time);
+
+  /// No description provided for @examsTimeElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} elapsed'**
+  String examsTimeElapsed(String time);
+
+  /// No description provided for @examsAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get examsAnswered;
+
+  /// No description provided for @examsUnanswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Unanswered'**
+  String get examsUnanswered;
+
+  /// No description provided for @examsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get examsCurrent;
+
+  /// No description provided for @examsClearAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear answer'**
+  String get examsClearAnswer;
+
+  /// No description provided for @examsSubmitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit exam?'**
+  String get examsSubmitTitle;
+
+  /// No description provided for @examsSubmitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} questions answered.'**
+  String examsSubmitBody(int answered, int total);
+
+  /// No description provided for @examsSubmitUnanswered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unanswered question will be marked incorrect.} other{{count} unanswered questions will be marked incorrect.}}'**
+  String examsSubmitUnanswered(int count);
+
+  /// No description provided for @examsSubmitFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 question is still flagged.} other{{count} questions are still flagged.}}'**
+  String examsSubmitFlagged(int count);
+
+  /// No description provided for @examsSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get examsSubmit;
+
+  /// No description provided for @examsKeepWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep working'**
+  String get examsKeepWorking;
+
+  /// No description provided for @examsTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up, so your exam was submitted.'**
+  String get examsTimeUp;
+
+  /// No description provided for @examsResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get examsResultTitle;
+
+  /// No description provided for @examsResultScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} correct'**
+  String examsResultScore(int correct, int total);
+
+  /// No description provided for @examsResultPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String examsResultPercent(int percent);
+
+  /// No description provided for @examsResultNotScaled.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage of demo questions answered correctly. This is not an official BOC scaled score and does not predict your result.'**
+  String get examsResultNotScaled;
+
+  /// No description provided for @examsResultTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}'**
+  String examsResultTime(String time);
+
+  /// No description provided for @examsResultPace.
+  ///
+  /// In en, this message translates to:
+  /// **'About {time} per answered question'**
+  String examsResultPace(String time);
+
+  /// No description provided for @examsByDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'By domain'**
+  String get examsByDomain;
+
+  /// No description provided for @examsBySubject.
+  ///
+  /// In en, this message translates to:
+  /// **'By subject'**
+  String get examsBySubject;
+
+  /// No description provided for @examsByRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'By body region'**
+  String get examsByRegion;
+
+  /// No description provided for @examsBySkill.
+  ///
+  /// In en, this message translates to:
+  /// **'By clinical skill'**
+  String get examsBySkill;
+
+  /// No description provided for @examsByObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'By learning objective'**
+  String get examsByObjective;
+
+  /// No description provided for @examsVsBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with your original baseline'**
+  String get examsVsBaseline;
+
+  /// No description provided for @examsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{before}% → {after}%'**
+  String examsChange(int before, int after);
+
+  /// No description provided for @examsStudyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your study plan'**
+  String get examsStudyPlan;
+
+  /// No description provided for @examsStudyPlanEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Every domain is at 80% or above. Keep practising with mixed exams.'**
+  String get examsStudyPlanEmpty;
+
+  /// No description provided for @examsStudyLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons to review'**
+  String get examsStudyLessons;
+
+  /// No description provided for @examsQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get examsQuestions;
+
+  /// No description provided for @examsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get examsFilterAll;
+
+  /// No description provided for @examsFilterIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get examsFilterIncorrect;
+
+  /// No description provided for @examsFilterFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged'**
+  String get examsFilterFlagged;
+
+  /// No description provided for @examsYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {answer}'**
+  String examsYourAnswer(String answer);
+
+  /// No description provided for @examsNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get examsNoAnswer;
+
+  /// No description provided for @examsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 question is no longer in the bank and was not scored.} other{{count} questions are no longer in the bank and were not scored.}}'**
+  String examsMissing(int count);
+
+  /// No description provided for @examsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get examsDone;
+
+  /// No description provided for @examsOriginalBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'Original baseline'**
+  String get examsOriginalBaseline;
+
+  /// No description provided for @masteryExams.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 exam question} other{{count} exam questions}}'**
+  String masteryExams(int count);
+
+  /// No description provided for @examsCorrectOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct answer'**
+  String get examsCorrectOption;
+
+  /// No description provided for @examsYourChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get examsYourChoice;
+
+  /// No description provided for @examsQuestionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number}'**
+  String examsQuestionNumber(int number);
+
+  /// No description provided for @examsMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get examsMode;
 }
 
 class _AppLocalizationsDelegate

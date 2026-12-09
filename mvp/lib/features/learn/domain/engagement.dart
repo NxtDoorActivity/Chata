@@ -4,7 +4,7 @@ import 'curriculum.dart';
 import 'mastery.dart';
 import 'spaced_repetition.dart';
 
-enum ActivityKind { exercise, clinicalCase }
+enum ActivityKind { exercise, clinicalCase, examQuestion }
 
 /// One answer or completed clinical case, as engagement rules need it.
 class ActivityRecord {
@@ -44,7 +44,7 @@ abstract final class Xp {
   static const perFullCase = 30;
 
   static int of(ActivityKind kind, double score) => switch (kind) {
-    ActivityKind.exercise =>
+    ActivityKind.exercise || ActivityKind.examQuestion =>
       perAnswer + (perFullScore * score.clamp(0, 1)).round(),
     ActivityKind.clinicalCase =>
       perCase + (perFullCase * score.clamp(0, 1)).round(),

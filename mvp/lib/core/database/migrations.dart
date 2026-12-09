@@ -2,7 +2,7 @@
 /// one and bump [schemaVersion]. Tables prefixed `content_` hold published
 /// educational content (replaceable); tables prefixed `user_` hold personal
 /// data (never deleted by content updates or download removal).
-const schemaVersion = 5;
+const schemaVersion = 6;
 
 const Map<int, List<String>> migrations = {
   1: [
@@ -115,5 +115,21 @@ const Map<int, List<String>> migrations = {
       unlocked_at TEXT NOT NULL
     )
     ''',
+  ],
+  6: [
+    '''
+    CREATE TABLE user_case_session (
+      id TEXT PRIMARY KEY,
+      case_id TEXT NOT NULL,
+      case_version INTEGER NOT NULL,
+      started_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      completed_at TEXT,
+      state TEXT NOT NULL,
+      score REAL,
+      safety_flagged INTEGER
+    )
+    ''',
+    'CREATE INDEX idx_case_session_case ON user_case_session (case_id)',
   ],
 };

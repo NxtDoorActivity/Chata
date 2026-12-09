@@ -17,6 +17,8 @@ import '../features/profile/presentation/mastery_screen.dart';
 import '../features/practice/presentation/practice_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/research/presentation/research_screen.dart';
+import '../features/simulator/presentation/case_report_screen.dart';
+import '../features/simulator/presentation/encounter_screen.dart';
 import '../features/splash/splash_screen.dart';
 import 'app_shell.dart';
 import 'app_state.dart';
@@ -32,6 +34,9 @@ abstract final class Routes {
   static String lesson(String id) => '/learn/lesson/$id';
   static const practice = '/practice';
   static String clinicalCase(String id) => '/practice/case/$id';
+  static String encounter(String caseId) => '/practice/case/$caseId/encounter';
+  static String caseReport(String caseId, String sessionId) =>
+      '/practice/case/$caseId/report/${Uri.encodeComponent(sessionId)}';
   static const review = '/practice/review';
   static const exams = '/exams';
   static const research = '/research';
@@ -132,6 +137,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                     parentNavigatorKey: rootKey,
                     builder: (_, s) =>
                         CaseIntroScreen(caseId: s.pathParameters['caseId']!),
+                    routes: [
+                      GoRoute(
+                        path: 'encounter',
+                        parentNavigatorKey: rootKey,
+                        builder: (_, s) => EncounterScreen(
+                          caseId: s.pathParameters['caseId']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'report/:sessionId',
+                        parentNavigatorKey: rootKey,
+                        builder: (_, s) => CaseReportScreen(
+                          sessionId: s.pathParameters['sessionId']!,
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'review',

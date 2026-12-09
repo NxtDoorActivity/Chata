@@ -13,6 +13,7 @@ import 'package:mvp_sports_medicine/features/learn/domain/engagement.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/spaced_repetition.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
+import 'package:mvp_sports_medicine/features/simulator/application/simulator_providers.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -47,6 +48,7 @@ void main() {
         'user_exercise_attempt',
         'user_review_item',
         'user_achievement',
+        'user_case_session',
       ]),
     );
   });
@@ -200,6 +202,38 @@ void main() {
       Achievement.firstAnswer: testNow,
       Achievement.streak3: later,
     });
+  });
+
+  test('case sessions resume and complete', () async {
+    final repo = SqfliteCaseSessionRepository(db);
+    CaseSession session({DateTime? completedAt}) => CaseSession(
+      id: 'case.a@1',
+      caseId: 'case.a',
+      caseVersion: 1,
+      startedAt: testNow,
+      updatedAt: testNow,
+      completedAt: completedAt,
+      state: const {
+        'events': [
+          {'kind': 'exam', 'at': '2026-12-08T09:30:00.000Z', 'target': 'x.a'},
+        ],
+      },
+      score: completedAt == null ? null : 0.75,
+      safetyFlagged: completedAt == null ? null : false,
+    );
+
+    await repo.save(session());
+    final active = (await repo.active('case.a'))!;
+    expect(active.state['events'], hasLength(1));
+    expect(active.startedAt, testNow);
+    expect(await repo.completed('case.a'), isEmpty);
+
+    await repo.save(session(completedAt: testNow));
+    expect(await repo.active('case.a'), isNull);
+    final done = (await repo.completed('case.a')).single;
+    expect(done.score, 0.75);
+    expect(done.safetyFlagged, isFalse);
+    expect((await repo.session('case.a@1'))!.isComplete, isTrue);
   });
 
   test('trial start is recorded once', () async {

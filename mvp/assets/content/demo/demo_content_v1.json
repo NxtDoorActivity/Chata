@@ -1,6 +1,6 @@
 {
   "packageId": "demo.core",
-  "version": 3,
+  "version": 4,
   "channel": "demo",
   "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Not professionally reviewed. Must not ship in production builds.",
   "items": [
@@ -1656,6 +1656,1063 @@
           "lesson.research.statistical_vs_clinical"
         ],
         "evidenceTopic": "Research & EBP · Critical appraisal"
+      }
+    },
+    {
+      "id": "case.demo.shoulder_volleyball.facts",
+      "type": "clinicalCase",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "caseId": "case.demo.shoulder_volleyball",
+        "history": [
+          {
+            "id": "h.onset",
+            "prompt": "When did the pain start?",
+            "keywords": [
+              [
+                "when",
+                "start*",
+                "began",
+                "begin",
+                "onset",
+                "how long"
+              ]
+            ],
+            "status": "present",
+            "reply": "About three weeks ago. There wasn't one moment. It just came on gradually.",
+            "finding": "Gradual onset about 3 weeks ago, no single incident",
+            "relevance": "key"
+          },
+          {
+            "id": "h.mechanism",
+            "prompt": "Did you fall, get hit or injure it in a specific way?",
+            "keywords": [
+              [
+                "mechanism",
+                "injur*",
+                "fall",
+                "fell",
+                "trauma",
+                "accident",
+                "what happened",
+                "get hit",
+                "land*"
+              ]
+            ],
+            "status": "present",
+            "reply": "No, I didn't fall or get hit. It just kept getting worse with hitting practice.",
+            "finding": "No trauma; symptoms built up with hitting",
+            "relevance": "key"
+          },
+          {
+            "id": "h.location",
+            "prompt": "Where exactly does it hurt?",
+            "keywords": [
+              [
+                "where",
+                "location",
+                "point to",
+                "show me",
+                "which part"
+              ]
+            ],
+            "status": "present",
+            "reply": "Here, on the outside of my shoulder, near the top of my arm.",
+            "finding": "Pain over the lateral shoulder and upper arm",
+            "relevance": "key"
+          },
+          {
+            "id": "h.aggravating",
+            "prompt": "What makes it worse?",
+            "keywords": [
+              [
+                "worse",
+                "aggravat*",
+                "trigger*",
+                "hurts more"
+              ]
+            ],
+            "status": "present",
+            "reply": "Serving and spiking. Anything where my arm goes up over my head.",
+            "finding": "Worse with serving, spiking and overhead reaching",
+            "relevance": "key"
+          },
+          {
+            "id": "h.relieving",
+            "prompt": "What makes it better?",
+            "keywords": [
+              [
+                "better",
+                "reliev*",
+                "relief",
+                "ease*",
+                "help*"
+              ]
+            ],
+            "status": "present",
+            "reply": "Resting it and icing after practice help.",
+            "finding": "Eased by rest and ice",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.severity",
+            "prompt": "How would you rate the pain from 0 to 10?",
+            "keywords": [
+              [
+                "scale",
+                "rate",
+                "level",
+                "severe",
+                "severity",
+                "how bad",
+                "out of 10",
+                "out of ten",
+                "intensity"
+              ]
+            ],
+            "status": "present",
+            "reply": "About a 3 when I'm resting, and a 6 or 7 when I'm hitting.",
+            "finding": "Pain 3/10 at rest, 6–7/10 with hitting",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.quality",
+            "prompt": "What does the pain feel like?",
+            "keywords": [
+              [
+                "feel like",
+                "describe",
+                "kind of pain",
+                "type of pain",
+                "sharp",
+                "dull",
+                "ache",
+                "quality",
+                "burning"
+              ]
+            ],
+            "status": "present",
+            "reply": "Mostly a dull ache. It gets sharp when I swing at the ball.",
+            "finding": "Dull ache, sharp with hitting",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.night",
+            "prompt": "Does it bother you at night?",
+            "keywords": [
+              [
+                "night",
+                "sleep*",
+                "lying",
+                "lie on",
+                "bed"
+              ]
+            ],
+            "status": "present",
+            "reply": "Sometimes, if I lie on that side.",
+            "finding": "Some pain lying on the right side at night",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.numbness",
+            "prompt": "Any numbness or tingling in your arm or hand?",
+            "keywords": [
+              [
+                "numb*",
+                "tingl*",
+                "pins and needles",
+                "sensation",
+                "electric"
+              ]
+            ],
+            "status": "absent",
+            "reply": "No, nothing like that.",
+            "finding": "No numbness or tingling",
+            "relevance": "supporting",
+            "redFlag": true
+          },
+          {
+            "id": "h.weakness",
+            "prompt": "Does your arm feel weak?",
+            "keywords": [
+              [
+                "weak*",
+                "strength",
+                "drop things"
+              ]
+            ],
+            "status": "present",
+            "reply": "A little weaker when I serve, maybe.",
+            "finding": "Mild subjective weakness with serving",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.instability",
+            "prompt": "Any popping, clicking or feeling that it slips out?",
+            "keywords": [
+              [
+                "pop*",
+                "click*",
+                "clunk*",
+                "snap*",
+                "catch*",
+                "slip*",
+                "out of place",
+                "dislocat*",
+                "shift*",
+                "unstable",
+                "gives way"
+              ]
+            ],
+            "status": "absent",
+            "reply": "No, it hasn't popped or slipped.",
+            "finding": "No popping, clicking or instability",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.prior",
+            "prompt": "Have you hurt this shoulder before?",
+            "keywords": [
+              [
+                "before",
+                "previous*",
+                "prior",
+                "past",
+                "ever"
+              ],
+              [
+                "injur*",
+                "problem*",
+                "shoulder",
+                "hurt"
+              ]
+            ],
+            "status": "absent",
+            "reply": "No, never.",
+            "finding": "No previous shoulder injury",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.medical",
+            "prompt": "Do you have any medical conditions?",
+            "keywords": [
+              [
+                "medical",
+                "health",
+                "condition*",
+                "illness*",
+                "disease*",
+                "diabetes",
+                "asthma"
+              ]
+            ],
+            "status": "absent",
+            "reply": "No, I'm healthy.",
+            "finding": "No medical conditions",
+            "relevance": "routine"
+          },
+          {
+            "id": "h.medications",
+            "prompt": "Are you taking any medications?",
+            "keywords": [
+              [
+                "medication*",
+                "medicine*",
+                "pill*",
+                "drug*",
+                "ibuprofen",
+                "taking anything",
+                "painkiller*",
+                "nsaid*"
+              ]
+            ],
+            "status": "present",
+            "reply": "I took ibuprofen a few times after practice last week.",
+            "finding": "Occasional ibuprofen after practice",
+            "relevance": "routine"
+          },
+          {
+            "id": "h.systemic",
+            "prompt": "Any fever, chills or feeling unwell?",
+            "keywords": [
+              [
+                "fever",
+                "chills",
+                "unwell",
+                "sick",
+                "weight loss",
+                "sweat*",
+                "temperature"
+              ]
+            ],
+            "status": "absent",
+            "reply": "No, I feel fine otherwise.",
+            "finding": "No fever or systemic symptoms",
+            "relevance": "routine",
+            "redFlag": true
+          },
+          {
+            "id": "h.training",
+            "prompt": "Has your training changed recently?",
+            "keywords": [
+              [
+                "training",
+                "practice*",
+                "schedule",
+                "season",
+                "workload",
+                "load"
+              ]
+            ],
+            "status": "present",
+            "reply": "Preseason started a month ago. We went from three practices a week to six.",
+            "finding": "Training doubled from 3 to 6 sessions a week a month ago",
+            "relevance": "key"
+          },
+          {
+            "id": "h.goals",
+            "prompt": "What are your goals?",
+            "keywords": [
+              [
+                "goal*",
+                "hope*",
+                "expect*",
+                "return",
+                "back to",
+                "want to"
+              ]
+            ],
+            "status": "present",
+            "reply": "I want to be ready for our first match in two weeks.",
+            "finding": "Wants to play the first match in 2 weeks",
+            "relevance": "supporting"
+          },
+          {
+            "id": "h.function",
+            "prompt": "Is it affecting daily activities?",
+            "keywords": [
+              [
+                "daily",
+                "function*",
+                "activities",
+                "difficult*",
+                "everyday",
+                "dress*",
+                "shelf",
+                "shelves"
+              ]
+            ],
+            "status": "present",
+            "reply": "Reaching up to high shelves hurts a bit. Otherwise I can do everything.",
+            "finding": "Mild pain reaching to high shelves; otherwise independent",
+            "relevance": "routine"
+          },
+          {
+            "id": "h.dominance",
+            "prompt": "Which is your dominant arm?",
+            "keywords": [
+              [
+                "dominant",
+                "right handed",
+                "left handed",
+                "hitting arm",
+                "throwing arm",
+                "which hand"
+              ]
+            ],
+            "status": "present",
+            "reply": "I'm right-handed. It's my hitting arm.",
+            "finding": "Right hand dominant; hitting arm",
+            "relevance": "supporting"
+          }
+        ],
+        "exam": [
+          {
+            "id": "x.obs_swelling",
+            "category": "observation",
+            "label": "Swelling",
+            "aliases": [
+              "edema",
+              "effusion"
+            ],
+            "result": "No visible swelling.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.obs_ecchymosis",
+            "category": "observation",
+            "label": "Bruising",
+            "aliases": [
+              "ecchymosis",
+              "discoloration"
+            ],
+            "result": "No bruising.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.obs_deformity",
+            "category": "observation",
+            "label": "Deformity",
+            "aliases": [
+              "step deformity",
+              "alignment"
+            ],
+            "result": "No deformity; contours symmetrical, AC joint level.",
+            "relevance": "supporting",
+            "abnormal": false,
+            "feedback": "Normal contours make acute fracture or AC separation less likely."
+          },
+          {
+            "id": "x.obs_atrophy",
+            "category": "observation",
+            "label": "Muscle atrophy",
+            "aliases": [
+              "wasting"
+            ],
+            "result": "No visible atrophy of the deltoid or scapular muscles.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.obs_posture",
+            "category": "observation",
+            "label": "Posture",
+            "aliases": [
+              "forward head"
+            ],
+            "result": "Rounded shoulders with a forward head posture.",
+            "relevance": "supporting",
+            "abnormal": true
+          },
+          {
+            "id": "x.obs_scapula",
+            "category": "observation",
+            "label": "Scapular movement",
+            "aliases": [
+              "scapular dyskinesis",
+              "winging",
+              "scapulohumeral rhythm"
+            ],
+            "result": "Right medial scapular border lifts slightly as the arm is lowered.",
+            "relevance": "supporting",
+            "abnormal": true,
+            "feedback": "Altered scapular control is common with overhead shoulder pain and guides rehabilitation."
+          },
+          {
+            "id": "x.palp_ac",
+            "category": "palpation",
+            "label": "AC joint",
+            "aliases": [
+              "acromioclavicular joint"
+            ],
+            "result": "Not tender.",
+            "relevance": "routine",
+            "palpation": "normal",
+            "patientResponse": "No, that doesn't hurt."
+          },
+          {
+            "id": "x.palp_clavicle",
+            "category": "palpation",
+            "label": "Clavicle",
+            "aliases": [
+              "collarbone"
+            ],
+            "result": "Not tender.",
+            "relevance": "routine",
+            "palpation": "normal",
+            "patientResponse": "No, that doesn't hurt."
+          },
+          {
+            "id": "x.palp_coracoid",
+            "category": "palpation",
+            "label": "Coracoid process",
+            "aliases": [
+              "coracoid"
+            ],
+            "result": "Not tender.",
+            "relevance": "routine",
+            "palpation": "normal",
+            "patientResponse": "No, that doesn't hurt."
+          },
+          {
+            "id": "x.palp_bicipital",
+            "category": "palpation",
+            "label": "Bicipital groove",
+            "aliases": [
+              "biceps tendon",
+              "long head of biceps"
+            ],
+            "result": "Not tender.",
+            "relevance": "supporting",
+            "palpation": "normal",
+            "patientResponse": "No, that doesn't hurt.",
+            "feedback": "A non-tender bicipital groove makes biceps tendinopathy less likely."
+          },
+          {
+            "id": "x.palp_greater_tubercle",
+            "category": "palpation",
+            "label": "Greater tubercle (supraspinatus insertion)",
+            "aliases": [
+              "supraspinatus",
+              "greater tuberosity",
+              "rotator cuff insertion"
+            ],
+            "result": "Point tenderness over the greater tubercle.",
+            "relevance": "key",
+            "palpation": "pointTender",
+            "patientResponse": "Ow, that's exactly where it hurts."
+          },
+          {
+            "id": "x.palp_deltoid",
+            "category": "palpation",
+            "label": "Deltoid",
+            "aliases": [],
+            "result": "Not tender.",
+            "relevance": "routine",
+            "palpation": "normal",
+            "patientResponse": "No, that doesn't hurt."
+          },
+          {
+            "id": "x.palp_posterior_cuff",
+            "category": "palpation",
+            "label": "Posterior rotator cuff",
+            "aliases": [
+              "infraspinatus",
+              "teres minor"
+            ],
+            "result": "Mild, diffuse tenderness over the infraspinatus.",
+            "relevance": "supporting",
+            "palpation": "diffuseTender",
+            "patientResponse": "That area is a bit sore, but not like the other spot."
+          },
+          {
+            "id": "x.palp_cervical",
+            "category": "palpation",
+            "label": "Cervical spine",
+            "aliases": [
+              "neck"
+            ],
+            "result": "Not tender; no reproduction of shoulder pain.",
+            "relevance": "supporting",
+            "palpation": "normal",
+            "patientResponse": "No, that doesn't hurt."
+          },
+          {
+            "id": "x.rom_flexion",
+            "category": "rom",
+            "label": "Shoulder flexion (active)",
+            "aliases": [
+              "flexion"
+            ],
+            "result": "180°, symmetrical, mild pain at end range.",
+            "relevance": "supporting",
+            "abnormal": true
+          },
+          {
+            "id": "x.rom_abduction",
+            "category": "rom",
+            "label": "Shoulder abduction (active)",
+            "aliases": [
+              "abduction",
+              "painful arc"
+            ],
+            "result": "180°, with a painful arc between about 70° and 120°.",
+            "relevance": "key",
+            "abnormal": true,
+            "feedback": "A painful arc in mid-range abduction suggests subacromial structures."
+          },
+          {
+            "id": "x.rom_abduction_passive",
+            "category": "rom",
+            "label": "Shoulder abduction (passive)",
+            "aliases": [
+              "passive abduction"
+            ],
+            "result": "Full range; less painful than active movement; normal end-feel.",
+            "relevance": "supporting",
+            "abnormal": false,
+            "feedback": "Full passive range with pain on active movement points to contractile tissue rather than a stiff joint."
+          },
+          {
+            "id": "x.rom_er",
+            "category": "rom",
+            "label": "External rotation (active)",
+            "aliases": [
+              "er",
+              "lateral rotation"
+            ],
+            "result": "90°, symmetrical, pain-free.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.rom_ir",
+            "category": "rom",
+            "label": "Internal rotation (active)",
+            "aliases": [
+              "ir",
+              "medial rotation"
+            ],
+            "result": "50° on the right vs 65° on the left, pain-free.",
+            "relevance": "supporting",
+            "abnormal": true
+          },
+          {
+            "id": "x.mmt_er",
+            "category": "strength",
+            "label": "External rotation strength",
+            "aliases": [
+              "infraspinatus strength",
+              "er strength"
+            ],
+            "result": "4/5 with pain.",
+            "relevance": "key",
+            "abnormal": true
+          },
+          {
+            "id": "x.mmt_abduction",
+            "category": "strength",
+            "label": "Abduction strength",
+            "aliases": [
+              "deltoid strength"
+            ],
+            "result": "4/5 with pain.",
+            "relevance": "supporting",
+            "abnormal": true
+          },
+          {
+            "id": "x.mmt_ir",
+            "category": "strength",
+            "label": "Internal rotation strength",
+            "aliases": [
+              "subscapularis strength",
+              "ir strength"
+            ],
+            "result": "5/5, pain-free.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.st_hawkins",
+            "category": "specialTest",
+            "label": "Hawkins–Kennedy test",
+            "aliases": [
+              "hawkins kennedy",
+              "hawkins"
+            ],
+            "result": "Positive: reproduces lateral shoulder pain.",
+            "relevance": "key",
+            "abnormal": true
+          },
+          {
+            "id": "x.st_neer",
+            "category": "specialTest",
+            "label": "Neer's test",
+            "aliases": [
+              "neer"
+            ],
+            "result": "Positive: pain at end of passive flexion.",
+            "relevance": "key",
+            "abnormal": true
+          },
+          {
+            "id": "x.st_empty_can",
+            "category": "specialTest",
+            "label": "Empty can test",
+            "aliases": [
+              "jobe",
+              "jobe's test",
+              "supraspinatus test"
+            ],
+            "result": "Positive: pain with mild weakness compared with the left.",
+            "relevance": "key",
+            "abnormal": true
+          },
+          {
+            "id": "x.st_drop_arm",
+            "category": "specialTest",
+            "label": "Drop arm test",
+            "aliases": [],
+            "result": "Negative: lowers the arm with control.",
+            "relevance": "supporting",
+            "abnormal": false,
+            "feedback": "A negative drop arm test makes a large full-thickness tear less likely."
+          },
+          {
+            "id": "x.st_apprehension",
+            "category": "specialTest",
+            "label": "Apprehension test",
+            "aliases": [
+              "anterior apprehension"
+            ],
+            "result": "Negative: no apprehension.",
+            "relevance": "supporting",
+            "abnormal": false
+          },
+          {
+            "id": "x.st_sulcus",
+            "category": "specialTest",
+            "label": "Sulcus sign",
+            "aliases": [
+              "sulcus"
+            ],
+            "result": "Negative.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.st_obrien",
+            "category": "specialTest",
+            "label": "O'Brien's test",
+            "aliases": [
+              "active compression",
+              "obrien"
+            ],
+            "result": "Negative.",
+            "relevance": "supporting",
+            "abnormal": false
+          },
+          {
+            "id": "x.st_speeds",
+            "category": "specialTest",
+            "label": "Speed's test",
+            "aliases": [
+              "speeds",
+              "speed"
+            ],
+            "result": "Negative.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.st_cross_body",
+            "category": "specialTest",
+            "label": "Cross-body adduction test",
+            "aliases": [
+              "horizontal adduction",
+              "scarf test"
+            ],
+            "result": "Negative.",
+            "relevance": "supporting",
+            "abnormal": false
+          },
+          {
+            "id": "x.st_spurling",
+            "category": "specialTest",
+            "label": "Spurling's test",
+            "aliases": [
+              "spurling",
+              "foraminal compression"
+            ],
+            "result": "Negative: no arm symptoms.",
+            "relevance": "supporting",
+            "abnormal": false,
+            "feedback": "A negative Spurling's test, with no numbness or tingling, makes cervical radiculopathy less likely."
+          },
+          {
+            "id": "x.neuro_dermatomes",
+            "category": "neuro",
+            "label": "Upper limb dermatomes (C5–T1)",
+            "aliases": [
+              "sensation",
+              "light touch"
+            ],
+            "result": "Sensation intact and symmetrical.",
+            "relevance": "supporting",
+            "abnormal": false
+          },
+          {
+            "id": "x.neuro_reflexes",
+            "category": "neuro",
+            "label": "Upper limb reflexes",
+            "aliases": [
+              "dtr",
+              "deep tendon reflexes"
+            ],
+            "result": "Biceps, brachioradialis and triceps 2+ and symmetrical.",
+            "relevance": "routine",
+            "abnormal": false
+          },
+          {
+            "id": "x.neuro_pulse",
+            "category": "neuro",
+            "label": "Radial pulse",
+            "aliases": [
+              "pulse",
+              "circulation"
+            ],
+            "result": "Present and symmetrical.",
+            "relevance": "routine",
+            "abnormal": false
+          }
+        ],
+        "reasoning": {
+          "impressions": [
+            {
+              "id": "rc_tendinopathy",
+              "display": "Rotator cuff tendinopathy (subacromial pain)",
+              "accepted": [
+                "rotator cuff tendinopathy",
+                "rotator cuff tendinitis",
+                "rotator cuff tendonitis",
+                "rc tendinopathy",
+                "cuff tendinopathy",
+                "supraspinatus tendinopathy",
+                "supraspinatus tendinitis",
+                "supraspinatus tendonitis",
+                "subacromial pain",
+                "subacromial impingement",
+                "impingement",
+                "shoulder impingement syndrome",
+                "subacromial pain syndrome"
+              ],
+              "credit": 1,
+              "feedback": "Gradual onset with a training increase, a painful arc, positive impingement and cuff tests, and tenderness at the supraspinatus insertion fit this best."
+            },
+            {
+              "id": "rc_tear",
+              "display": "Rotator cuff tear",
+              "accepted": [
+                "rotator cuff tear",
+                "cuff tear",
+                "supraspinatus tear",
+                "partial thickness tear",
+                "partial rotator cuff tear"
+              ],
+              "credit": 0.5,
+              "feedback": "Reasonable to consider, but strength is only mildly reduced, the drop arm test is negative and there was no trauma."
+            },
+            {
+              "id": "slap",
+              "display": "SLAP lesion",
+              "accepted": [
+                "slap lesion",
+                "slap tear",
+                "labral tear",
+                "labrum tear",
+                "superior labral tear"
+              ],
+              "credit": 0,
+              "feedback": "No clicking or catching, and O'Brien's test is negative."
+            },
+            {
+              "id": "instability",
+              "display": "Glenohumeral instability",
+              "accepted": [
+                "instability",
+                "glenohumeral instability",
+                "subluxation",
+                "dislocation"
+              ],
+              "credit": 0,
+              "feedback": "No slipping or popping, and the apprehension test and sulcus sign are negative."
+            },
+            {
+              "id": "ac_sprain",
+              "display": "AC joint sprain",
+              "accepted": [
+                "ac joint sprain",
+                "ac sprain",
+                "acromioclavicular sprain",
+                "shoulder separation",
+                "separated shoulder"
+              ],
+              "credit": 0,
+              "feedback": "There was no fall or blow, and the AC joint is not tender."
+            },
+            {
+              "id": "fracture",
+              "display": "Fracture",
+              "accepted": [
+                "fracture",
+                "broken"
+              ],
+              "credit": 0,
+              "feedback": "There was no trauma or deformity."
+            }
+          ],
+          "ignoreWords": [
+            "right",
+            "left",
+            "the",
+            "a",
+            "of",
+            "shoulder",
+            "possible",
+            "probable",
+            "likely",
+            "suspected",
+            "joint",
+            "syndrome"
+          ],
+          "differentials": [
+            {
+              "id": "rc_tear",
+              "display": "Rotator cuff tear",
+              "accepted": [
+                "rotator cuff tear",
+                "cuff tear",
+                "supraspinatus tear",
+                "partial thickness tear",
+                "partial rotator cuff tear"
+              ],
+              "plausible": true,
+              "feedback": "Worth keeping in mind if weakness progresses."
+            },
+            {
+              "id": "slap",
+              "display": "SLAP lesion",
+              "accepted": [
+                "slap lesion",
+                "slap tear",
+                "labral tear",
+                "labrum tear",
+                "superior labral tear"
+              ],
+              "plausible": true,
+              "feedback": "Common in overhead athletes; screened by history and labral tests."
+            },
+            {
+              "id": "instability",
+              "display": "Glenohumeral instability",
+              "accepted": [
+                "instability",
+                "glenohumeral instability",
+                "subluxation",
+                "dislocation"
+              ],
+              "plausible": true,
+              "feedback": "Can underlie cuff symptoms in overhead athletes."
+            },
+            {
+              "id": "biceps",
+              "display": "Biceps tendinopathy",
+              "accepted": [
+                "biceps tendinopathy",
+                "biceps tendinitis",
+                "biceps tendonitis",
+                "bicipital tendinopathy",
+                "bicipital tendinitis"
+              ],
+              "plausible": true,
+              "feedback": "Shares overhead aggravation; the bicipital groove and Speed's test help separate it."
+            },
+            {
+              "id": "cervical",
+              "display": "Cervical radiculopathy",
+              "accepted": [
+                "cervical radiculopathy",
+                "pinched nerve",
+                "radiculopathy",
+                "referred pain from the neck"
+              ],
+              "plausible": true,
+              "feedback": "Shoulder pain can be referred from the neck; neuro screen and Spurling's test help rule it out."
+            },
+            {
+              "id": "ac_sprain",
+              "display": "AC joint sprain",
+              "accepted": [
+                "ac joint sprain",
+                "ac sprain",
+                "acromioclavicular sprain",
+                "shoulder separation",
+                "separated shoulder"
+              ],
+              "plausible": true,
+              "feedback": "Less likely without trauma, but a common source of top-of-shoulder pain."
+            },
+            {
+              "id": "fracture",
+              "display": "Fracture",
+              "accepted": [
+                "fracture",
+                "broken"
+              ],
+              "plausible": false,
+              "feedback": "Unlikely with no trauma and full range of motion."
+            }
+          ],
+          "keyEvidence": [
+            "h.mechanism",
+            "h.training",
+            "x.rom_abduction",
+            "x.st_hawkins",
+            "x.st_neer",
+            "x.st_empty_can",
+            "x.palp_greater_tubercle"
+          ]
+        },
+        "management": [
+          {
+            "id": "modify",
+            "label": "Reduce overhead hitting and serving for now; continue pain-free training",
+            "kind": "appropriate",
+            "feedback": "Relative rest lowers load on the cuff without stopping all training."
+          },
+          {
+            "id": "strengthen",
+            "label": "Start rotator cuff and scapular strengthening",
+            "kind": "appropriate",
+            "feedback": "Progressive loading and scapular control are central to managing cuff tendinopathy."
+          },
+          {
+            "id": "educate",
+            "label": "Explain load management and a gradual return to hitting",
+            "kind": "appropriate",
+            "feedback": "Understanding the training spike helps the athlete pace the return."
+          },
+          {
+            "id": "safety_net",
+            "label": "Reassess in 1–2 weeks; refer to a physician if not improving, or sooner if weakness, numbness or night pain worsens",
+            "kind": "appropriate",
+            "feedback": "A follow-up plan with clear referral triggers is essential safety netting.",
+            "safetyCritical": true
+          },
+          {
+            "id": "ice",
+            "label": "Ice after practice for symptom relief",
+            "kind": "acceptable",
+            "feedback": "Reasonable for comfort, but not a treatment on its own."
+          },
+          {
+            "id": "sling",
+            "label": "Immobilize the arm in a sling for three weeks",
+            "kind": "unnecessary",
+            "feedback": "Immobilization is not indicated and risks stiffness and deconditioning."
+          },
+          {
+            "id": "mri",
+            "label": "Arrange an MRI before starting any treatment",
+            "kind": "unnecessary",
+            "feedback": "Imaging is not needed first for a typical presentation without red flags."
+          },
+          {
+            "id": "ed",
+            "label": "Send the athlete to the emergency department",
+            "kind": "unnecessary",
+            "feedback": "There are no emergency signs."
+          },
+          {
+            "id": "play_through",
+            "label": "Return to full hitting today and play through the pain",
+            "kind": "unsafe",
+            "feedback": "Continuing full overhead load through pain risks worsening the injury."
+          }
+        ],
+        "scoring": {
+          "history": 20,
+          "exam": 25,
+          "reasoning": 30,
+          "management": 25,
+          "safetyCap": 0.5,
+          "differentialsExpected": 2
+        },
+        "summary": "Demo case (clinically unreviewed). The picture fits rotator cuff tendinopathy: gradual onset after training doubled, lateral shoulder pain with overhead activity, a painful arc, positive Hawkins–Kennedy, Neer and empty can tests, and point tenderness at the supraspinatus insertion. Negative instability, labral and neurological findings make the main alternatives less likely. Management centres on load modification, progressive cuff and scapular strengthening, education and safety netting."
       }
     }
   ]

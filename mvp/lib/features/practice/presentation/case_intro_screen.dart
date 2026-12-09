@@ -8,6 +8,7 @@ import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../learn/application/learn_providers.dart';
+import '../../simulator/application/simulator_providers.dart';
 
 /// Patient introduction (spec §18.2). Shows presenting information only;
 /// the diagnosis and examination findings are never part of this view.
@@ -90,16 +91,49 @@ class CaseIntroScreen extends ConsumerWidget {
                       style: const TextStyle(fontSize: 16, height: 1.5),
                     ),
                     const SizedBox(height: 24),
-                    StatusPill(
-                      l.caseSimulatorPending,
-                      icon: Icons.construction,
-                    ),
-                    const SizedBox(height: 16),
-                    FilledButton(onPressed: null, child: Text(l.caseBegin)),
+                    _Start(caseId: caseId),
                   ],
                 ),
               ),
       ),
+    );
+  }
+}
+
+/// Begin or resume the encounter, if the case's findings are installed.
+class _Start extends ConsumerWidget {
+  const _Start({required this.caseId});
+
+  final String caseId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final facts = ref.watch(clinicalCaseProvider(caseId)).value;
+    final active = ref.watch(activeCaseSessionProvider(caseId)).value;
+    final last = ref.watch(caseHistoryProvider(caseId)).value?.firstOrNull;
+    if (facts == null) {
+      return StatusPill(l.caseSimulatorPending, icon: Icons.construction);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (last?.score case final score?) ...[
+          Text(
+            l.caseLastResult(l.percent((score * 100).round())),
+            style: TextStyle(color: context.tokens.textSecondary),
+          ),
+          const SizedBox(height: 12),
+        ],
+        FilledButton(
+          onPressed: () => context.push(Routes.encounter(caseId)),
+          child: Text(
+            active != null && active.caseVersion == facts.version
+                ? l.caseResume
+                : l.caseBegin,
+          ),
+        ),
+      ],
     );
   }
 }

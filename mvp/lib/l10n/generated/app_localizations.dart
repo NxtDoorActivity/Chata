@@ -849,7 +849,7 @@ abstract class AppLocalizations {
   /// No description provided for @caseSimulatorPending.
   ///
   /// In en, this message translates to:
-  /// **'The interactive simulator is being built in an upcoming milestone. Findings will stay hidden until you assess them.'**
+  /// **'This case has no examination findings installed yet.'**
   String get caseSimulatorPending;
 
   /// No description provided for @difficultyBeginner.
@@ -1673,6 +1673,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reach Mastered in a learning objective.'**
   String get achievementObjectiveMasteredDesc;
+
+  /// No description provided for @caseResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume evaluation'**
+  String get caseResume;
+
+  /// No description provided for @caseLastResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Last completed: {score}'**
+  String caseLastResult(String score);
+
+  /// No description provided for @encounterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation'**
+  String get encounterTitle;
+
+  /// No description provided for @encounterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is saved.'**
+  String get encounterSaved;
+
+  /// No description provided for @encounterTabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get encounterTabHistory;
+
+  /// No description provided for @encounterTabExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Examination'**
+  String get encounterTabExam;
+
+  /// No description provided for @encounterTabAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment'**
+  String get encounterTabAssessment;
+
+  /// No description provided for @encounterTabPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get encounterTabPlan;
+
+  /// No description provided for @encounterHistoryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the patient questions in your own words, or choose a suggested question. Only what you ask is revealed.'**
+  String get encounterHistoryIntro;
+
+  /// No description provided for @encounterAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the patient a question'**
+  String get encounterAskHint;
+
+  /// No description provided for @encounterAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get encounterAsk;
+
+  /// No description provided for @encounterYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get encounterYou;
+
+  /// No description provided for @encounterPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get encounterPatient;
+
+  /// No description provided for @encounterSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested questions'**
+  String get encounterSuggested;
+
+  /// No description provided for @encounterUnrecognized.
+  ///
+  /// In en, this message translates to:
+  /// **'The simulator can\'t answer that in this case. Try rephrasing, or choose a suggested question.'**
+  String get encounterUnrecognized;
+
+  /// No description provided for @encounterAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'That question could mean more than one thing. Try asking about one thing at a time.'**
+  String get encounterAmbiguous;
+
+  /// No description provided for @historyPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported'**
+  String get historyPresent;
+
+  /// No description provided for @historyAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get historyAbsent;
+
+  /// No description provided for @historyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient doesn\'t know'**
+  String get historyUnknown;
+
+  /// No description provided for @historyNotUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Not understood'**
+  String get historyNotUnderstood;
+
+  /// No description provided for @encounterExamIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose assessments to perform. Each result stays hidden until you perform it.'**
+  String get encounterExamIntro;
+
+  /// No description provided for @encounterExamSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search assessments'**
+  String get encounterExamSearch;
+
+  /// No description provided for @encounterExamNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No assessment in this case matches your search.'**
+  String get encounterExamNone;
+
+  /// No description provided for @examObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Observation'**
+  String get examObservation;
+
+  /// No description provided for @examPalpation.
+  ///
+  /// In en, this message translates to:
+  /// **'Palpation'**
+  String get examPalpation;
+
+  /// No description provided for @examRom.
+  ///
+  /// In en, this message translates to:
+  /// **'Range of motion'**
+  String get examRom;
+
+  /// No description provided for @examStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get examStrength;
+
+  /// No description provided for @examSpecialTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Special tests'**
+  String get examSpecialTest;
+
+  /// No description provided for @examNeuro.
+  ///
+  /// In en, this message translates to:
+  /// **'Neurological and vascular'**
+  String get examNeuro;
+
+  /// No description provided for @findingNotAssessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assessed'**
+  String get findingNotAssessed;
+
+  /// No description provided for @findingPointTender.
+  ///
+  /// In en, this message translates to:
+  /// **'Point tenderness'**
+  String get findingPointTender;
+
+  /// No description provided for @findingDiffuseTender.
+  ///
+  /// In en, this message translates to:
+  /// **'Diffuse tenderness'**
+  String get findingDiffuseTender;
+
+  /// No description provided for @findingAlteredSensation.
+  ///
+  /// In en, this message translates to:
+  /// **'Altered sensation'**
+  String get findingAlteredSensation;
+
+  /// No description provided for @findingNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'No abnormal finding'**
+  String get findingNormal;
+
+  /// No description provided for @findingAbnormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Abnormal finding'**
+  String get findingAbnormal;
+
+  /// No description provided for @encounterImpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary impression'**
+  String get encounterImpression;
+
+  /// No description provided for @encounterImpressionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most likely clinical impression'**
+  String get encounterImpressionHint;
+
+  /// No description provided for @encounterDifferentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Differential diagnoses'**
+  String get encounterDifferentials;
+
+  /// No description provided for @encounterDifferentialsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One per line'**
+  String get encounterDifferentialsHint;
+
+  /// No description provided for @encounterEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting findings'**
+  String get encounterEvidence;
+
+  /// No description provided for @encounterEvidenceIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the findings that support your impression.'**
+  String get encounterEvidenceIntro;
+
+  /// No description provided for @encounterEvidenceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Findings you obtain in History and Examination appear here.'**
+  String get encounterEvidenceEmpty;
+
+  /// No description provided for @encounterPlanIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Select every action you would take.'**
+  String get encounterPlanIntro;
+
+  /// No description provided for @encounterFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish and see report'**
+  String get encounterFinish;
+
+  /// No description provided for @encounterFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit your evaluation?'**
+  String get encounterFinishTitle;
+
+  /// No description provided for @encounterFinishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t change your answers after submitting.'**
+  String get encounterFinishBody;
+
+  /// No description provided for @encounterFinishConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get encounterFinishConfirm;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance report'**
+  String get reportTitle;
+
+  /// No description provided for @reportOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall score'**
+  String get reportOverall;
+
+  /// No description provided for @reportDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'An educational score for this simulated case. It does not establish clinical competency.'**
+  String get reportDisclaimer;
+
+  /// No description provided for @reportSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get reportSafety;
+
+  /// No description provided for @reportSafetyCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall score capped at {cap} because of a safety issue.'**
+  String reportSafetyCapped(String cap);
+
+  /// No description provided for @safetyUnsafeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe action chosen'**
+  String get safetyUnsafeAction;
+
+  /// No description provided for @safetyContraindicated.
+  ///
+  /// In en, this message translates to:
+  /// **'Contraindicated assessment performed'**
+  String get safetyContraindicated;
+
+  /// No description provided for @safetyMissedCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety-critical action missed'**
+  String get safetyMissedCritical;
+
+  /// No description provided for @safetyMissedRedFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Red-flag question not asked'**
+  String get safetyMissedRedFlag;
+
+  /// No description provided for @reportSections.
+  ///
+  /// In en, this message translates to:
+  /// **'By section'**
+  String get reportSections;
+
+  /// No description provided for @sectionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get sectionHistory;
+
+  /// No description provided for @sectionExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Examination'**
+  String get sectionExam;
+
+  /// No description provided for @sectionReasoning.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical reasoning'**
+  String get sectionReasoning;
+
+  /// No description provided for @sectionManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Management'**
+  String get sectionManagement;
+
+  /// No description provided for @reportImpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Your impression'**
+  String get reportImpression;
+
+  /// No description provided for @reportNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer given'**
+  String get reportNoAnswer;
+
+  /// No description provided for @reportImpressionAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get reportImpressionAccepted;
+
+  /// No description provided for @reportImpressionPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly accepted'**
+  String get reportImpressionPartial;
+
+  /// No description provided for @reportImpressionNotAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get reportImpressionNotAccepted;
+
+  /// No description provided for @reportImpressionHedged.
+  ///
+  /// In en, this message translates to:
+  /// **'More than one impression was named, so none is credited.'**
+  String get reportImpressionHedged;
+
+  /// No description provided for @reportExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected: {impression}'**
+  String reportExpected(String impression);
+
+  /// No description provided for @reportDifferentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Differentials'**
+  String get reportDifferentials;
+
+  /// No description provided for @reportDifferentialsNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'You considered'**
+  String get reportDifferentialsNamed;
+
+  /// No description provided for @reportDifferentialsMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Also worth considering'**
+  String get reportDifferentialsMissed;
+
+  /// No description provided for @reportDifferentialsUnlikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Less likely here'**
+  String get reportDifferentialsUnlikely;
+
+  /// No description provided for @reportDifferentialsUnmatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recognised by this case'**
+  String get reportDifferentialsUnmatched;
+
+  /// No description provided for @reportEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting findings'**
+  String get reportEvidence;
+
+  /// No description provided for @reportEvidenceCited.
+  ///
+  /// In en, this message translates to:
+  /// **'Key findings you cited'**
+  String get reportEvidenceCited;
+
+  /// No description provided for @reportEvidenceMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Key findings not cited'**
+  String get reportEvidenceMissed;
+
+  /// No description provided for @reportMissedHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Key questions not asked'**
+  String get reportMissedHistory;
+
+  /// No description provided for @reportMissedExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Key assessments not performed'**
+  String get reportMissedExam;
+
+  /// No description provided for @reportUnnecessary.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments that added little here'**
+  String get reportUnnecessary;
+
+  /// No description provided for @reportManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Management'**
+  String get reportManagement;
+
+  /// No description provided for @managementChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen'**
+  String get managementChosen;
+
+  /// No description provided for @managementNotChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get managementNotChosen;
+
+  /// No description provided for @managementAppropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Appropriate'**
+  String get managementAppropriate;
+
+  /// No description provided for @managementAcceptable.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable'**
+  String get managementAcceptable;
+
+  /// No description provided for @managementUnnecessary.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnecessary'**
+  String get managementUnnecessary;
+
+  /// No description provided for @managementUnsafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe'**
+  String get managementUnsafe;
+
+  /// No description provided for @reportSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Case summary'**
+  String get reportSummary;
+
+  /// No description provided for @reportTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Examination timeline'**
+  String get reportTimeline;
+
+  /// No description provided for @reportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get reportDone;
+
+  /// No description provided for @reportUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is unavailable because the case has changed since it was completed.'**
+  String get reportUnavailable;
+
+  /// No description provided for @percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percent(int value);
 }
 
 class _AppLocalizationsDelegate

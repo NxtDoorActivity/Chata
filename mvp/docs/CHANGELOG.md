@@ -3,6 +3,9 @@
 ## Unreleased
 
 Added
+- Clinical simulator, first slice: Begin or resume a case from its introduction; ask the patient questions in your own words or choose suggested ones; perform observation, palpation, range of motion, strength, special and neurological assessments from a searchable list; enter an impression, differentials and supporting findings; choose a plan; get a scored report with safety issues, missed findings, feedback, a teaching summary and the examination timeline.
+- Demo case facts (unreviewed) for the volleyball shoulder case. Demo package version 4.
+- Schema version 6: `user_case_session`.
 - XP, streaks and achievements, kept apart from mastery: XP once per exercise per day, streaks that allow one rest day, and nine achievements (engagement and performance) in Profile → Achievements.
 - Schema version 5: `user_achievement`.
 - Study recommendations in Practice: weak objectives, continue, next lesson and due reviews, ordered by learner type, with an exam countdown when a certification exam is within 30 days.

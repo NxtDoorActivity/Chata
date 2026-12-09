@@ -42,6 +42,16 @@ Exercise (`kind: cloze`): `text` with `{{blankId}}` placeholders, `blanks[] {id,
 ### `clinicalCaseIntro`
 Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimatedMinutes`, `professions`, `patient {label, ageYears, activity, setting}`, `chiefComplaint`, `introduction`. Must contain no diagnosis or findings (tested).
 
+### `clinicalCase`
+The hidden facts of a case, read only by the encounter engine (CLINICAL_SIMULATOR.md). `caseId` (the `clinicalCaseIntro` it belongs to), plus:
+- `history[] {id, prompt, keywords[][], status (present|absent|patientUnknown), reply, finding, relevance (key|supporting|routine|unnecessary|contraindicated), redFlag}`. A typed question matches when every keyword group has a word in it; a trailing `*` matches any ending. `prompt` is offered as a guided question and must give nothing away.
+- `exam[] {id, category (observation|palpation|rom|strength|specialTest|neuro), label, aliases[], result, abnormal, palpation (pointTender|diffuseTender|alteredSensation|normal; palpation items only), patientResponse, relevance, feedback}`.
+- `reasoning {impressions[] {id, display, accepted[], credit (0–1), feedback}, ignoreWords[], differentials[] {id, display, accepted[], plausible, feedback}, keyEvidence[] (history and exam ids)}`.
+- `management[] {id, label, kind (appropriate|acceptable|unnecessary|unsafe), safetyCritical, feedback}`.
+- `scoring {history, exam, reasoning, management (weights), safetyCap, differentialsExpected}`, `summary` (shown only in the report).
+
+The simulator test checks ids are unique, key evidence exists, every guided question matches its own intent when typed, and every impression form credits its own impression.
+
 ### `dailySchedule`
 `clinicalCaseIds[]`, `evidenceLessonIds[]`, `evidenceTopic`. The app picks by local day index.
 
@@ -57,7 +67,6 @@ Presenting information only: `title`, `topic`, `region`, `difficulty`, `estimate
 | `anatomyStructure` | stable id (e.g. `struct.shoulder.ac_joint`), names per locale, origin, insertion, action, innervation, relations | 3 |
 | `anatomyHotspot` | structure id, asset id, polygon/path | 3 |
 | `question` | stem, options, key, explanation, references, blueprint domain, subject, objectives, difficulty | 5 |
-| `clinicalCase` | see CLINICAL_SIMULATOR.md | 4 |
 | `researchSummary` | see RESEARCH_SYSTEM.md | 6 |
 
 ## Editorial metadata (spec §29)

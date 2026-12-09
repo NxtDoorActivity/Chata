@@ -275,10 +275,9 @@ void main() {
     expect(find.text('Fictional patient'), findsOneWidget);
     expect(find.text('Right shoulder pain'), findsOneWidget);
     await reveal(tester, 'Begin evaluation');
-    final begin = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, 'Begin evaluation'),
-    );
-    expect(begin.onPressed, isNull, reason: 'simulator not implemented yet');
+    for (final hidden in ['tubercle', 'Hawkins', 'arc', 'tendinopathy']) {
+      expect(find.textContaining(hidden), findsNothing);
+    }
   });
 
   testWidgets('expired trial shows the purchase screen and keeps data', (

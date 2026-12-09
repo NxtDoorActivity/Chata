@@ -68,6 +68,16 @@ All thresholds are initial values, documented and unit-tested, to be tuned with 
 
 Thresholds are initial values to review with real use.
 
+**D-020 Clinical simulator engine (first slice).** Case facts live in a separate `clinicalCase` content item that only the encounter engine reads. The case intro holds no facts (D-010), and the UI gets a fact only from what the learner asked or performed.
+- *Questions.* Typed questions are matched to the case's intents by keyword groups: every group must have a word in the question, with typo tolerance and `*` endings. The intent with the most groups wins, and a tie is "ambiguous" rather than a guess. Anything else gets a fixed "can't answer that in this case" reply and no fact. Guided questions are offered as suggestions. Each answer states whether the finding is present, denied or unknown to the patient.
+- *Examination.* Assessments are chosen from the case's own list, searchable by name and alias. There is no global test catalogue with default results, because that would invent findings. Results show only after an assessment is performed; palpation uses the finding colour, icon and text with the patient's response.
+- *Assessment and plan.* The impression is graded with the recall grader against the case's accepted impressions. Each impression can earn full, partial or no credit, and naming two scores none (no hedging). Differentials earn credit for plausible entries up to the expected count. Supporting findings can be cited only from findings actually obtained. Management options are shown in a stable shuffled order so authored order gives nothing away.
+- *Scoring.* History and exam: key items count 1, supporting 0.5; routine and unnecessary items earn nothing and cost nothing, so a broader examination is never penalised. Reasoning is 50% impression, 25% differentials and 25% cited key evidence. Management is the share of appropriate options chosen, less 0.25 for each unnecessary one; acceptable options are neutral. Default weights: history 20, exam 25, reasoning 30, management 25.
+- *Safety.* An unsafe option, a contraindicated assessment, or a missed safety-critical option caps the overall score (50% by default) and is listed first in the report. A red-flag question not asked is listed under safety but does not cap the score. The report states that scores do not establish clinical competency.
+- *Sessions.* Every action is saved, so an unfinished case resumes where it stopped. A completed session keeps its score and safety flag, and its report is recomputed from the timeline. A session for an older case version is not resumed and its report is not shown, so findings can't be mismatched.
+
+All weights and thresholds are initial values for clinical rubric review. The demo case is unreviewed.
+
 ## Open questions
 
 | ID | Question | Recommendation |

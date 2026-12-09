@@ -1,6 +1,8 @@
 # Clinical Simulator — Design
 
-Status: **not started** (milestone 4). Implemented so far: the patient-introduction screen (§18.2), finding colour + icon tokens, and the rule that the intro carries no hidden facts.
+Status: **in progress** (milestone 4). Implemented (D-020): the `clinicalCase` facts item, kept apart from the intro; the deterministic encounter engine (`lib/features/simulator/domain/`); History, Examination, Assessment and Plan tabs; rubric scoring with safety caps; the report with timeline; saved, resumable sessions (`user_case_session`); one unreviewed demo case.
+
+Not yet built: SOAP documentation, difficulty modes (suggested questions are always available and the exam list is always visible), voice questions, the interactive body model for observation and palpation (waits for artwork, D-016), animations, emergency scenarios, scenario selection, case results feeding XP and mastery, references in the report, and an optional LLM interpreter.
 
 ## Principles
 
@@ -20,6 +22,8 @@ input (speech/text/tap) → interpretation → intent id (or "unrecognized")
 `FindingResult` is one of: `present(finding)`, `absent`, `notAssessed`, `patientDoesNotKnow`, `unrecognized`. `unrecognized` returns a fixed "I'm not sure what you mean" style reply and never a fact.
 
 ## Case schema (`clinicalCase`)
+
+The implemented fields are in CONTENT_SCHEMA.md. The full design below includes fields not yet used (translations, additional assessments as their own type, documentation rubrics).
 
 `id`, `version`, `professions`, `specialty`, `region`, `difficulty`, `estimatedMinutes`, `objectives`, `patient` (fictional demographics), `chiefComplaint`, plus:
 
@@ -45,6 +49,8 @@ Default: a local deterministic matcher (normalized text, synonym and abbreviatio
 Region model with tappable structures (stable ids); zoom, views, layers; labels by difficulty. Before assessment every structure is `notAssessed` (neutral). After tapping, the structure shows its finding colour **and** icon **and** text, plus the patient response.
 
 ## Scoring
+
+Implemented rules are in DECISIONS D-020.
 
 Rubric-driven, per section, reviewed by clinicians. Assessing a normal structure is not penalized; relevance is scored. Missing a safety-critical action or performing a contraindicated test is flagged prominently regardless of other scores. Reports state that scores do not establish clinical competency.
 

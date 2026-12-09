@@ -205,7 +205,7 @@
   "caseDifficulty": "Difficulty",
   "caseDuration": "Estimated time",
   "caseBegin": "Begin evaluation",
-  "caseSimulatorPending": "The interactive simulator is being built in an upcoming milestone. Findings will stay hidden until you assess them.",
+  "caseSimulatorPending": "This case has no examination findings installed yet.",
   "difficultyBeginner": "Beginner",
   "difficultyIntermediate": "Intermediate",
   "difficultyAdvanced": "Advanced",
@@ -523,5 +523,125 @@
   "achievementObjectiveStrong": "Strong recall",
   "achievementObjectiveStrongDesc": "Reach Strong in a learning objective.",
   "achievementObjectiveMastered": "Mastered",
-  "achievementObjectiveMasteredDesc": "Reach Mastered in a learning objective."
+  "achievementObjectiveMasteredDesc": "Reach Mastered in a learning objective.",
+  "caseResume": "Resume evaluation",
+  "caseLastResult": "Last completed: {score}",
+  "@caseLastResult": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "encounterTitle": "Evaluation",
+  "encounterSaved": "Your progress is saved.",
+  "encounterTabHistory": "History",
+  "encounterTabExam": "Examination",
+  "encounterTabAssessment": "Assessment",
+  "encounterTabPlan": "Plan",
+  "encounterHistoryIntro": "Ask the patient questions in your own words, or choose a suggested question. Only what you ask is revealed.",
+  "encounterAskHint": "Ask the patient a question",
+  "encounterAsk": "Ask",
+  "encounterYou": "You",
+  "encounterPatient": "Patient",
+  "encounterSuggested": "Suggested questions",
+  "encounterUnrecognized": "The simulator can't answer that in this case. Try rephrasing, or choose a suggested question.",
+  "encounterAmbiguous": "That question could mean more than one thing. Try asking about one thing at a time.",
+  "historyPresent": "Reported",
+  "historyAbsent": "Denied",
+  "historyUnknown": "Patient doesn't know",
+  "historyNotUnderstood": "Not understood",
+  "encounterExamIntro": "Choose assessments to perform. Each result stays hidden until you perform it.",
+  "encounterExamSearch": "Search assessments",
+  "encounterExamNone": "No assessment in this case matches your search.",
+  "examObservation": "Observation",
+  "examPalpation": "Palpation",
+  "examRom": "Range of motion",
+  "examStrength": "Strength",
+  "examSpecialTest": "Special tests",
+  "examNeuro": "Neurological and vascular",
+  "findingNotAssessed": "Not assessed",
+  "findingPointTender": "Point tenderness",
+  "findingDiffuseTender": "Diffuse tenderness",
+  "findingAlteredSensation": "Altered sensation",
+  "findingNormal": "No abnormal finding",
+  "findingAbnormal": "Abnormal finding",
+  "encounterImpression": "Primary impression",
+  "encounterImpressionHint": "Your most likely clinical impression",
+  "encounterDifferentials": "Differential diagnoses",
+  "encounterDifferentialsHint": "One per line",
+  "encounterEvidence": "Supporting findings",
+  "encounterEvidenceIntro": "Select the findings that support your impression.",
+  "encounterEvidenceEmpty": "Findings you obtain in History and Examination appear here.",
+  "encounterPlanIntro": "Select every action you would take.",
+  "encounterFinish": "Finish and see report",
+  "encounterFinishTitle": "Submit your evaluation?",
+  "encounterFinishBody": "You can't change your answers after submitting.",
+  "encounterFinishConfirm": "Submit",
+  "commonCancel": "Cancel",
+  "reportTitle": "Performance report",
+  "reportOverall": "Overall score",
+  "reportDisclaimer": "An educational score for this simulated case. It does not establish clinical competency.",
+  "reportSafety": "Safety",
+  "reportSafetyCapped": "Overall score capped at {cap} because of a safety issue.",
+  "@reportSafetyCapped": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyUnsafeAction": "Unsafe action chosen",
+  "safetyContraindicated": "Contraindicated assessment performed",
+  "safetyMissedCritical": "Safety-critical action missed",
+  "safetyMissedRedFlag": "Red-flag question not asked",
+  "reportSections": "By section",
+  "sectionHistory": "History",
+  "sectionExam": "Examination",
+  "sectionReasoning": "Clinical reasoning",
+  "sectionManagement": "Management",
+  "reportImpression": "Your impression",
+  "reportNoAnswer": "No answer given",
+  "reportImpressionAccepted": "Accepted",
+  "reportImpressionPartial": "Partly accepted",
+  "reportImpressionNotAccepted": "Not accepted",
+  "reportImpressionHedged": "More than one impression was named, so none is credited.",
+  "reportExpected": "Expected: {impression}",
+  "@reportExpected": {
+    "placeholders": {
+      "impression": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDifferentials": "Differentials",
+  "reportDifferentialsNamed": "You considered",
+  "reportDifferentialsMissed": "Also worth considering",
+  "reportDifferentialsUnlikely": "Less likely here",
+  "reportDifferentialsUnmatched": "Not recognised by this case",
+  "reportEvidence": "Supporting findings",
+  "reportEvidenceCited": "Key findings you cited",
+  "reportEvidenceMissed": "Key findings not cited",
+  "reportMissedHistory": "Key questions not asked",
+  "reportMissedExam": "Key assessments not performed",
+  "reportUnnecessary": "Assessments that added little here",
+  "reportManagement": "Management",
+  "managementChosen": "Chosen",
+  "managementNotChosen": "Not chosen",
+  "managementAppropriate": "Appropriate",
+  "managementAcceptable": "Acceptable",
+  "managementUnnecessary": "Unnecessary",
+  "managementUnsafe": "Unsafe",
+  "reportSummary": "Case summary",
+  "reportTimeline": "Examination timeline",
+  "reportDone": "Done",
+  "reportUnavailable": "This report is unavailable because the case has changed since it was completed.",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  }
 }

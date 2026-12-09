@@ -424,7 +424,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get caseSimulatorPending =>
-      'The interactive simulator is being built in an upcoming milestone. Findings will stay hidden until you assess them.';
+      'This case has no examination findings installed yet.';
 
   @override
   String get difficultyBeginner => 'Beginner';
@@ -941,4 +941,299 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get achievementObjectiveMasteredDesc =>
       'Reach Mastered in a learning objective.';
+
+  @override
+  String get caseResume => 'Resume evaluation';
+
+  @override
+  String caseLastResult(String score) {
+    return 'Last completed: $score';
+  }
+
+  @override
+  String get encounterTitle => 'Evaluation';
+
+  @override
+  String get encounterSaved => 'Your progress is saved.';
+
+  @override
+  String get encounterTabHistory => 'History';
+
+  @override
+  String get encounterTabExam => 'Examination';
+
+  @override
+  String get encounterTabAssessment => 'Assessment';
+
+  @override
+  String get encounterTabPlan => 'Plan';
+
+  @override
+  String get encounterHistoryIntro =>
+      'Ask the patient questions in your own words, or choose a suggested question. Only what you ask is revealed.';
+
+  @override
+  String get encounterAskHint => 'Ask the patient a question';
+
+  @override
+  String get encounterAsk => 'Ask';
+
+  @override
+  String get encounterYou => 'You';
+
+  @override
+  String get encounterPatient => 'Patient';
+
+  @override
+  String get encounterSuggested => 'Suggested questions';
+
+  @override
+  String get encounterUnrecognized =>
+      'The simulator can\'t answer that in this case. Try rephrasing, or choose a suggested question.';
+
+  @override
+  String get encounterAmbiguous =>
+      'That question could mean more than one thing. Try asking about one thing at a time.';
+
+  @override
+  String get historyPresent => 'Reported';
+
+  @override
+  String get historyAbsent => 'Denied';
+
+  @override
+  String get historyUnknown => 'Patient doesn\'t know';
+
+  @override
+  String get historyNotUnderstood => 'Not understood';
+
+  @override
+  String get encounterExamIntro =>
+      'Choose assessments to perform. Each result stays hidden until you perform it.';
+
+  @override
+  String get encounterExamSearch => 'Search assessments';
+
+  @override
+  String get encounterExamNone =>
+      'No assessment in this case matches your search.';
+
+  @override
+  String get examObservation => 'Observation';
+
+  @override
+  String get examPalpation => 'Palpation';
+
+  @override
+  String get examRom => 'Range of motion';
+
+  @override
+  String get examStrength => 'Strength';
+
+  @override
+  String get examSpecialTest => 'Special tests';
+
+  @override
+  String get examNeuro => 'Neurological and vascular';
+
+  @override
+  String get findingNotAssessed => 'Not assessed';
+
+  @override
+  String get findingPointTender => 'Point tenderness';
+
+  @override
+  String get findingDiffuseTender => 'Diffuse tenderness';
+
+  @override
+  String get findingAlteredSensation => 'Altered sensation';
+
+  @override
+  String get findingNormal => 'No abnormal finding';
+
+  @override
+  String get findingAbnormal => 'Abnormal finding';
+
+  @override
+  String get encounterImpression => 'Primary impression';
+
+  @override
+  String get encounterImpressionHint => 'Your most likely clinical impression';
+
+  @override
+  String get encounterDifferentials => 'Differential diagnoses';
+
+  @override
+  String get encounterDifferentialsHint => 'One per line';
+
+  @override
+  String get encounterEvidence => 'Supporting findings';
+
+  @override
+  String get encounterEvidenceIntro =>
+      'Select the findings that support your impression.';
+
+  @override
+  String get encounterEvidenceEmpty =>
+      'Findings you obtain in History and Examination appear here.';
+
+  @override
+  String get encounterPlanIntro => 'Select every action you would take.';
+
+  @override
+  String get encounterFinish => 'Finish and see report';
+
+  @override
+  String get encounterFinishTitle => 'Submit your evaluation?';
+
+  @override
+  String get encounterFinishBody =>
+      'You can\'t change your answers after submitting.';
+
+  @override
+  String get encounterFinishConfirm => 'Submit';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get reportTitle => 'Performance report';
+
+  @override
+  String get reportOverall => 'Overall score';
+
+  @override
+  String get reportDisclaimer =>
+      'An educational score for this simulated case. It does not establish clinical competency.';
+
+  @override
+  String get reportSafety => 'Safety';
+
+  @override
+  String reportSafetyCapped(String cap) {
+    return 'Overall score capped at $cap because of a safety issue.';
+  }
+
+  @override
+  String get safetyUnsafeAction => 'Unsafe action chosen';
+
+  @override
+  String get safetyContraindicated => 'Contraindicated assessment performed';
+
+  @override
+  String get safetyMissedCritical => 'Safety-critical action missed';
+
+  @override
+  String get safetyMissedRedFlag => 'Red-flag question not asked';
+
+  @override
+  String get reportSections => 'By section';
+
+  @override
+  String get sectionHistory => 'History';
+
+  @override
+  String get sectionExam => 'Examination';
+
+  @override
+  String get sectionReasoning => 'Clinical reasoning';
+
+  @override
+  String get sectionManagement => 'Management';
+
+  @override
+  String get reportImpression => 'Your impression';
+
+  @override
+  String get reportNoAnswer => 'No answer given';
+
+  @override
+  String get reportImpressionAccepted => 'Accepted';
+
+  @override
+  String get reportImpressionPartial => 'Partly accepted';
+
+  @override
+  String get reportImpressionNotAccepted => 'Not accepted';
+
+  @override
+  String get reportImpressionHedged =>
+      'More than one impression was named, so none is credited.';
+
+  @override
+  String reportExpected(String impression) {
+    return 'Expected: $impression';
+  }
+
+  @override
+  String get reportDifferentials => 'Differentials';
+
+  @override
+  String get reportDifferentialsNamed => 'You considered';
+
+  @override
+  String get reportDifferentialsMissed => 'Also worth considering';
+
+  @override
+  String get reportDifferentialsUnlikely => 'Less likely here';
+
+  @override
+  String get reportDifferentialsUnmatched => 'Not recognised by this case';
+
+  @override
+  String get reportEvidence => 'Supporting findings';
+
+  @override
+  String get reportEvidenceCited => 'Key findings you cited';
+
+  @override
+  String get reportEvidenceMissed => 'Key findings not cited';
+
+  @override
+  String get reportMissedHistory => 'Key questions not asked';
+
+  @override
+  String get reportMissedExam => 'Key assessments not performed';
+
+  @override
+  String get reportUnnecessary => 'Assessments that added little here';
+
+  @override
+  String get reportManagement => 'Management';
+
+  @override
+  String get managementChosen => 'Chosen';
+
+  @override
+  String get managementNotChosen => 'Not chosen';
+
+  @override
+  String get managementAppropriate => 'Appropriate';
+
+  @override
+  String get managementAcceptable => 'Acceptable';
+
+  @override
+  String get managementUnnecessary => 'Unnecessary';
+
+  @override
+  String get managementUnsafe => 'Unsafe';
+
+  @override
+  String get reportSummary => 'Case summary';
+
+  @override
+  String get reportTimeline => 'Examination timeline';
+
+  @override
+  String get reportDone => 'Done';
+
+  @override
+  String get reportUnavailable =>
+      'This report is unavailable because the case has changed since it was completed.';
+
+  @override
+  String percent(int value) {
+    return '$value%';
+  }
 }

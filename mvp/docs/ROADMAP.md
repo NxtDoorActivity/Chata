@@ -7,7 +7,7 @@ Milestones follow the ten phases of spec §35. Each milestone ends with format, 
 | 1 | Foundation | Flutter project, architecture, theme tokens, navigation, onboarding, dashboard, SQLite + migrations, content packages and release safeguard, demo lessons, localization scaffolding, local trial, docs, tests | **Done** (this commit) |
 | 2 | UI completion | Splash with approved logo asset (when supplied), settings (accessibility, privacy, downloads), notification center, separate content/speech language preferences, localized region names, iOS/Android device runs | Next |
 | 3 | Learning engine | Matching, drag and drop, sequencing, fill-in-the-blank, typed recall with answer dictionaries and synonyms, voice recall (on-device speech, typed fallback), anatomical hotspot viewer with stable structure ids, references in feedback | |
-| 4 | Clinical simulator | Case schema, deterministic intent matcher, subjective history, observation, palpation, ROM, MMT, special tests, assessment, plan, SOAP, rubric scoring, difficulty levels, timeline, report | |
+| 4 | Clinical simulator | Case schema, deterministic intent matcher, subjective history, observation, palpation, ROM, MMT, special tests, assessment, plan, SOAP, rubric scoring, difficulty levels, timeline, report | In progress: engine, history, exam lists, assessment, plan, scored report and timeline done (D-020); SOAP, difficulty levels, voice questions and more cases next |
 | 5 | Exam engine | Question bank schema, baseline (100/20 per domain), domain/mixed/full exams, timer, flagging, autosave/resume, study vs exam mode, analytics | |
 | 6 | Research hub | Backend retrieval (PubMed, Europe PMC), dedup, feed, details, reviewed summaries, library, collections, reader, annotations, exports, retraction tracking | |
 | 7 | Adaptive learning and gamification | Mastery model, spaced repetition, recommendations, XP, streaks, achievements | |
@@ -26,3 +26,4 @@ Milestones follow the ten phases of spec §35. Each milestone ends with format, 
 7. Anatomical hotspot viewer: on hold until the original artwork is supplied (owner's decision, D-016). No placeholder diagram will be built.
 8. Next in milestone 3: references in feedback.
 9. ~~Milestone 7 start: spaced repetition and mastery tracking~~ Done (D-017). Remaining in milestone 7: ~~recommendations~~ (done, D-018), ~~XP, streaks, achievements~~ (done, D-019). Spec §15 extras (daily challenges, quests, personalized goals, reminders) depend on the simulator, research feed and notifications.
+10. Milestone 4 first slice done (D-020): case facts, engine, history, examination, assessment, plan, report. Next: SOAP documentation (§18.12), difficulty modes (§18.13), voice questions, more demo cases, case results feeding XP and mastery.

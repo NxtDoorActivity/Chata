@@ -15,6 +15,8 @@ enum PalpationFinding { pointTender, diffuseTender, alteredSensation, normal }
 
 enum ManagementKind { appropriate, acceptable, unnecessary, unsafe }
 
+enum SoapSection { subjective, objective, assessment, plan }
+
 T _enum<T extends Enum>(List<T> values, Object? name, T fallback) =>
     name == null ? fallback : values.byName(name as String);
 
@@ -204,6 +206,102 @@ class ManagementOption {
   final String feedback;
 }
 
+/// A fact a good note documents in one section (spec §18.12).
+class DocumentationItem {
+  const DocumentationItem({
+    required this.id,
+    required this.section,
+    required this.display,
+    required this.accepted,
+    this.keywords = const [],
+    this.conflicts = const [],
+    this.source,
+  });
+
+  factory DocumentationItem.fromJson(Map<String, dynamic> j) =>
+      DocumentationItem(
+        id: j['id'] as String,
+        section: SoapSection.values.byName(j['section'] as String),
+        display: j['display'] as String,
+        accepted: _strings(j['accepted']),
+        keywords: [
+          for (final g in j['keywords'] as List? ?? const []) _strings(g),
+        ],
+        conflicts: _strings(j['conflicts']),
+        source: j['source'] as String?,
+      );
+
+  final String id;
+  final SoapSection section;
+  final String display;
+
+  /// Phrases that document it.
+  final List<String> accepted;
+
+  /// Alternatively, keyword groups that must all appear in one clause
+  /// ("Hawkins–Kennedy, Neer's and empty can tests positive"), unless the
+  /// clause also has a [conflicts] word, in which case it is not credited.
+  final List<List<String>> keywords;
+  final List<String> conflicts;
+
+  /// The history intent or exam item it comes from. Documenting it without
+  /// having obtained it is flagged.
+  final String? source;
+}
+
+/// A statement that contradicts the case, with feedback.
+class InaccurateStatement {
+  const InaccurateStatement({
+    required this.section,
+    required this.forms,
+    required this.feedback,
+  });
+
+  factory InaccurateStatement.fromJson(Map<String, dynamic> j) =>
+      InaccurateStatement(
+        section: SoapSection.values.byName(j['section'] as String),
+        forms: _strings(j['forms']),
+        feedback: j['feedback'] as String,
+      );
+
+  final SoapSection section;
+  final List<String> forms;
+  final String feedback;
+}
+
+class DocumentationRubric {
+  const DocumentationRubric({
+    this.items = const [],
+    this.inaccurate = const [],
+    this.example = const {},
+  });
+
+  factory DocumentationRubric.fromJson(Map<String, dynamic>? j) => j == null
+      ? const DocumentationRubric()
+      : DocumentationRubric(
+          items: [
+            for (final i in _maps(j['items'])) DocumentationItem.fromJson(i),
+          ],
+          inaccurate: [
+            for (final i in _maps(j['inaccurate']))
+              InaccurateStatement.fromJson(i),
+          ],
+          example: {
+            for (final s in SoapSection.values)
+              if ((j['example'] as Map?)?[s.name] case final String text)
+                s: text,
+          },
+        );
+
+  final List<DocumentationItem> items;
+  final List<InaccurateStatement> inaccurate;
+
+  /// The approved example note, shown after submission.
+  final Map<SoapSection, String> example;
+
+  bool get isEmpty => items.isEmpty;
+}
+
 /// Section weights for the overall score, and the cap applied when a safety
 /// issue occurs.
 class CaseScoring {
@@ -212,6 +310,7 @@ class CaseScoring {
     this.exam = 25,
     this.reasoning = 30,
     this.management = 25,
+    this.documentation = 15,
     this.safetyCap = 0.5,
     this.differentialsExpected = 2,
   });
@@ -223,6 +322,7 @@ class CaseScoring {
           exam: (j['exam'] as num?)?.toDouble() ?? 25,
           reasoning: (j['reasoning'] as num?)?.toDouble() ?? 30,
           management: (j['management'] as num?)?.toDouble() ?? 25,
+          documentation: (j['documentation'] as num?)?.toDouble() ?? 15,
           safetyCap: (j['safetyCap'] as num?)?.toDouble() ?? 0.5,
           differentialsExpected: j['differentialsExpected'] as int? ?? 2,
         );
@@ -231,6 +331,9 @@ class CaseScoring {
   final double exam;
   final double reasoning;
   final double management;
+
+  /// Used only when the case has a documentation rubric.
+  final double documentation;
   final double safetyCap;
   final int differentialsExpected;
 }
@@ -253,6 +356,7 @@ class ClinicalCase {
     required this.keyEvidence,
     required this.management,
     required this.scoring,
+    required this.documentation,
     required this.summary,
   });
 
@@ -281,6 +385,9 @@ class ClinicalCase {
       scoring: CaseScoring.fromJson(
         (p['scoring'] as Map?)?.cast<String, dynamic>(),
       ),
+      documentation: DocumentationRubric.fromJson(
+        (p['documentation'] as Map?)?.cast<String, dynamic>(),
+      ),
       summary: p['summary'] as String,
     );
   }
@@ -302,6 +409,7 @@ class ClinicalCase {
   final Set<String> keyEvidence;
   final List<ManagementOption> management;
   final CaseScoring scoring;
+  final DocumentationRubric documentation;
 
   /// Teaching summary, shown only in the report.
   final String summary;

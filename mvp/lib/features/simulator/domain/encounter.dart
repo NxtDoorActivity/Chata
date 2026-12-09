@@ -47,6 +47,7 @@ class EncounterDraft {
     this.differentials = '',
     this.evidence = const {},
     this.management = const {},
+    this.note = const {},
   });
 
   factory EncounterDraft.fromJson(Map<String, dynamic> j) => EncounterDraft(
@@ -55,6 +56,10 @@ class EncounterDraft {
     evidence: {for (final e in j['evidence'] as List? ?? const []) e as String},
     management: {
       for (final m in j['management'] as List? ?? const []) m as String,
+    },
+    note: {
+      for (final s in SoapSection.values)
+        if ((j['note'] as Map?)?[s.name] case final String text) s: text,
     },
   );
 
@@ -67,6 +72,9 @@ class EncounterDraft {
   final Set<String> evidence;
   final Set<String> management;
 
+  /// The learner's SOAP note, by section.
+  final Map<SoapSection, String> note;
+
   List<String> get differentialList => [
     for (final d in differentials.split(RegExp(r'[\n,;]')))
       if (d.trim().isNotEmpty) d.trim(),
@@ -77,11 +85,13 @@ class EncounterDraft {
     String? differentials,
     Set<String>? evidence,
     Set<String>? management,
+    Map<SoapSection, String>? note,
   }) => EncounterDraft(
     impression: impression ?? this.impression,
     differentials: differentials ?? this.differentials,
     evidence: evidence ?? this.evidence,
     management: management ?? this.management,
+    note: note ?? this.note,
   );
 
   Map<String, dynamic> toJson() => {
@@ -89,6 +99,7 @@ class EncounterDraft {
     'differentials': differentials,
     'evidence': evidence.toList(),
     'management': management.toList(),
+    'note': {for (final e in note.entries) e.key.name: e.value},
   };
 }
 
@@ -241,6 +252,54 @@ class Encounter {
         abnormal: e.abnormal,
       ),
   ];
+
+  /// Note lines built only from what the learner obtained (history and
+  /// exam) and chose (assessment and plan). [impressionLine] and
+  /// [differentialsLine] format the assessment lines.
+  Map<SoapSection, List<String>> noteFromEncounter({
+    required String Function(String impression) impressionLine,
+    required String Function(String list) differentialsLine,
+  }) => {
+    SoapSection.subjective: [
+      for (final id in askedIntents) ?_case.intent(id)?.finding,
+    ],
+    SoapSection.objective: [for (final x in performed) examLine(x)],
+    SoapSection.assessment: [
+      if (draft.impression.trim().isNotEmpty)
+        impressionLine(draft.impression.trim()),
+      if (draft.differentialList.isNotEmpty)
+        differentialsLine(draft.differentialList.join(', ')),
+    ],
+    SoapSection.plan: [
+      for (final m in _case.management)
+        if (draft.management.contains(m.id)) m.label,
+    ],
+  };
+
+  static String examLine(ExamItem x) => '${x.label}: ${x.result}';
+
+  /// Subjective and objective lines that come from obtained findings, for
+  /// telling them apart from learner-entered text.
+  Set<String> get obtainedLines => {
+    for (final id in askedIntents) ?_case.intent(id)?.finding,
+    for (final x in performed) examLine(x),
+  };
+
+  /// Adds generated lines that the note does not already contain.
+  EncounterDraft filledNote(Map<SoapSection, List<String>> generated) {
+    final note = {...draft.note};
+    for (final MapEntry(key: s, value: lines) in generated.entries) {
+      final existing = (note[s] ?? '').split('\n').map((l) => l.trim()).toSet();
+      final add = [
+        for (final l in lines)
+          if (!existing.contains(l)) l,
+      ];
+      if (add.isEmpty) continue;
+      final current = (note[s] ?? '').trimRight();
+      note[s] = [if (current.isNotEmpty) current, ...add].join('\n');
+    }
+    return draft.copyWith(note: note);
+  }
 
   /// A timeline entry's text: the question asked, or the assessment.
   String describe(EncounterEvent e) => switch (e.kind) {

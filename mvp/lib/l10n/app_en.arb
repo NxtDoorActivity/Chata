@@ -643,5 +643,39 @@
         "type": "int"
       }
     }
-  }
+  },
+  "dictate": "Dictate",
+  "encounterTabNote": "Note",
+  "noteIntro": "Write your SOAP note. Filling from your examination adds only what you asked and assessed; you can edit everything before submitting.",
+  "noteFill": "Fill from my examination",
+  "noteSubjective": "Subjective",
+  "noteObjective": "Objective",
+  "noteAssessment": "Assessment",
+  "notePlan": "Plan",
+  "noteImpressionLine": "Impression: {impression}",
+  "@noteImpressionLine": {
+    "placeholders": {
+      "impression": {
+        "type": "String"
+      }
+    }
+  },
+  "noteDifferentialsLine": "Differentials: {list}",
+  "@noteDifferentialsLine": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionDocumentation": "Documentation",
+  "reportNote": "Your note",
+  "reportNoteEmpty": "No note was written.",
+  "noteFromExam": "From your examination",
+  "noteAddedByYou": "Added by you",
+  "reportNoteMissing": "Not documented",
+  "reportNoteInaccurate": "Inaccurate",
+  "reportNoteUnassessed": "Documented but not assessed",
+  "reportNoteUnassessedDetail": "You did not perform this in the encounter, so it should not be in your note.",
+  "reportNoteExample": "Example note"
 }

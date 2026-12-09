@@ -1237,4 +1237,70 @@ class AppLocalizationsPt extends AppLocalizations {
   String percent(int value) {
     return '$value%';
   }
+
+  @override
+  String get dictate => 'Dictate';
+
+  @override
+  String get encounterTabNote => 'Note';
+
+  @override
+  String get noteIntro =>
+      'Write your SOAP note. Filling from your examination adds only what you asked and assessed; you can edit everything before submitting.';
+
+  @override
+  String get noteFill => 'Fill from my examination';
+
+  @override
+  String get noteSubjective => 'Subjective';
+
+  @override
+  String get noteObjective => 'Objective';
+
+  @override
+  String get noteAssessment => 'Assessment';
+
+  @override
+  String get notePlan => 'Plan';
+
+  @override
+  String noteImpressionLine(String impression) {
+    return 'Impression: $impression';
+  }
+
+  @override
+  String noteDifferentialsLine(String list) {
+    return 'Differentials: $list';
+  }
+
+  @override
+  String get sectionDocumentation => 'Documentation';
+
+  @override
+  String get reportNote => 'Your note';
+
+  @override
+  String get reportNoteEmpty => 'No note was written.';
+
+  @override
+  String get noteFromExam => 'From your examination';
+
+  @override
+  String get noteAddedByYou => 'Added by you';
+
+  @override
+  String get reportNoteMissing => 'Not documented';
+
+  @override
+  String get reportNoteInaccurate => 'Inaccurate';
+
+  @override
+  String get reportNoteUnassessed => 'Documented but not assessed';
+
+  @override
+  String get reportNoteUnassessedDetail =>
+      'You did not perform this in the encounter, so it should not be in your note.';
+
+  @override
+  String get reportNoteExample => 'Example note';
 }

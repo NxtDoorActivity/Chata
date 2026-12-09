@@ -48,9 +48,10 @@ The hidden facts of a case, read only by the encounter engine (CLINICAL_SIMULATO
 - `exam[] {id, category (observation|palpation|rom|strength|specialTest|neuro), label, aliases[], result, abnormal, palpation (pointTender|diffuseTender|alteredSensation|normal; palpation items only), patientResponse, relevance, feedback}`.
 - `reasoning {impressions[] {id, display, accepted[], credit (0–1), feedback}, ignoreWords[], differentials[] {id, display, accepted[], plausible, feedback}, keyEvidence[] (history and exam ids)}`.
 - `management[] {id, label, kind (appropriate|acceptable|unnecessary|unsafe), safetyCritical, feedback}`.
-- `scoring {history, exam, reasoning, management (weights), safetyCap, differentialsExpected}`, `summary` (shown only in the report).
+- `documentation {items[] {id, section (subjective|objective|assessment|plan), display, accepted[], keywords[][], conflicts[], source}, inaccurate[] {section, forms[], feedback}, example {subjective, objective, assessment, plan}}`. `source` is the history or exam id the fact comes from (documenting it without obtaining it is flagged). Matching is per clause (D-021).
+- `scoring {history, exam, reasoning, management, documentation (weights), safetyCap, differentialsExpected}`, `summary` (shown only in the report).
 
-The simulator test checks ids are unique, key evidence exists, every guided question matches its own intent when typed, and every impression form credits its own impression.
+The simulator test checks ids are unique, key evidence exists, every guided question matches its own intent when typed, every impression form credits its own impression, documentation sources exist, and the example note documents every item with no inaccurate statement.
 
 ### `dailySchedule`
 `clinicalCaseIds[]`, `evidenceLessonIds[]`, `evidenceTopic`. The app picks by local day index.

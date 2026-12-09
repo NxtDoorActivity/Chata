@@ -78,6 +78,14 @@ Thresholds are initial values to review with real use.
 
 All weights and thresholds are initial values for clinical rubric review. The demo case is unreviewed.
 
+**D-021 SOAP documentation.** The encounter's Note tab has Subjective, Objective, Assessment and Plan fields, each typed or dictated. Dictation reuses the speech notice and recognizer from voice recall (D-015) and appends to the field, which stays editable.
+- *Filling.* "Fill from my examination" adds the finding of each question asked and each assessment performed, plus the learner's own impression, differentials and chosen plan. It adds nothing else and never repeats a line already there.
+- *Provenance.* In the report, each subjective and objective line that matches an obtained finding is marked "From your examination", and any other line "Added by you". So the note never presents unobtained findings without distinguishing them (spec §18.12).
+- *Grading.* The case's documentation rubric lists the facts a good note contains, by section. An item counts if one of its phrases appears in a single clause, or if all its keyword groups appear in one clause without a conflicting word ("Hawkins–Kennedy, Neer's and empty can tests positive" counts; "Hawkins negative, Neer positive" does not credit Hawkins). Clauses split at full stops, semicolons and line breaks, so phrases never span sentences. Documenting a finding that was never obtained, or a statement that contradicts the case, costs 0.25 each. The score is the share of items documented less those costs, and an empty note scores 0. Documentation weighs 15 alongside the other sections when a case has a rubric.
+- *Comparison.* The report lists items not documented and shows the case's example note.
+
+The matching is conservative: it can miss unusual wording, but never credits a contradiction. Rubrics and the example note need clinical review.
+
 ## Open questions
 
 | ID | Question | Recommendation |

@@ -168,6 +168,7 @@ class _Report extends StatelessWidget {
                   '${m.chosen ? l.managementChosen : l.managementNotChosen} · '
                   '${managementKindLabel(l, m.option.kind)}\n${m.option.feedback}',
             ),
+        if (r.documentation case final d?) ..._documentation(l, d),
         SectionHeader(l.reportSummary),
         Text(r.summary, style: const TextStyle(height: 1.5)),
         const SizedBox(height: 16),
@@ -193,6 +194,51 @@ class _Report extends StatelessWidget {
       ],
     );
   }
+
+  List<Widget> _documentation(AppLocalizations l, DocumentationResult d) => [
+    SectionHeader(l.reportNote),
+    if (d.isEmpty) Text(l.reportNoteEmpty),
+    for (final s in SoapSection.values)
+      if (d.note[s]!.isNotEmpty) ...[
+        Padding(
+          padding: const EdgeInsets.only(top: 8, bottom: 2),
+          child: Text(
+            soapLabel(l, s),
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+        ),
+        for (final line in d.note[s]!)
+          s == SoapSection.subjective || s == SoapSection.objective
+              ? _Line(
+                  icon: line.fromExamination
+                      ? Icons.assignment_turned_in_outlined
+                      : Icons.edit_outlined,
+                  title: line.text,
+                  detail: line.fromExamination
+                      ? l.noteFromExam
+                      : l.noteAddedByYou,
+                )
+              : _Line(icon: Icons.notes, title: line.text),
+      ],
+    ..._group(l.reportNoteUnassessed, Icons.warning_amber, [
+      for (final i in d.unassessed) (i.display, l.reportNoteUnassessedDetail),
+    ]),
+    ..._group(l.reportNoteInaccurate, Icons.cancel_outlined, [
+      for (final i in d.inaccurate) (i.forms.first, i.feedback),
+    ]),
+    ..._group(l.reportNoteMissing, Icons.add_circle_outline, [
+      for (final i in d.missing) (i.display, soapLabel(l, i.section)),
+    ]),
+    if (d.example.isNotEmpty)
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: Text(l.reportNoteExample),
+        children: [
+          for (final MapEntry(key: s, value: text) in d.example.entries)
+            _Line(icon: Icons.notes, title: soapLabel(l, s), detail: text),
+        ],
+      ),
+  ];
 
   Widget _impression(AppLocalizations l, ImpressionResult i) {
     final (IconData icon, String status) = i.credit >= 1

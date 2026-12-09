@@ -24,7 +24,7 @@ Encounter strongRun() {
   for (final x in demo.exam) {
     e = e.perform(x.id, testNow);
   }
-  return e.withDraft(
+  e = e.withDraft(
     EncounterDraft(
       impression: 'Rotator cuff tendinopathy',
       differentials: 'SLAP lesion\nrotator cuff tear',
@@ -35,7 +35,19 @@ Encounter strongRun() {
       },
     ),
   );
+  return e.withDraft(e.filledNote(generated(e)));
 }
+
+Map<SoapSection, List<String>> generated(Encounter e) => e.noteFromEncounter(
+  impressionLine: (i) => 'Impression: $i',
+  differentialsLine: (d) => 'Differentials: $d',
+);
+
+DocumentationResult doc(Encounter e) =>
+    CaseScorer.score(demo, e).documentation!;
+
+Encounter withNote(Encounter e, Map<SoapSection, String> note) =>
+    e.withDraft(e.draft.copyWith(note: note));
 
 void main() {
   group('question interpretation', () {
@@ -295,6 +307,100 @@ void main() {
     });
   });
 
+  group('SOAP documentation', () {
+    test('filling uses only findings the learner obtained', () {
+      var e = Encounter(demo).ask('Where does it hurt?', testNow);
+      var lines = generated(e);
+      expect(lines[SoapSection.subjective], [
+        'Pain over the lateral shoulder and upper arm',
+      ]);
+      expect(lines[SoapSection.objective], isEmpty);
+
+      e = e.perform('x.st_neer', testNow);
+      lines = generated(e);
+      expect(lines[SoapSection.objective], [
+        "Neer's test: Positive: pain at end of passive flexion.",
+      ]);
+      expect(lines.values.expand((l) => l).join(), isNot(contains('Hawkins')));
+    });
+
+    test('filling keeps learner text and adds nothing twice', () {
+      var e = Encounter(demo).ask('Where does it hurt?', testNow);
+      e = withNote(e, {SoapSection.subjective: 'Volleyball athlete.'});
+      e = e.withDraft(e.filledNote(generated(e)));
+      e = e.withDraft(e.filledNote(generated(e)));
+      expect(
+        e.draft.note[SoapSection.subjective],
+        'Volleyball athlete.\nPain over the lateral shoulder and upper arm',
+      );
+      final lines = doc(e).note[SoapSection.subjective]!;
+      expect(lines[0].fromExamination, isFalse);
+      expect(lines[1].fromExamination, isTrue);
+    });
+
+    test('a complete filled note documents every rubric item', () {
+      final d = doc(strongRun());
+      expect(d.missing, isEmpty);
+      expect(d.score, 1);
+      expect(
+        d.note[SoapSection.objective]!.every((l) => l.fromExamination),
+        isTrue,
+      );
+    });
+
+    test('an empty note scores zero', () {
+      expect(doc(Encounter(demo)).score, 0);
+      expect(doc(Encounter(demo)).isEmpty, isTrue);
+    });
+
+    test('findings documented without being assessed are flagged', () {
+      final d = doc(
+        withNote(Encounter(demo), {
+          SoapSection.objective: 'Hawkins positive. Painful arc.',
+        }),
+      );
+      expect(d.unassessed.map((i) => i.id), ['doc.arc', 'doc.hawkins']);
+      expect(d.documented, isEmpty);
+      expect(d.score, 0);
+    });
+
+    test('listed findings count, but not in a clause with a conflict', () {
+      var e = Encounter(demo);
+      for (final id in ['x.st_hawkins', 'x.st_neer', 'x.st_empty_can']) {
+        e = e.perform(id, testNow);
+      }
+      List<String> documented(String text) => [
+        for (final i in doc(
+          withNote(e, {SoapSection.objective: text}),
+        ).documented)
+          i.id,
+      ];
+      expect(
+        documented("Hawkins–Kennedy, Neer's and empty can tests positive."),
+        ['doc.hawkins', 'doc.neer', 'doc.empty_can'],
+      );
+      expect(documented("Hawkins negative, Neer's positive."), ['doc.neer']);
+      expect(documented('Hawkins, Neer and empty can: one negative.'), isEmpty);
+      expect(documented("Hawkins negative. Neer's positive."), ['doc.neer']);
+    });
+
+    test('statements that contradict the case are flagged', () {
+      final e = Encounter(demo).perform('x.st_drop_arm', testNow);
+      final d = doc(
+        withNote(e, {SoapSection.objective: 'Drop arm test positive.'}),
+      );
+      expect(d.inaccurate.single.feedback, contains('negative'));
+    });
+
+    test('documentation counts in the overall score', () {
+      final e = strongRun();
+      final noNote = withNote(e, const {});
+      final r = CaseScorer.score(demo, noNote);
+      expect(r.section(ReportSection.documentation), 0);
+      expect(r.overall, lessThan(1));
+    });
+  });
+
   group('demo case content', () {
     test('is unreviewed demo content tied to an existing intro', () {
       final item = pkg.items.firstWhere((i) => i.type == 'clinicalCase');
@@ -337,6 +443,20 @@ void main() {
           expect(r.impression.matched?.id, i.id, reason: form);
         }
       }
+    });
+
+    test('documentation sources exist and the example note is complete', () {
+      final ids = {
+        for (final h in demo.history) h.id,
+        for (final x in demo.exam) x.id,
+      };
+      for (final i in demo.documentation.items) {
+        if (i.source != null) expect(ids, contains(i.source), reason: i.id);
+      }
+      final example = withNote(strongRun(), demo.documentation.example);
+      final d = doc(example);
+      expect(d.missing.map((i) => i.id), isEmpty);
+      expect(d.inaccurate, isEmpty);
     });
 
     test('palpation items carry a finding; others do not', () {

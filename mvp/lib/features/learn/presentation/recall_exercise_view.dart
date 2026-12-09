@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../app/app_state.dart';
+import '../../../core/speech/dictation.dart';
 import '../../../core/speech/speech_service.dart';
 import '../../../core/theme/mvp_tokens.dart';
-import '../../../core/time/clock.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/learn_providers.dart';
 import '../application/progress_repository.dart';
@@ -62,41 +61,9 @@ class _RecallExerciseViewState extends ConsumerState<RecallExerciseView> {
     super.dispose();
   }
 
-  /// Shows the processing notice once, before the first microphone use.
-  Future<bool> _confirmNotice() async {
-    final profile = ref.read(profileProvider).value;
-    if (profile == null) return false;
-    if (profile.speechNoticeAcceptedAt != null) return true;
-    final l = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.mic_none),
-        title: Text(l.voiceNoticeTitle),
-        content: Text(l.voiceNoticeBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l.voiceNoticeDecline),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l.voiceNoticeAccept),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return false;
-    final now = ref.read(clockProvider)();
-    await ref
-        .read(profileProvider.notifier)
-        .edit((p) => p.copyWith(speechNoticeAcceptedAt: now));
-    return true;
-  }
-
   Future<void> _startVoice() async {
     if (_listening || _grade != null) return;
-    if (!await _confirmNotice() || !mounted) return;
+    if (!await confirmSpeechNotice(context, ref) || !mounted) return;
     final speech = ref.read(speechServiceProvider);
     _speech = speech;
     setState(() => _speechFailure = null);

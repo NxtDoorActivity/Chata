@@ -2225,6 +2225,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}%'**
   String percent(int value);
+
+  /// No description provided for @dictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictate;
+
+  /// No description provided for @encounterTabNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get encounterTabNote;
+
+  /// No description provided for @noteIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your SOAP note. Filling from your examination adds only what you asked and assessed; you can edit everything before submitting.'**
+  String get noteIntro;
+
+  /// No description provided for @noteFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill from my examination'**
+  String get noteFill;
+
+  /// No description provided for @noteSubjective.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjective'**
+  String get noteSubjective;
+
+  /// No description provided for @noteObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'Objective'**
+  String get noteObjective;
+
+  /// No description provided for @noteAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment'**
+  String get noteAssessment;
+
+  /// No description provided for @notePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get notePlan;
+
+  /// No description provided for @noteImpressionLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Impression: {impression}'**
+  String noteImpressionLine(String impression);
+
+  /// No description provided for @noteDifferentialsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Differentials: {list}'**
+  String noteDifferentialsLine(String list);
+
+  /// No description provided for @sectionDocumentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation'**
+  String get sectionDocumentation;
+
+  /// No description provided for @reportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your note'**
+  String get reportNote;
+
+  /// No description provided for @reportNoteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No note was written.'**
+  String get reportNoteEmpty;
+
+  /// No description provided for @noteFromExam.
+  ///
+  /// In en, this message translates to:
+  /// **'From your examination'**
+  String get noteFromExam;
+
+  /// No description provided for @noteAddedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get noteAddedByYou;
+
+  /// No description provided for @reportNoteMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not documented'**
+  String get reportNoteMissing;
+
+  /// No description provided for @reportNoteInaccurate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inaccurate'**
+  String get reportNoteInaccurate;
+
+  /// No description provided for @reportNoteUnassessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Documented but not assessed'**
+  String get reportNoteUnassessed;
+
+  /// No description provided for @reportNoteUnassessedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not perform this in the encounter, so it should not be in your note.'**
+  String get reportNoteUnassessedDetail;
+
+  /// No description provided for @reportNoteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example note'**
+  String get reportNoteExample;
 }
 
 class _AppLocalizationsDelegate

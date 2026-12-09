@@ -51,6 +51,19 @@ abstract final class IntentMatcher {
     };
   }
 
+  /// Whether every keyword group has a word in [text] (normalized).
+  static bool mentionsAll(String text, List<List<String>> groups) {
+    final t = RecallGrader.normalize(text);
+    final tokens = t.split(' ');
+    return groups.every((g) => g.any((k) => _has(t, tokens, k)));
+  }
+
+  static bool mentionsAny(String text, List<String> keywords) {
+    final t = RecallGrader.normalize(text);
+    final tokens = t.split(' ');
+    return keywords.any((k) => _has(t, tokens, k));
+  }
+
   static bool _has(String text, List<String> tokens, String keyword) {
     final prefix = keyword.endsWith('*');
     final k = RecallGrader.normalize(

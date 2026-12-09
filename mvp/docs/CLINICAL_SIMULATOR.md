@@ -1,8 +1,8 @@
 # Clinical Simulator — Design
 
-Status: **in progress** (milestone 4). Implemented (D-020): the `clinicalCase` facts item, kept apart from the intro; the deterministic encounter engine (`lib/features/simulator/domain/`); History, Examination, Assessment and Plan tabs; rubric scoring with safety caps; the report with timeline; saved, resumable sessions (`user_case_session`); one unreviewed demo case.
+Status: **in progress** (milestone 4). Implemented (D-020): the `clinicalCase` facts item, kept apart from the intro; the deterministic encounter engine (`lib/features/simulator/domain/`); History, Examination, Assessment, Plan and Note (SOAP, D-021) tabs; rubric scoring with safety caps; the report with timeline; saved, resumable sessions (`user_case_session`); one unreviewed demo case.
 
-Not yet built: SOAP documentation, difficulty modes (suggested questions are always available and the exam list is always visible), voice questions, the interactive body model for observation and palpation (waits for artwork, D-016), animations, emergency scenarios, scenario selection, case results feeding XP and mastery, references in the report, and an optional LLM interpreter.
+Not yet built: difficulty modes (suggested questions are always available and the exam list is always visible), voice questions, the interactive body model for observation and palpation (waits for artwork, D-016), animations, emergency scenarios, scenario selection, case results feeding XP and mastery, references in the report, and an optional LLM interpreter.
 
 ## Principles
 
@@ -55,6 +55,8 @@ Implemented rules are in DECISIONS D-020.
 Rubric-driven, per section, reviewed by clinicians. Assessing a normal structure is not penalized; relevance is scored. Missing a safety-critical action or performing a contraindicated test is flagged prominently regardless of other scores. Reports state that scores do not establish clinical competency.
 
 ## SOAP
+
+Implemented as described in DECISIONS D-021.
 
 Prefilled only with findings the learner obtained, each tagged with its source event; anything else the learner adds is shown as "learner-entered". Comparison with the approved example highlights omissions.
 

@@ -81,6 +81,13 @@ void main() {
       tester,
       'Return to full hitting today and play through the pain',
     );
+    await tapText(tester, 'Note');
+    await tapText(tester, 'Fill from my examination');
+    expect(
+      find.textContaining('Hawkins–Kennedy test: Positive'),
+      findsOneWidget,
+    );
+    expect(find.textContaining("Neer's test"), findsNothing);
     await reveal(tester, 'Finish and see report');
     await tapText(tester, 'Finish and see report');
     await tapText(tester, 'Submit');
@@ -90,11 +97,41 @@ void main() {
     expect(find.textContaining('Unsafe action chosen'), findsOneWidget);
     expect(find.textContaining('capped at 50%'), findsOneWidget);
     await reveal(tester, 'subacromial impingement · Accepted');
+    await reveal(tester, 'Your note');
+    await reveal(tester, 'From your examination');
+    await reveal(tester, 'Not documented');
 
     final done = (await h.cases.completed(_case)).single;
     expect(done.safetyFlagged, isTrue);
     expect(done.score, lessThanOrEqualTo(0.5));
     expect(await h.cases.active(_case), isNull);
+  });
+
+  testWidgets('a note section can be dictated after the notice', (
+    tester,
+  ) async {
+    final h = await openEncounter(tester);
+    h.speech.script = ['athlete reports', 'athlete reports shoulder pain'];
+    await tapText(tester, 'Note');
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Subjective'),
+      'Volleyball athlete.',
+    );
+    await tapText(tester, 'Dictate');
+    await tapText(tester, 'Continue');
+
+    final field = tester.widget<TextField>(
+      find.widgetWithText(TextField, 'Subjective'),
+    );
+    expect(
+      field.controller!.text,
+      'Volleyball athlete.\nathlete reports shoulder pain',
+    );
+    final saved = (await h.cases.active(_case))!;
+    expect(
+      (saved.state['draft'] as Map)['note']['subjective'],
+      'Volleyball athlete.\nathlete reports shoulder pain',
+    );
   });
 
   testWidgets('an unfinished evaluation can be resumed', (tester) async {

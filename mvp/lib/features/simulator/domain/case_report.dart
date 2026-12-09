@@ -1,8 +1,9 @@
 import '../../learn/domain/recall_grading.dart';
 import 'clinical_case.dart';
 import 'encounter.dart';
+import 'intent_matcher.dart';
 
-enum ReportSection { history, exam, reasoning, management }
+enum ReportSection { history, exam, reasoning, management, documentation }
 
 enum SafetyIssueKind {
   unsafeAction,
@@ -73,6 +74,40 @@ class DifferentialResult {
   final double score;
 }
 
+class NoteLine {
+  const NoteLine(this.text, {required this.fromExamination});
+
+  final String text;
+
+  /// Matches a finding the learner obtained, as generated; otherwise the
+  /// learner wrote or changed it.
+  final bool fromExamination;
+}
+
+class DocumentationResult {
+  const DocumentationResult({
+    required this.note,
+    required this.documented,
+    required this.missing,
+    required this.inaccurate,
+    required this.unassessed,
+    required this.example,
+    required this.score,
+  });
+
+  final Map<SoapSection, List<NoteLine>> note;
+  final List<DocumentationItem> documented;
+  final List<DocumentationItem> missing;
+  final List<InaccurateStatement> inaccurate;
+
+  /// Findings written in the note that the learner never obtained.
+  final List<DocumentationItem> unassessed;
+  final Map<SoapSection, String> example;
+  final double score;
+
+  bool get isEmpty => note.values.every((l) => l.isEmpty);
+}
+
 class ManagementLine {
   const ManagementLine(this.option, this.chosen);
 
@@ -97,6 +132,7 @@ class CaseReport {
     required this.management,
     required this.summary,
     required this.safetyCap,
+    this.documentation,
   });
 
   /// 0–1, after any safety cap.
@@ -119,6 +155,9 @@ class CaseReport {
 
   /// The most the overall score can be when a safety issue caps it.
   final double safetyCap;
+
+  /// Null when the case has no documentation rubric.
+  final DocumentationResult? documentation;
 
   bool get capped => safety.any((s) => s.capsScore);
 
@@ -218,12 +257,22 @@ abstract final class CaseScorer {
           SafetyIssue(SafetyIssueKind.missedRedFlag, h.prompt, h.finding),
     ];
 
+    final documentation = c.documentation.isEmpty
+        ? null
+        : _documentation(c, e, discovered);
+
     final s = c.scoring;
     final sections = [
       SectionScore(ReportSection.history, history, s.history),
       SectionScore(ReportSection.exam, exam, s.exam),
       SectionScore(ReportSection.reasoning, reasoning, s.reasoning),
       SectionScore(ReportSection.management, management, s.management),
+      if (documentation != null)
+        SectionScore(
+          ReportSection.documentation,
+          documentation.score,
+          s.documentation,
+        ),
     ];
     final weights = sections.fold(0.0, (a, x) => a + x.weight);
     var overall =
@@ -263,6 +312,95 @@ abstract final class CaseScorer {
       ],
       summary: c.summary,
       safetyCap: s.safetyCap,
+      documentation: documentation,
+    );
+  }
+
+  /// Note text split into clauses, so a phrase never spans two sentences.
+  static List<String> _clauses(String text) => [
+    for (final c in text.split(RegExp(r'[.;\n]')))
+      if (c.trim().isNotEmpty) c,
+  ];
+
+  static bool _says(String text, List<String> forms) => _clauses(text).any(
+    (clause) =>
+        RecallGrader.grade(
+          AnswerRubric(
+            id: 'note',
+            components: [
+              AnswerComponent(id: 'f', display: forms.first, accepted: forms),
+            ],
+          ),
+          clause,
+        ).score ==
+        1,
+  );
+
+  static bool _documents(String text, DocumentationItem item) {
+    if (_says(text, item.accepted)) return true;
+    if (item.keywords.isEmpty) return false;
+    return _clauses(text).any(
+      (clause) =>
+          IntentMatcher.mentionsAll(clause, item.keywords) &&
+          !IntentMatcher.mentionsAny(clause, item.conflicts),
+    );
+  }
+
+  /// Documentation: the share of rubric items documented, less 0.25 for
+  /// each inaccurate statement and each finding documented without having
+  /// been obtained (spec §18.12).
+  static DocumentationResult _documentation(
+    ClinicalCase c,
+    Encounter e,
+    Set<String> discovered,
+  ) {
+    final note = e.draft.note;
+    final rubric = c.documentation;
+    final obtained = e.obtainedLines;
+    final documented = <DocumentationItem>[];
+    final missing = <DocumentationItem>[];
+    final unassessed = <DocumentationItem>[];
+    for (final item in rubric.items) {
+      final said = _documents(note[item.section] ?? '', item);
+      if (!said) {
+        missing.add(item);
+      } else if (item.source != null && !discovered.contains(item.source)) {
+        unassessed.add(item);
+      } else {
+        documented.add(item);
+      }
+    }
+    final inaccurate = [
+      for (final i in rubric.inaccurate)
+        if (_says(note[i.section] ?? '', i.forms)) i,
+    ];
+    final lines = {
+      for (final s in SoapSection.values)
+        s: [
+          for (final l in (note[s] ?? '').split('\n'))
+            if (l.trim().isNotEmpty)
+              NoteLine(
+                l.trim(),
+                fromExamination:
+                    (s == SoapSection.subjective ||
+                        s == SoapSection.objective) &&
+                    obtained.contains(l.trim()),
+              ),
+        ],
+    };
+    final empty = lines.values.every((l) => l.isEmpty);
+    return DocumentationResult(
+      note: lines,
+      documented: documented,
+      missing: missing,
+      inaccurate: inaccurate,
+      unassessed: unassessed,
+      example: rubric.example,
+      score: empty || rubric.items.isEmpty
+          ? 0
+          : (documented.length / rubric.items.length -
+                    0.25 * (inaccurate.length + unassessed.length))
+                .clamp(0.0, 1.0),
     );
   }
 

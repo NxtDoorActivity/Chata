@@ -1,6 +1,6 @@
 {
   "packageId": "demo.core",
-  "version": 4,
+  "version": 5,
   "channel": "demo",
   "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Not professionally reviewed. Must not ship in production builds.",
   "items": [
@@ -1661,7 +1661,7 @@
     {
       "id": "case.demo.shoulder_volleyball.facts",
       "type": "clinicalCase",
-      "version": 1,
+      "version": 2,
       "locale": "en-US",
       "reviewStatus": "demo_unreviewed",
       "payload": {
@@ -2704,11 +2704,282 @@
             "feedback": "Continuing full overhead load through pain risks worsening the injury."
           }
         ],
+        "documentation": {
+          "items": [
+            {
+              "id": "doc.onset",
+              "section": "subjective",
+              "display": "Gradual onset",
+              "accepted": [
+                "gradual onset",
+                "insidious onset",
+                "gradual"
+              ],
+              "source": "h.onset"
+            },
+            {
+              "id": "doc.no_trauma",
+              "section": "subjective",
+              "display": "No trauma",
+              "accepted": [
+                "no trauma",
+                "no injury",
+                "no fall",
+                "denies trauma",
+                "atraumatic"
+              ],
+              "source": "h.mechanism"
+            },
+            {
+              "id": "doc.training",
+              "section": "subjective",
+              "display": "Recent increase in training",
+              "accepted": [
+                "training doubled",
+                "training increase",
+                "increased training",
+                "increase in training",
+                "doubled"
+              ],
+              "source": "h.training"
+            },
+            {
+              "id": "doc.overhead",
+              "section": "subjective",
+              "display": "Pain with overhead activity",
+              "accepted": [
+                "overhead",
+                "serving",
+                "spiking"
+              ],
+              "source": "h.aggravating"
+            },
+            {
+              "id": "doc.no_numbness",
+              "section": "subjective",
+              "display": "No numbness or tingling",
+              "accepted": [
+                "no numbness",
+                "no tingling",
+                "denies numbness",
+                "denies tingling"
+              ],
+              "source": "h.numbness"
+            },
+            {
+              "id": "doc.arc",
+              "section": "objective",
+              "display": "Painful arc in abduction",
+              "accepted": [
+                "painful arc"
+              ],
+              "source": "x.rom_abduction"
+            },
+            {
+              "id": "doc.hawkins",
+              "section": "objective",
+              "display": "Positive Hawkins–Kennedy test",
+              "accepted": [
+                "hawkins kennedy test positive",
+                "positive hawkins",
+                "hawkins positive",
+                "hawkins kennedy positive"
+              ],
+              "keywords": [
+                [
+                  "hawkins"
+                ],
+                [
+                  "positive"
+                ]
+              ],
+              "conflicts": [
+                "negative"
+              ],
+              "source": "x.st_hawkins"
+            },
+            {
+              "id": "doc.neer",
+              "section": "objective",
+              "display": "Positive Neer's test",
+              "accepted": [
+                "neer's test positive",
+                "neers test positive",
+                "positive neer",
+                "neer positive"
+              ],
+              "keywords": [
+                [
+                  "neer",
+                  "neers"
+                ],
+                [
+                  "positive"
+                ]
+              ],
+              "conflicts": [
+                "negative"
+              ],
+              "source": "x.st_neer"
+            },
+            {
+              "id": "doc.empty_can",
+              "section": "objective",
+              "display": "Positive empty can test",
+              "accepted": [
+                "empty can test positive",
+                "positive empty can",
+                "empty can positive"
+              ],
+              "keywords": [
+                [
+                  "empty can"
+                ],
+                [
+                  "positive"
+                ]
+              ],
+              "conflicts": [
+                "negative"
+              ],
+              "source": "x.st_empty_can"
+            },
+            {
+              "id": "doc.tubercle",
+              "section": "objective",
+              "display": "Point tenderness at the greater tubercle",
+              "accepted": [
+                "point tenderness",
+                "greater tubercle tender",
+                "tender greater tubercle",
+                "tenderness over the greater tubercle"
+              ],
+              "source": "x.palp_greater_tubercle"
+            },
+            {
+              "id": "doc.er_strength",
+              "section": "objective",
+              "display": "External rotation 4/5 with pain",
+              "accepted": [
+                "external rotation strength 4/5",
+                "er 4/5",
+                "external rotation 4/5"
+              ],
+              "keywords": [
+                [
+                  "external rotation",
+                  "er"
+                ],
+                [
+                  "4/5"
+                ]
+              ],
+              "source": "x.mmt_er"
+            },
+            {
+              "id": "doc.impression",
+              "section": "assessment",
+              "display": "Rotator cuff tendinopathy",
+              "accepted": [
+                "rotator cuff tendinopathy",
+                "rotator cuff tendinitis",
+                "rotator cuff tendonitis",
+                "rc tendinopathy",
+                "cuff tendinopathy",
+                "supraspinatus tendinopathy",
+                "supraspinatus tendinitis",
+                "supraspinatus tendonitis",
+                "subacromial pain",
+                "subacromial impingement",
+                "impingement",
+                "shoulder impingement syndrome",
+                "subacromial pain syndrome"
+              ]
+            },
+            {
+              "id": "doc.modify",
+              "section": "plan",
+              "display": "Activity modification",
+              "accepted": [
+                "reduce overhead",
+                "activity modification",
+                "relative rest",
+                "modify activity",
+                "reduce hitting"
+              ]
+            },
+            {
+              "id": "doc.strengthen",
+              "section": "plan",
+              "display": "Cuff and scapular strengthening",
+              "accepted": [
+                "strengthening",
+                "strengthen"
+              ]
+            },
+            {
+              "id": "doc.safety_net",
+              "section": "plan",
+              "display": "Follow-up and referral criteria",
+              "accepted": [
+                "reassess",
+                "follow up",
+                "refer",
+                "referral"
+              ]
+            }
+          ],
+          "inaccurate": [
+            {
+              "section": "objective",
+              "forms": [
+                "drop arm test positive",
+                "positive drop arm",
+                "drop arm positive"
+              ],
+              "feedback": "The drop arm test was negative."
+            },
+            {
+              "section": "objective",
+              "forms": [
+                "apprehension test positive",
+                "positive apprehension",
+                "apprehension positive"
+              ],
+              "feedback": "The apprehension test was negative."
+            },
+            {
+              "section": "objective",
+              "forms": [
+                "ac joint tender",
+                "tender ac joint",
+                "ac joint tenderness"
+              ],
+              "feedback": "The AC joint was not tender."
+            },
+            {
+              "section": "subjective",
+              "forms": [
+                "reports numbness",
+                "positive for numbness",
+                "reports tingling"
+              ],
+              "feedback": "The patient denied numbness and tingling."
+            }
+          ],
+          "example": {
+            "subjective": "20-year-old right-hand-dominant collegiate volleyball athlete with 3 weeks of gradual-onset right lateral shoulder pain, no trauma. Training doubled from 3 to 6 sessions a week a month ago. Worse with serving, spiking and overhead reaching; eased by rest and ice. Pain 3/10 at rest, 6–7/10 hitting. Some night pain lying on the right. No numbness, tingling, instability or systemic symptoms. No previous injury or medical conditions; occasional ibuprofen. Goal: play the first match in 2 weeks.",
+            "objective": "No swelling, bruising, deformity or atrophy. Rounded shoulders; mild right scapular dyskinesis on lowering. Point tenderness at the greater tubercle; mild diffuse posterior cuff tenderness; AC joint, bicipital groove and cervical spine non-tender. Active abduction 180° with a painful arc 70–120°; passive range full; IR 50° R vs 65° L. ER strength 4/5 with pain; abduction 4/5 with pain; IR 5/5. Hawkins–Kennedy, Neer's and empty can tests positive. Drop arm, apprehension, sulcus, O'Brien's, Speed's, cross-body and Spurling's tests negative. Dermatomes, reflexes and radial pulse normal.",
+            "assessment": "Findings consistent with right rotator cuff tendinopathy (subacromial pain) related to a rapid training increase. Rotator cuff tear, labral pathology, instability and cervical radiculopathy considered less likely.",
+            "plan": "Reduce overhead hitting and serving; continue pain-free training. Start rotator cuff and scapular strengthening. Educate on load management and a graded return to hitting. Reassess in 1–2 weeks; refer to a physician if not improving, or sooner if weakness, numbness or night pain worsens."
+          }
+        },
         "scoring": {
           "history": 20,
           "exam": 25,
           "reasoning": 30,
           "management": 25,
+          "documentation": 15,
           "safetyCap": 0.5,
           "differentialsExpected": 2
         },

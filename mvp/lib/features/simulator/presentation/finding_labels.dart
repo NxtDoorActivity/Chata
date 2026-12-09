@@ -35,6 +35,7 @@ String sectionLabel(AppLocalizations l, ReportSection s) => switch (s) {
   ReportSection.exam => l.sectionExam,
   ReportSection.reasoning => l.sectionReasoning,
   ReportSection.management => l.sectionManagement,
+  ReportSection.documentation => l.sectionDocumentation,
 };
 
 String safetyLabel(AppLocalizations l, SafetyIssueKind k) => switch (k) {
@@ -49,4 +50,11 @@ String managementKindLabel(AppLocalizations l, ManagementKind k) => switch (k) {
   ManagementKind.acceptable => l.managementAcceptable,
   ManagementKind.unnecessary => l.managementUnnecessary,
   ManagementKind.unsafe => l.managementUnsafe,
+};
+
+String soapLabel(AppLocalizations l, SoapSection s) => switch (s) {
+  SoapSection.subjective => l.noteSubjective,
+  SoapSection.objective => l.noteObjective,
+  SoapSection.assessment => l.noteAssessment,
+  SoapSection.plan => l.notePlan,
 };

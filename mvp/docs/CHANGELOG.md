@@ -3,6 +3,8 @@
 ## Unreleased
 
 Added
+- SOAP documentation in the clinical simulator: a Note tab with typed or dictated sections, filling from findings actually obtained, and report feedback that marks where each line came from, lists missing, inaccurate and unassessed items, and shows an example note.
+- Demo case documentation rubric and example note (unreviewed). Case facts version 2; demo package version 5.
 - Clinical simulator, first slice: Begin or resume a case from its introduction; ask the patient questions in your own words or choose suggested ones; perform observation, palpation, range of motion, strength, special and neurological assessments from a searchable list; enter an impression, differentials and supporting findings; choose a plan; get a scored report with safety issues, missed findings, feedback, a teaching summary and the examination timeline.
 - Demo case facts (unreviewed) for the volleyball shoulder case. Demo package version 4.
 - Schema version 6: `user_case_session`.
@@ -23,10 +25,13 @@ Added
 - Source Serif 4 (Adobe 4.5.1, SIL OFL 1.1) bundled for headings and the logo placeholder, with its licence file.
 
 Fixed
+- Note phrases are matched within one sentence, so "tests positive. Drop arm…" is not read as "positive drop arm".
 - Activity times read back from the database are local, matching the rest of the progress data.
 - Review screen header no longer overflows when the demo label is shown on narrow screens.
 
 Changed
+- The speech processing notice is shared by voice recall and note dictation.
+- The simulator's Finish button moved to the Note tab.
 - Profile separates demonstrated performance (lessons, mastery) from activity (streak, XP, achievements).
 - Lessons are listed in curriculum order (subject, unit, chapter).
 - Serif headings and the logo placeholder use Regular weight (Source Serif 4 has no Medium file in the bundled set).

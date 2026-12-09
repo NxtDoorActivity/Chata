@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
+import '../../../core/speech/dictation.dart';
 import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -27,7 +28,7 @@ class EncounterScreen extends ConsumerWidget {
     final encounter = ref.watch(encounterProvider(caseId));
 
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.encounterTitle),
@@ -46,6 +47,7 @@ class EncounterScreen extends ConsumerWidget {
               Tab(text: l.encounterTabExam),
               Tab(text: l.encounterTabAssessment),
               Tab(text: l.encounterTabPlan),
+              Tab(text: l.encounterTabNote),
             ],
           ),
         ),
@@ -59,6 +61,7 @@ class EncounterScreen extends ConsumerWidget {
                 _ExamTab(caseId: caseId, encounter: s.encounter),
                 _AssessmentTab(caseId: caseId, encounter: s.encounter),
                 _PlanTab(caseId: caseId, encounter: s.encounter),
+                _NoteTab(caseId: caseId, encounter: s.encounter),
               ],
             ),
           ),
@@ -470,32 +473,6 @@ class _PlanTab extends ConsumerWidget {
   final String caseId;
   final Encounter encounter;
 
-  Future<void> _finish(BuildContext context, WidgetRef ref) async {
-    final l = AppLocalizations.of(context);
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(l.encounterFinishTitle),
-        content: Text(l.encounterFinishBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: Text(l.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(l.encounterFinishConfirm),
-          ),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    final id = await ref.read(encounterProvider(caseId).notifier).submit();
-    if (context.mounted) {
-      context.pushReplacement(Routes.caseReport(caseId, id));
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -526,9 +503,121 @@ class _PlanTab extends ConsumerWidget {
                   ),
                 ),
           ),
+      ],
+    );
+  }
+}
+
+Future<void> _finish(BuildContext context, WidgetRef ref, String caseId) async {
+  final l = AppLocalizations.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(l.encounterFinishTitle),
+      content: Text(l.encounterFinishBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: Text(l.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(l.encounterFinishConfirm),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  final id = await ref.read(encounterProvider(caseId).notifier).submit();
+  if (context.mounted) {
+    context.pushReplacement(Routes.caseReport(caseId, id));
+  }
+}
+
+class _NoteTab extends ConsumerStatefulWidget {
+  const _NoteTab({required this.caseId, required this.encounter});
+
+  final String caseId;
+  final Encounter encounter;
+
+  @override
+  ConsumerState<_NoteTab> createState() => _NoteTabState();
+}
+
+class _NoteTabState extends ConsumerState<_NoteTab> {
+  late final _fields = {
+    for (final s in SoapSection.values)
+      s: TextEditingController(text: widget.encounter.draft.note[s] ?? ''),
+  };
+
+  @override
+  void dispose() {
+    for (final c in _fields.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  EncounterController get _controller =>
+      ref.read(encounterProvider(widget.caseId).notifier);
+
+  void _edit(SoapSection s, String text) =>
+      _controller.editDraft((d) => d.copyWith(note: {...d.note, s: text}));
+
+  void _fill() {
+    final l = AppLocalizations.of(context);
+    final e = widget.encounter;
+    final draft = e.filledNote(
+      e.noteFromEncounter(
+        impressionLine: l.noteImpressionLine,
+        differentialsLine: l.noteDifferentialsLine,
+      ),
+    );
+    for (final s in SoapSection.values) {
+      _fields[s]!.text = draft.note[s] ?? '';
+    }
+    _controller.editDraft((_) => draft);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final t = context.tokens;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      children: [
+        Text(l.noteIntro, style: TextStyle(color: t.textSecondary)),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+            onPressed: _fill,
+            icon: const Icon(Icons.playlist_add),
+            label: Text(l.noteFill),
+          ),
+        ),
+        for (final s in SoapSection.values) ...[
+          const SizedBox(height: 16),
+          TextField(
+            controller: _fields[s],
+            minLines: 3,
+            maxLines: 10,
+            decoration: InputDecoration(
+              labelText: soapLabel(l, s),
+              border: const OutlineInputBorder(),
+              alignLabelWithHint: true,
+            ),
+            onChanged: (v) => _edit(s, v),
+          ),
+          DictationButton(
+            controller: _fields[s]!,
+            onChanged: (v) => _edit(s, v),
+          ),
+        ],
         const SizedBox(height: 24),
         FilledButton(
-          onPressed: () => _finish(context, ref),
+          onPressed: () => _finish(context, ref, widget.caseId),
           child: Text(l.encounterFinish),
         ),
       ],

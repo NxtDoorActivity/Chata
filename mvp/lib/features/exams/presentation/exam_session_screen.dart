@@ -132,6 +132,10 @@ class _ExamSessionScreenState extends ConsumerState<ExamSessionScreen>
         (AsyncData(value: final s), final bank?) => _Question(
           session: s,
           question: bank[s.currentId],
+          testlet: switch (bank[s.currentId]?.testletId) {
+            final id? => ref.watch(examTestletsProvider).value?[id],
+            null => null,
+          },
           onSubmit: () => _confirmSubmit(s),
         ),
         (AsyncError(), _) => Scaffold(
@@ -226,11 +230,13 @@ class _Question extends ConsumerWidget {
     required this.session,
     required this.question,
     required this.onSubmit,
+    this.testlet,
   });
 
   final ExamSession session;
   final ExamQuestion? question;
   final VoidCallback onSubmit;
+  final ExamTestlet? testlet;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -283,6 +289,22 @@ class _Question extends ConsumerWidget {
             if (q == null)
               Text(l.errorGeneric)
             else ...[
+              if (testlet case final t?) ...[
+                _Panel(
+                  icon: Icons.assignment_ind_outlined,
+                  title: '${l.examsScenario} · ${t.title}',
+                  body: t.scenario,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l.examsScenarioPart(
+                    t.questionIds.indexOf(q.id) + 1,
+                    t.questionIds.length,
+                  ),
+                  style: TextStyle(color: context.tokens.textSecondary),
+                ),
+                const SizedBox(height: 12),
+              ],
               Text(q.stem, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 16),
               for (final (i, optionId) in s.optionOrders[id]!.indexed)
@@ -564,7 +586,12 @@ class _Panel extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: t.textSecondary),
               const SizedBox(width: 6),
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),

@@ -21,7 +21,20 @@ final blueprint = ExamBlueprint.fromContent(
 final questionPkg = loadPackage(
   'assets/content/demo/boc_demo_questions_v1.json',
 );
-final bank = [for (final i in questionPkg.items) ExamQuestion.fromContent(i)];
+final bank = [
+  for (final i in questionPkg.items)
+    if (i.type == 'examQuestion') ExamQuestion.fromContent(i),
+];
+final testlets = {
+  for (final i in questionPkg.items)
+    if (i.type == 'examTestlet') i.id: ExamTestlet.fromContent(i),
+};
+
+/// The bank without testlet questions, as most assembly tests use it.
+final standalone = [
+  for (final q in bank)
+    if (q.testletId == null) q,
+];
 final byId = {for (final q in bank) q.id: q};
 
 ExamSession newSession(
@@ -29,7 +42,12 @@ ExamSession newSession(
   String seed = 'seed',
   List<ExamQuestion>? from,
 }) {
-  final drawn = ExamAssembler.assemble(spec, blueprint, from ?? bank, seed);
+  final drawn = ExamAssembler.assemble(
+    spec,
+    blueprint,
+    from ?? standalone,
+    seed,
+  );
   return ExamSession(
     id: seed,
     blueprintId: blueprint.id,
@@ -86,12 +104,14 @@ void main() {
     };
 
     test('every question is demo content for a blueprint domain', () {
-      expect(bank, hasLength(25));
+      expect(bank, hasLength(31));
+      expect(standalone, hasLength(25));
+      expect(testlets, hasLength(2));
       for (final i in questionPkg.items) {
         expect(i.reviewStatus, ReviewStatus.demoUnreviewed, reason: i.id);
       }
       for (final d in blueprint.domains) {
-        expect(bank.where((q) => q.domainId == d.id), hasLength(5));
+        expect(standalone.where((q) => q.domainId == d.id), hasLength(5));
       }
     });
 
@@ -184,8 +204,8 @@ void main() {
 
     test('a domain short of questions gives its share to the others', () {
       final small = [
-        ...bank.where((q) => q.domainId != 'boc.d1'),
-        bank.firstWhere((q) => q.domainId == 'boc.d1'),
+        ...standalone.where((q) => q.domainId != 'boc.d1'),
+        standalone.firstWhere((q) => q.domainId == 'boc.d1'),
       ];
       final s = newSession(practice, from: small);
       expect(s.questionIds, hasLength(10));
@@ -209,6 +229,160 @@ void main() {
               byId[id]!.options.map((o) => o.id).join(),
         ),
         true,
+      );
+    });
+  });
+
+  group('testlets', () {
+    ExamSession withTestlets(ExamSpec spec, {String seed = 'seed'}) {
+      final drawn = ExamAssembler.assemble(
+        spec,
+        blueprint,
+        bank,
+        seed,
+        testlets: testlets,
+      );
+      return ExamSession(
+        id: seed,
+        blueprintId: blueprint.id,
+        spec: spec,
+        questionIds: drawn.questionIds,
+        optionOrders: drawn.optionOrders,
+        startedAt: testNow,
+        updatedAt: testNow,
+      );
+    }
+
+    /// The questions of each testlet appear together and in order.
+    void expectWhole(ExamSession s) {
+      for (final t in testlets.values) {
+        final at = s.questionIds.indexOf(t.questionIds.first);
+        if (at < 0) {
+          expect(
+            s.questionIds.toSet().intersection(t.questionIds.toSet()),
+            isEmpty,
+          );
+          continue;
+        }
+        expect(
+          s.questionIds.sublist(at, at + t.questionIds.length),
+          t.questionIds,
+        );
+      }
+    }
+
+    test('demo testlets are well formed', () {
+      for (final t in testlets.values) {
+        expect(t.isDemo, true);
+        expect(t.questionIds.length, greaterThanOrEqualTo(2));
+        expect(t.scenario, isNotEmpty);
+        expect(blueprint.domain(t.domainId), isNotNull);
+        for (final id in t.questionIds) {
+          expect(byId[id]!.testletId, t.id, reason: id);
+        }
+      }
+      for (final q in bank.where((q) => q.testletId != null)) {
+        expect(testlets[q.testletId]!.questionIds, contains(q.id));
+      }
+    });
+
+    test('a testlet-only exam asks every scenario whole and in order', () {
+      final s = withTestlets(
+        const ExamSpec(
+          kind: ExamKind.practice,
+          mode: ExamMode.exam,
+          formatId: 'testlets',
+          questionCount: 6,
+          testletsOnly: true,
+        ),
+      );
+      expect(s.questionIds, hasLength(6));
+      expect(s.questionIds.every((id) => byId[id]!.testletId != null), true);
+      expectWhole(s);
+    });
+
+    test('mixed exams keep testlets whole and never exceed the count', () {
+      for (final seed in ['a', 'b', 'c', 'd', 'e', 'f']) {
+        final s = withTestlets(practice, seed: seed);
+        expect(s.questionIds.length, lessThanOrEqualTo(10));
+        expect(s.questionIds.length, greaterThanOrEqualTo(9));
+        expect(s.questionIds.toSet(), hasLength(s.questionIds.length));
+        expectWhole(s);
+      }
+    });
+
+    test('a testlet counts in its own domain and fills the baseline share', () {
+      final s = withTestlets(baseline);
+      expectWhole(s);
+      expect(s.questionIds, hasLength(31));
+      final domainOnly = withTestlets(
+        const ExamSpec(
+          kind: ExamKind.practice,
+          mode: ExamMode.exam,
+          formatId: 'domain',
+          questionCount: 50,
+          domainIds: ['boc.d3'],
+        ),
+      );
+      expect(
+        domainOnly.questionIds,
+        containsAll(
+          testlets['examtestlet.boc.demo.heat_collapse']!.questionIds,
+        ),
+      );
+      expect(domainOnly.questionIds, isNot(contains('examq.boc.demo.029')));
+    });
+
+    test('a testlet missing a question is left out', () {
+      final partial = [
+        for (final q in bank)
+          if (q.id != 'examq.boc.demo.030') q,
+      ];
+      final s = ExamAssembler.pool(
+        const ExamSpec(
+          kind: ExamKind.practice,
+          mode: ExamMode.exam,
+          formatId: 'testlets',
+          questionCount: 6,
+          testletsOnly: true,
+        ),
+        blueprint,
+        partial,
+        testlets: testlets,
+      );
+      expect(
+        s.map((q) => q.id),
+        testlets['examtestlet.boc.demo.heat_collapse']!.questionIds,
+      );
+    });
+
+    test('results group by scenario', () {
+      var s = withTestlets(
+        const ExamSpec(
+          kind: ExamKind.practice,
+          mode: ExamMode.exam,
+          formatId: 'testlets',
+          questionCount: 6,
+          testletsOnly: true,
+        ),
+      );
+      s = answerAll(
+        s,
+        (q) => q.testletId == 'examtestlet.boc.demo.heat_collapse',
+      );
+      final r = ExamScorer.score(s, blueprint, byId);
+      final heat = r.byTestlet.firstWhere(
+        (g) => g.id == 'examtestlet.boc.demo.heat_collapse',
+      );
+      final ankle = r.byTestlet.firstWhere(
+        (g) => g.id == 'examtestlet.boc.demo.ankle_inversion',
+      );
+      expect((heat.correct, heat.total), (3, 3));
+      expect((ankle.correct, ankle.total), (0, 3));
+      expect(
+        r.domain('boc.d2')!.total,
+        3,
+        reason: 'questions keep their domains',
       );
     });
   });

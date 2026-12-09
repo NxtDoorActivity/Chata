@@ -1785,4 +1785,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get examsMode => 'Mode';
+
+  @override
+  String get examsFormatTestlets => 'Clinical testlets';
+
+  @override
+  String get examsFormatTestletsHelp =>
+      'Scenarios with several questions each, asked together.';
+
+  @override
+  String get examsScenario => 'Clinical scenario';
+
+  @override
+  String examsScenarioPart(int number, int total) {
+    return 'Question $number of $total in this scenario';
+  }
+
+  @override
+  String get examsByTestlet => 'By clinical scenario';
+
+  @override
+  String get examsTestletRounding =>
+      'Scenarios are kept whole, so the exam can have a few questions fewer than chosen.';
 }

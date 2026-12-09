@@ -57,10 +57,13 @@ The simulator test checks ids are unique, key evidence exists, every guided ques
 `clinicalCaseIds[]`, `evidenceLessonIds[]`, `evidenceTopic`. The app picks by local day index.
 
 ### `examBlueprint`
-`profession`, `name`, `shortName`, `verification` (`pending_official_verification|verified`), `domains[] {id, number, title, weight}`, `baseline {questionCount, perDomain, hints, immediateFeedback}`, `formats[] {id, questionCount, singleDomain, timeLimitMinutes, custom}`, `practiceSecondsPerQuestion` (draft timing for timed practice), `tagLabels {region: {id: label}, skill: {id: label}}`.
+`profession`, `name`, `shortName`, `verification` (`pending_official_verification|verified`), `domains[] {id, number, title, weight}`, `baseline {questionCount, perDomain, hints, immediateFeedback}`, `formats[] {id, questionCount, singleDomain, timeLimitMinutes, custom, testletsOnly}`, `practiceSecondsPerQuestion` (draft timing for timed practice), `tagLabels {region: {id: label}, skill: {id: label}}`.
 
 ### `examQuestion`
-`blueprintId`, `domainId`, `subjectId`, `stem`, `options[] {id, text}` (four in the demo bank), `answer` (an option id; checked on load), `explanation`, optional `hint` (study mode only), `objectiveIds[]` (lesson learning objectives; feed mastery), optional `region` and `skill` (keys of the blueprint's `tagLabels`), `references[]` (reviewer-supplied citations only; never generated). Questions must be original; never copy protected examination items (DECISIONS D-025).
+`blueprintId`, `domainId`, `subjectId`, `stem`, `options[] {id, text}` (four in the demo bank), `answer` (an option id; checked on load), `explanation`, optional `hint` (study mode only), `objectiveIds[]` (lesson learning objectives; feed mastery), optional `region` and `skill` (keys of the blueprint's `tagLabels`), `references[]` (reviewer-supplied citations only; never generated), optional `testletId`. Questions must be original; never copy protected examination items (DECISIONS D-025).
+
+### `examTestlet`
+`blueprintId`, `domainId` (where the testlet counts during assembly), `title`, `scenario`, `questionIds[]` (asked in this order; each question's `testletId` must name the testlet). Format entries may set `testletsOnly` (DECISIONS D-026).
 
 ## Planned types
 
@@ -70,7 +73,6 @@ The simulator test checks ids are unique, key evidence exists, every guided ques
 | `anatomyAsset` | vector file, view (anterior…), layer (superficial/deep), region | 3 |
 | `anatomyStructure` | stable id (e.g. `struct.shoulder.ac_joint`), names per locale, origin, insertion, action, innervation, relations | 3 |
 | `anatomyHotspot` | structure id, asset id, polygon/path | 3 |
-| Clinical testlet | shared scenario with several `examQuestion`s | 5 |
 | `researchSummary` | see RESEARCH_SYSTEM.md | 6 |
 
 ## Editorial metadata (spec §29)

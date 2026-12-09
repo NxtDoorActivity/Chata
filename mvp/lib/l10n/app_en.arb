@@ -1035,5 +1035,21 @@
       }
     }
   },
-  "examsMode": "Mode"
+  "examsMode": "Mode",
+  "examsFormatTestlets": "Clinical testlets",
+  "examsFormatTestletsHelp": "Scenarios with several questions each, asked together.",
+  "examsScenario": "Clinical scenario",
+  "examsScenarioPart": "Question {number} of {total} in this scenario",
+  "@examsScenarioPart": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "examsByTestlet": "By clinical scenario",
+  "examsTestletRounding": "Scenarios are kept whole, so the exam can have a few questions fewer than chosen."
 }

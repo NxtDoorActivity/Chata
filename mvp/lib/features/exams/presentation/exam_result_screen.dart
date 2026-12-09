@@ -9,6 +9,7 @@ import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/exam_providers.dart';
 import '../domain/exam_blueprint.dart';
+import '../domain/exam_question.dart';
 import '../domain/exam_result.dart';
 import 'exam_labels.dart';
 import 'exam_widgets.dart';
@@ -36,6 +37,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
     final blueprints = ref.watch(allExamBlueprintsProvider).value;
     final submitted = ref.watch(submittedExamsProvider).value;
     final labels = ref.watch(examLabelsProvider).value;
+    final testlets = ref.watch(examTestletsProvider).value ?? const {};
     final session = submitted
         ?.where((s) => s.id == widget.sessionId)
         .firstOrNull;
@@ -62,7 +64,14 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
       body: ContentWidth(
         child: scored == null || b == null || labels == null
             ? const Center(child: CircularProgressIndicator())
-            : _body(context, b, scored, originalBaseline(history!), labels),
+            : _body(
+                context,
+                b,
+                scored,
+                originalBaseline(history!),
+                labels,
+                testlets,
+              ),
       ),
     );
   }
@@ -73,6 +82,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
     ScoredExam e,
     ScoredExam? original,
     ExamLabels labels,
+    Map<String, ExamTestlet> testlets,
   ) {
     final l = AppLocalizations.of(context);
     final t = context.tokens;
@@ -152,6 +162,11 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
           ),
           (l.examsBySkill, r.bySkill, (String id) => tagLabel(b, 'skill', id)),
           (l.examsByObjective, r.byObjective, labels.objective),
+          (
+            l.examsByTestlet,
+            r.byTestlet,
+            (String id) => testlets[id]?.title ?? id,
+          ),
         ])
           if (groups.isNotEmpty)
             ExpansionTile(
@@ -179,7 +194,8 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
           ],
         ),
         const SizedBox(height: 8),
-        for (final (i, o) in outcomes) _OutcomeCard(i + 1, o),
+        for (final (i, o) in outcomes)
+          _OutcomeCard(i + 1, o, testlets[o.question.testletId]),
         const SizedBox(height: 24),
         FilledButton(
           onPressed: () => context.go(Routes.exams),
@@ -244,10 +260,11 @@ class _StudyStepCard extends StatelessWidget {
 }
 
 class _OutcomeCard extends StatelessWidget {
-  const _OutcomeCard(this.number, this.o);
+  const _OutcomeCard(this.number, this.o, this.testlet);
 
   final int number;
   final QuestionOutcome o;
+  final ExamTestlet? testlet;
 
   @override
   Widget build(BuildContext context) {
@@ -283,6 +300,13 @@ class _OutcomeCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
+            if (testlet case final t?) ...[
+              Text(
+                '${l.examsScenario} · ${t.title}',
+                style: const TextStyle(fontStyle: FontStyle.italic),
+              ),
+              const SizedBox(height: 4),
+            ],
             Text(q.stem),
             const SizedBox(height: 8),
             if (o.answered)

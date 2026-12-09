@@ -55,6 +55,7 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
       questionCount: count,
       domainIds: f.singleDomain || f.custom ? _domains.toList() : const [],
       timeLimitSeconds: _timed ? _limit(b, f, count) : null,
+      testletsOnly: f.testletsOnly,
     );
   }
 
@@ -63,7 +64,8 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
     final l = AppLocalizations.of(context);
     final b = ref.watch(examBlueprintProvider).value;
     final bank = ref.watch(examBankProvider).value;
-    if (b == null || bank == null) {
+    final testlets = ref.watch(examTestletsProvider).value;
+    if (b == null || bank == null || testlets == null) {
       return Scaffold(
         appBar: AppBar(),
         body: const Center(child: CircularProgressIndicator()),
@@ -80,7 +82,14 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
     }
     final needsDomain = f.singleDomain && _domains.isEmpty;
     final spec = _spec(b, f);
-    final available = ExamAssembler.pool(spec, b, bank.values.toList()).length;
+    final pool = ExamAssembler.pool(
+      spec,
+      b,
+      bank.values.toList(),
+      testlets: testlets,
+    );
+    final available = pool.length;
+    final hasTestlets = pool.any((q) => q.testletId != null);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.examsNewExam)),
@@ -101,7 +110,12 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
                       title: Text(formatLabel(l, x)),
                       subtitle: x.custom
                           ? null
-                          : Text(l.examsFormatQuestions(x.questionCount)),
+                          : Text(
+                              x.testletsOnly
+                                  ? '${l.examsFormatQuestions(x.questionCount)} · '
+                                        '${l.examsFormatTestletsHelp}'
+                                  : l.examsFormatQuestions(x.questionCount),
+                            ),
                     ),
                 ],
               ),
@@ -194,18 +208,9 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
             if (!needsDomain && available == 0)
               Text(l.examsNoQuestions)
             else if (!needsDomain && available < spec.questionCount)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.info_outline, size: 20, color: t.textSecondary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l.examsShortfall(available, spec.questionCount),
-                    ),
-                  ),
-                ],
-              ),
+              _Note(l.examsShortfall(available, spec.questionCount))
+            else if (!needsDomain && hasTestlets)
+              _Note(l.examsTestletRounding),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: needsDomain || available == 0
@@ -218,4 +223,20 @@ class _ExamSetupScreenState extends ConsumerState<ExamSetupScreen> {
       ),
     );
   }
+}
+
+class _Note extends StatelessWidget {
+  const _Note(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(Icons.info_outline, size: 20, color: context.tokens.textSecondary),
+      const SizedBox(width: 8),
+      Expanded(child: Text(text)),
+    ],
+  );
 }

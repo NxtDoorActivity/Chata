@@ -1,13 +1,13 @@
 {
   "packageId": "config.exam_blueprints",
-  "version": 2,
+  "version": 3,
   "channel": "config",
   "notice": "Domain names follow the product specification. Official terminology, weights, timing and item counts must be verified against the current BOC Practice Analysis and FSBPT NPTE content outline before production (status: draft).",
   "items": [
     {
       "id": "blueprint.boc",
       "type": "examBlueprint",
-      "version": 2,
+      "version": 3,
       "locale": "en-US",
       "reviewStatus": "draft",
       "payload": {
@@ -75,6 +75,11 @@
             "id": "full",
             "questionCount": 175,
             "timeLimitMinutes": null
+          },
+          {
+            "id": "testlets",
+            "questionCount": 6,
+            "testletsOnly": true
           },
           {
             "id": "custom",

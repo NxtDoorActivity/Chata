@@ -54,6 +54,7 @@ String formatLabel(AppLocalizations l, ExamFormat f) => switch (f.id) {
   'domain' => l.examsFormatDomain,
   'mixed' => l.examsFormatMixed,
   'full' => l.examsFormatFull,
+  'testlets' => l.examsFormatTestlets,
   _ => l.examsFormatCustom,
 };
 

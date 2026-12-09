@@ -174,6 +174,23 @@ final examBankProvider = FutureProvider<Map<String, ExamQuestion>>((ref) async {
   };
 });
 
+/// Every installed clinical testlet, by id.
+final examTestletsProvider = FutureProvider<Map<String, ExamTestlet>>((
+  ref,
+) async {
+  await ref.watch(bootstrapProvider.future);
+  return {
+    for (final i
+        in await ref
+            .watch(contentRepositoryProvider)
+            .itemsOfType(
+              'examTestlet',
+              locale: ref.watch(contentLocaleProvider),
+            ))
+      i.id: ExamTestlet.fromContent(i),
+  };
+});
+
 final activeExamProvider = FutureProvider.family<ExamSession?, String>((
   ref,
   blueprintId,
@@ -277,7 +294,13 @@ class ExamLauncher {
     final bank = (await _ref.read(examBankProvider.future)).values.toList();
     final now = _ref.read(clockProvider)();
     final id = '${blueprint.id}@${now.microsecondsSinceEpoch}';
-    final drawn = ExamAssembler.assemble(spec, blueprint, bank, id);
+    final drawn = ExamAssembler.assemble(
+      spec,
+      blueprint,
+      bank,
+      id,
+      testlets: await _ref.read(examTestletsProvider.future),
+    );
     if (drawn.questionIds.isEmpty) return null;
     if (await repo.active(blueprint.id) case final old?) {
       await repo.discard(old.id);

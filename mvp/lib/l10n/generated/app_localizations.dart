@@ -3101,6 +3101,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mode'**
   String get examsMode;
+
+  /// No description provided for @examsFormatTestlets.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical testlets'**
+  String get examsFormatTestlets;
+
+  /// No description provided for @examsFormatTestletsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios with several questions each, asked together.'**
+  String get examsFormatTestletsHelp;
+
+  /// No description provided for @examsScenario.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical scenario'**
+  String get examsScenario;
+
+  /// No description provided for @examsScenarioPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {number} of {total} in this scenario'**
+  String examsScenarioPart(int number, int total);
+
+  /// No description provided for @examsByTestlet.
+  ///
+  /// In en, this message translates to:
+  /// **'By clinical scenario'**
+  String get examsByTestlet;
+
+  /// No description provided for @examsTestletRounding.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenarios are kept whole, so the exam can have a few questions fewer than chosen.'**
+  String get examsTestletRounding;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,6 @@
 {
   "packageId": "demo.boc_questions",
-  "version": 1,
+  "version": 2,
   "channel": "demo",
   "notice": "DEVELOPMENT DEMONSTRATION CONTENT. Original BOC-style practice questions written for development, not professionally reviewed and not taken from any official examination. Must not ship in production builds.",
   "items": [
@@ -921,6 +921,267 @@
         ],
         "references": [],
         "skill": "evidence_appraisal"
+      }
+    },
+    {
+      "id": "examq.boc.demo.026",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "emergency_medicine",
+        "stem": "Which method gives the most accurate measure of this athlete's core body temperature on the field?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Oral thermometer"
+          },
+          {
+            "id": "b",
+            "text": "Tympanic (ear) thermometer"
+          },
+          {
+            "id": "c",
+            "text": "Rectal thermometer"
+          },
+          {
+            "id": "d",
+            "text": "Temporal artery thermometer"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Rectal temperature is the field standard for suspected exertional heat stroke. Oral, ear and temporal readings can be falsely low after intense exercise in the heat.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "emergency_care",
+        "testletId": "examtestlet.boc.demo.heat_collapse"
+      }
+    },
+    {
+      "id": "examq.boc.demo.027",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "subjectId": "emergency_medicine",
+        "stem": "His rectal temperature is 41.2 °C (106.2 °F) and cold-water immersion has begun. At about what rectal temperature should active cooling generally stop, to avoid overcooling?",
+        "options": [
+          {
+            "id": "a",
+            "text": "37.0 °C (98.6 °F)"
+          },
+          {
+            "id": "b",
+            "text": "38.9 °C (102 °F)"
+          },
+          {
+            "id": "c",
+            "text": "40.0 °C (104 °F)"
+          },
+          {
+            "id": "d",
+            "text": "Cool for a fixed 5 minutes whatever the temperature"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Common guidance is to stop active cooling at about 38.9 °C (102 °F) and keep monitoring, because temperature can keep falling after removal from the water.",
+        "objectiveIds": [],
+        "references": [],
+        "hint": "Cooling continues to have an effect after the athlete leaves the tub.",
+        "skill": "emergency_care",
+        "testletId": "examtestlet.boc.demo.heat_collapse"
+      }
+    },
+    {
+      "id": "examq.boc.demo.028",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d5",
+        "subjectId": "healthcare_administration",
+        "stem": "After emergency medical services take over care, what should the athletic trainer do with the record of this event?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait to write anything until the hospital confirms the diagnosis"
+          },
+          {
+            "id": "b",
+            "text": "Promptly document the times, temperatures, treatment given and the handover"
+          },
+          {
+            "id": "c",
+            "text": "Record only that the athlete was transported"
+          },
+          {
+            "id": "d",
+            "text": "Ask the coach to complete the report"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Documentation should be completed promptly and objectively by the clinician who provided care, including times, measurements, interventions and the transfer of care.",
+        "objectiveIds": [],
+        "references": [],
+        "skill": "documentation",
+        "testletId": "examtestlet.boc.demo.heat_collapse"
+      }
+    },
+    {
+      "id": "examq.boc.demo.029",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "Which ligament is most commonly injured by this mechanism?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Calcaneofibular ligament"
+          },
+          {
+            "id": "b",
+            "text": "Anterior talofibular ligament"
+          },
+          {
+            "id": "c",
+            "text": "Deltoid ligament"
+          },
+          {
+            "id": "d",
+            "text": "Anterior inferior tibiofibular ligament"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Inversion with plantar flexion most often injures the anterior talofibular ligament first; the calcaneofibular ligament may follow with greater force.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "ankle",
+        "testletId": "examtestlet.boc.demo.ankle_inversion"
+      }
+    },
+    {
+      "id": "examq.boc.demo.030",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "subjectId": "orthopedic_evaluation",
+        "stem": "Which special test best assesses the integrity of that ligament?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Anterior drawer test"
+          },
+          {
+            "id": "b",
+            "text": "Thompson test"
+          },
+          {
+            "id": "c",
+            "text": "External rotation (Kleiger) test"
+          },
+          {
+            "id": "d",
+            "text": "Squeeze test"
+          }
+        ],
+        "answer": "a",
+        "explanation": "The ankle anterior drawer translates the talus forward to stress the anterior talofibular ligament. Thompson assesses the Achilles tendon; the external rotation and squeeze tests assess the syndesmosis.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "ankle",
+        "skill": "special_tests",
+        "testletId": "examtestlet.boc.demo.ankle_inversion"
+      }
+    },
+    {
+      "id": "examq.boc.demo.031",
+      "type": "examQuestion",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d4",
+        "subjectId": "therapeutic_rehabilitation",
+        "stem": "Radiographs are not indicated and the injury is managed as a moderate lateral ankle sprain. Which approach best fits the first days of care?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rigid immobilisation with no weight bearing for six weeks"
+          },
+          {
+            "id": "b",
+            "text": "Protection, swelling control and early protected weight bearing as tolerated"
+          },
+          {
+            "id": "c",
+            "text": "Jumping and cutting drills from the first day"
+          },
+          {
+            "id": "d",
+            "text": "No weight bearing until full, pain-free range of motion returns"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Early care protects the healing ligament and controls swelling while encouraging protected weight bearing and movement as tolerated. Prolonged immobilisation and early high-impact drills both delay recovery.",
+        "objectiveIds": [],
+        "references": [],
+        "region": "ankle",
+        "skill": "exercise_prescription",
+        "testletId": "examtestlet.boc.demo.ankle_inversion"
+      }
+    },
+    {
+      "id": "examtestlet.boc.demo.heat_collapse",
+      "type": "examTestlet",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d3",
+        "title": "Collapse at preseason practice",
+        "scenario": "During an afternoon preseason football practice on a hot, humid day, a 17-year-old linebacker becomes unsteady and confused and then collapses. He is breathing and has a pulse. The emergency action plan is activated.",
+        "questionIds": [
+          "examq.boc.demo.026",
+          "examq.boc.demo.027",
+          "examq.boc.demo.028"
+        ]
+      }
+    },
+    {
+      "id": "examtestlet.boc.demo.ankle_inversion",
+      "type": "examTestlet",
+      "version": 1,
+      "locale": "en-US",
+      "reviewStatus": "demo_unreviewed",
+      "payload": {
+        "blueprintId": "blueprint.boc",
+        "domainId": "boc.d2",
+        "title": "Inversion injury in basketball",
+        "scenario": "A 20-year-old basketball player lands on an opponent's foot and rolls her right ankle into plantar flexion and inversion. She hops off the court and has swelling and tenderness over the front of the lateral malleolus. She can take four steps with a limp, and there is no bone tenderness at the malleoli or the base of the fifth metatarsal.",
+        "questionIds": [
+          "examq.boc.demo.029",
+          "examq.boc.demo.030",
+          "examq.boc.demo.031"
+        ]
       }
     }
   ]

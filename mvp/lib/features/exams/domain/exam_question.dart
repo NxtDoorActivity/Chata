@@ -26,6 +26,7 @@ class ExamQuestion {
     this.region,
     this.skill,
     this.references = const [],
+    this.testletId,
     this.isDemo = false,
   });
 
@@ -49,6 +50,7 @@ class ExamQuestion {
       region: p['region'] as String?,
       skill: p['skill'] as String?,
       references: [...?(p['references'] as List?)?.cast<String>()],
+      testletId: p['testletId'] as String?,
       isDemo: item.isDemo,
     );
     if (q.optionById(q.answer) == null) {
@@ -73,8 +75,50 @@ class ExamQuestion {
 
   /// Citations supplied by reviewers. Never generated.
   final List<String> references;
+
+  /// The clinical testlet this question belongs to, if any.
+  final String? testletId;
   final bool isDemo;
 
   ExamOption? optionById(String id) =>
       options.where((o) => o.id == id).firstOrNull;
+}
+
+/// A clinical testlet: one scenario shared by several questions that are
+/// always asked together and in order (spec §20.2). The testlet's domain
+/// decides where it counts when an exam is assembled; each question keeps
+/// its own domain for scoring.
+class ExamTestlet {
+  const ExamTestlet({
+    required this.id,
+    required this.blueprintId,
+    required this.domainId,
+    required this.title,
+    required this.scenario,
+    required this.questionIds,
+    this.isDemo = false,
+  });
+
+  factory ExamTestlet.fromContent(ContentItem item) {
+    final p = item.payload;
+    return ExamTestlet(
+      id: item.id,
+      blueprintId: p['blueprintId'] as String,
+      domainId: p['domainId'] as String,
+      title: p['title'] as String,
+      scenario: p['scenario'] as String,
+      questionIds: (p['questionIds'] as List).cast<String>(),
+      isDemo: item.isDemo,
+    );
+  }
+
+  final String id;
+  final String blueprintId;
+  final String domainId;
+  final String title;
+  final String scenario;
+
+  /// In the order they are asked.
+  final List<String> questionIds;
+  final bool isDemo;
 }

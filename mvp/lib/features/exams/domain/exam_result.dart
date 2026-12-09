@@ -42,6 +42,7 @@ class ExamResult {
     required this.byRegion,
     required this.bySkill,
     required this.byObjective,
+    required this.byTestlet,
     required this.elapsedSeconds,
     required this.missing,
   });
@@ -57,6 +58,7 @@ class ExamResult {
   final List<GroupScore> byRegion;
   final List<GroupScore> bySkill;
   final List<GroupScore> byObjective;
+  final List<GroupScore> byTestlet;
   final int elapsedSeconds;
 
   /// Questions in the session no longer in the bank; not scored.
@@ -120,6 +122,7 @@ abstract final class ExamScorer {
       byRegion: group((q) => [?q.region]),
       bySkill: group((q) => [?q.skill]),
       byObjective: group((q) => q.objectiveIds),
+      byTestlet: group((q) => [?q.testletId]),
       elapsedSeconds: session.elapsedSeconds,
       missing: session.questionIds.length - outcomes.length,
     );

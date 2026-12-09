@@ -49,6 +49,7 @@ class ExamBlueprint {
             singleDomain: f['singleDomain'] as bool? ?? false,
             timeLimitMinutes: f['timeLimitMinutes'] as int?,
             custom: f['custom'] as bool? ?? false,
+            testletsOnly: f['testletsOnly'] as bool? ?? false,
           ),
       ],
       practiceSecondsPerQuestion: p['practiceSecondsPerQuestion'] as int?,
@@ -110,6 +111,7 @@ class ExamFormat {
     this.singleDomain = false,
     this.timeLimitMinutes,
     this.custom = false,
+    this.testletsOnly = false,
   });
 
   final String id;
@@ -119,4 +121,7 @@ class ExamFormat {
 
   /// The learner chooses the count and domains.
   final bool custom;
+
+  /// Only clinical testlets.
+  final bool testletsOnly;
 }

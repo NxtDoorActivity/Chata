@@ -49,7 +49,7 @@ void main() {
     );
     await tapText(tester, 'Begin');
 
-    expect(find.text('Question 1 of 25'), findsOneWidget);
+    expect(find.text('Question 1 of 31'), findsOneWidget);
     expect(find.text('Show hint'), findsNothing);
     await answerFirst(tester);
     expect(find.text('Check answer'), findsNothing);
@@ -61,7 +61,7 @@ void main() {
     expect(find.text('Flagged'), findsOneWidget);
 
     await tapText(tester, 'Next');
-    expect(find.text('Question 2 of 25'), findsOneWidget);
+    expect(find.text('Question 2 of 31'), findsOneWidget);
 
     await tester.tap(find.byTooltip('All questions'));
     await settle(tester);
@@ -70,8 +70,8 @@ void main() {
       findsOneWidget,
     );
     await tapText(tester, 'Review and submit');
-    expect(find.text('1 of 25 questions answered.'), findsOneWidget);
-    expect(find.textContaining('24 unanswered questions'), findsOneWidget);
+    expect(find.text('1 of 31 questions answered.'), findsOneWidget);
+    expect(find.textContaining('30 unanswered questions'), findsOneWidget);
     expect(find.text('1 question is still flagged.'), findsOneWidget);
     await tapText(tester, 'Submit');
 
@@ -138,11 +138,11 @@ void main() {
 
     await tapText(tester, '3. Critical Incident Management');
     expect(
-      find.textContaining('has 5 questions for this choice'),
+      find.textContaining('has 8 questions for this choice'),
       findsOneWidget,
     );
     await tapText(tester, 'Start');
-    expect(find.text('Question 1 of 5'), findsOneWidget);
+    expect(find.text('Question 1 of 8'), findsOneWidget);
   });
 
   testWidgets('a timed exam is submitted when time runs out', (tester) async {
@@ -244,5 +244,29 @@ void main() {
     await tapText(tester, 'Submit');
     await reveal(tester, 'Compared with your original baseline');
     expect(find.text('Compared with your original baseline'), findsOneWidget);
+  });
+
+  testWidgets('a clinical testlet shows its scenario with each question', (
+    tester,
+  ) async {
+    final h = await openExams(tester);
+    await tapText(tester, 'New practice exam');
+    await tapText(tester, 'Clinical testlets');
+    await reveal(tester, 'Start');
+    expect(find.textContaining('Scenarios are kept whole'), findsOneWidget);
+    await tapText(tester, 'Start');
+
+    expect(find.text('Question 1 of 6'), findsOneWidget);
+    expect(find.textContaining('Clinical scenario · '), findsOneWidget);
+    expect(find.text('Question 1 of 3 in this scenario'), findsOneWidget);
+    final first = find.textContaining('Clinical scenario · ');
+    final title = (tester.widget<Text>(first).data)!;
+
+    await tapText(tester, 'Next');
+    expect(find.text(title), findsOneWidget, reason: 'same scenario');
+    expect(find.text('Question 2 of 3 in this scenario'), findsOneWidget);
+
+    final s = (await h.exams.active('blueprint.boc'))!;
+    expect(s.spec.testletsOnly, true);
   });
 }

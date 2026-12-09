@@ -111,7 +111,13 @@ Plan options stay a list at every level for now, and anatomical labels wait for 
 - *Baseline record.* Submitted sessions are never changed or deleted. The first submitted baseline is the original and stays the comparison point; a retake adds another baseline. A retake is suggested 28 days after the latest baseline. Every later result shows the change per domain from the original.
 - *Study plan.* Domains below 80%, weakest first, each with the lessons that teach the objectives of the questions missed and a shortcut to a domain exam. The Exams screen shows accuracy per domain across all exams beside the original baseline, and the weakest domain below 80% under "Focus next". Deterministic; no AI.
 - *Progress.* Each answered question of a submitted exam is activity at exercise XP rates, once per question per local day, and counts as a practice day. The latest outcome of each question is added to the accuracy of its learning objectives, like cases (D-023): exam evidence alone gives at most Developing. Unsubmitted exams count for nothing.
-- *Not yet.* Clinical testlets, subject selection for custom exams, exam-specific achievements, and NPTE content. The blueprint's terms, weights and timing still need checking against official documents.
+- *Not yet.* Subject selection for custom exams, exam-specific achievements, and NPTE content. Clinical testlets: D-026. The blueprint's terms, weights and timing still need checking against official documents.
+
+**D-026 Clinical testlets.** A testlet is an `examTestlet` content item: a title, a scenario and an ordered list of `examQuestion`s, each of which names the testlet.
+- *Assembly.* A testlet is drawn as one unit: its questions are always asked together, consecutively and in order. It counts in the testlet's own domain when shares are split; each question keeps its own domain, subject and other tags for scoring. A unit is taken only if it fits what is left of its domain's share, then any remaining room in the exam is filled from units left over, so an exam never exceeds the count asked for but can have a few questions fewer; the setup screen says so. The baseline also takes whole testlets within each domain's share. A testlet with a missing question, or a question whose testlet is not installed, is left out rather than shown without its scenario.
+- *Format.* "Clinical testlets" (6 questions) draws testlets only. Other formats include testlets when they fit; with the demo bank, exams of 10 questions have shares of 2 per domain, so they contain no 3-question testlets.
+- *Display.* The scenario is shown above every question of the testlet, with "Question n of m in this scenario". Results add scores by clinical scenario, and each question in the review names its scenario.
+- *Demo content.* Two original testlets (exertional collapse; lateral ankle sprain) of three questions each, marked `demo_unreviewed`. Question package version 2.
 
 ## Open questions
 

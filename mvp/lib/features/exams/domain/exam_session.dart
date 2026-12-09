@@ -31,6 +31,7 @@ class ExamSpec {
     required this.questionCount,
     this.domainIds = const [],
     this.timeLimitSeconds,
+    this.testletsOnly = false,
   });
 
   factory ExamSpec.fromJson(Map<String, dynamic> j) => ExamSpec(
@@ -40,6 +41,7 @@ class ExamSpec {
     questionCount: j['questionCount'] as int,
     domainIds: [...?(j['domainIds'] as List?)?.cast<String>()],
     timeLimitSeconds: j['timeLimitSeconds'] as int?,
+    testletsOnly: j['testletsOnly'] as bool? ?? false,
   );
 
   final ExamKind kind;
@@ -53,6 +55,9 @@ class ExamSpec {
   /// Null means untimed.
   final int? timeLimitSeconds;
 
+  /// Only questions that belong to clinical testlets.
+  final bool testletsOnly;
+
   Map<String, dynamic> toJson() => {
     'kind': kind.name,
     'mode': mode.name,
@@ -60,22 +65,62 @@ class ExamSpec {
     'questionCount': questionCount,
     if (domainIds.isNotEmpty) 'domainIds': domainIds,
     'timeLimitSeconds': ?timeLimitSeconds,
+    if (testletsOnly) 'testletsOnly': true,
   };
+}
+
+/// What assembly picks: a standalone question, or a whole testlet whose
+/// questions stay together and in order.
+class _Unit {
+  const _Unit(this.id, this.domainId, this.questions);
+
+  final String id;
+  final String domainId;
+  final List<ExamQuestion> questions;
+
+  int get size => questions.length;
 }
 
 /// Picks and orders questions for a spec. Deterministic for a given seed;
 /// the result is stored with the session, so resuming never re-draws.
 abstract final class ExamAssembler {
+  /// Units of [bank] that fit [spec]. A testlet counts in its own domain;
+  /// a testlet question whose testlet is not installed, or that is missing
+  /// from its testlet, is left out.
+  static List<_Unit> _units(
+    ExamSpec spec,
+    ExamBlueprint blueprint,
+    List<ExamQuestion> bank,
+    Map<String, ExamTestlet> testlets,
+  ) {
+    final byId = {
+      for (final q in bank)
+        if (q.blueprintId == blueprint.id) q.id: q,
+    };
+    final units = <_Unit>[
+      if (!spec.testletsOnly)
+        for (final q in byId.values)
+          if (q.testletId == null) _Unit(q.id, q.domainId, [q]),
+      for (final t in testlets.values)
+        if (t.blueprintId == blueprint.id &&
+            t.questionIds.isNotEmpty &&
+            t.questionIds.every((id) => byId[id]?.testletId == t.id))
+          _Unit(t.id, t.domainId, [for (final id in t.questionIds) byId[id]!]),
+    ];
+    return [
+      for (final u in units)
+        if (spec.domainIds.isEmpty || spec.domainIds.contains(u.domainId)) u,
+    ];
+  }
+
   /// Questions of [bank] that fit [spec] at all.
   static List<ExamQuestion> pool(
     ExamSpec spec,
     ExamBlueprint blueprint,
-    List<ExamQuestion> bank,
-  ) => [
-    for (final q in bank)
-      if (q.blueprintId == blueprint.id &&
-          (spec.domainIds.isEmpty || spec.domainIds.contains(q.domainId)))
-        q,
+    List<ExamQuestion> bank, {
+    Map<String, ExamTestlet> testlets = const {},
+  }) => [
+    for (final u in _units(spec, blueprint, bank, testlets)) ...u.questions,
   ];
 
   static ({List<String> questionIds, Map<String, List<String>> optionOrders})
@@ -83,11 +128,12 @@ abstract final class ExamAssembler {
     ExamSpec spec,
     ExamBlueprint blueprint,
     List<ExamQuestion> bank,
-    String seed,
-  ) {
-    final byDomain = <String, List<ExamQuestion>>{};
-    for (final q in pool(spec, blueprint, bank)) {
-      (byDomain[q.domainId] ??= []).add(q);
+    String seed, {
+    Map<String, ExamTestlet> testlets = const {},
+  }) {
+    final byDomain = <String, List<_Unit>>{};
+    for (final u in _units(spec, blueprint, bank, testlets)) {
+      (byDomain[u.domainId] ??= []).add(u);
     }
     for (final e in byDomain.entries) {
       e.value
@@ -98,23 +144,49 @@ abstract final class ExamAssembler {
       for (final d in blueprint.domains)
         if (byDomain.containsKey(d.id)) d,
     ];
+    final sizes = {
+      for (final d in domains)
+        d.id: byDomain[d.id]!.fold(0, (s, u) => s + u.size),
+    };
 
-    final quotas = spec.kind == ExamKind.baseline
+    final baseline = spec.kind == ExamKind.baseline;
+    final quotas = baseline
         ? {
             for (final d in domains)
-              d.id: math.min(
-                blueprint.baseline?.perDomain ?? 0,
-                byDomain[d.id]!.length,
-              ),
+              d.id: math.min(blueprint.baseline?.perDomain ?? 0, sizes[d.id]!),
           }
-        : _quotas(spec.questionCount, domains, byDomain);
+        : _quotas(spec.questionCount, domains, sizes);
 
-    final chosen = [
-      for (final d in domains) ...byDomain[d.id]!.take(quotas[d.id] ?? 0),
+    // Whole units only: take each unit that still fits the domain's quota,
+    // then (except in the baseline) fill any remainder from units left over.
+    final chosen = <_Unit>[];
+    final left = <_Unit>[];
+    for (final d in domains) {
+      var room = quotas[d.id] ?? 0;
+      for (final u in byDomain[d.id]!) {
+        if (u.size <= room) {
+          chosen.add(u);
+          room -= u.size;
+        } else {
+          left.add(u);
+        }
+      }
+    }
+    if (!baseline) {
+      var room = spec.questionCount - chosen.fold(0, (s, u) => s + u.size);
+      for (final u in left) {
+        if (u.size <= room) {
+          chosen.add(u);
+          room -= u.size;
+        }
+      }
+    }
+
+    final ordered = [
+      for (final u
+          in chosen.length > 1 ? stableShuffle(chosen, '$seed/order') : chosen)
+        ...u.questions,
     ];
-    final ordered = chosen.length > 1
-        ? stableShuffle(chosen, '$seed/order')
-        : chosen;
     return (
       questionIds: [for (final q in ordered) q.id],
       optionOrders: {
@@ -132,7 +204,7 @@ abstract final class ExamAssembler {
   static Map<String, int> _quotas(
     int count,
     List<ExamDomain> domains,
-    Map<String, List<ExamQuestion>> byDomain,
+    Map<String, int> available,
   ) {
     if (domains.isEmpty) return const {};
     final weighted = domains.every((d) => d.weight != null);
@@ -148,14 +220,14 @@ abstract final class ExamAssembler {
     }
     var spare = 0;
     for (var i = 0; i < domains.length; i++) {
-      final available = byDomain[domains[i].id]!.length;
-      if (quotas[i] > available) {
-        spare += quotas[i] - available;
-        quotas[i] = available;
+      final have = available[domains[i].id]!;
+      if (quotas[i] > have) {
+        spare += quotas[i] - have;
+        quotas[i] = have;
       }
     }
     for (var i = 0; spare > 0 && i < domains.length; i++) {
-      final room = byDomain[domains[i].id]!.length - quotas[i];
+      final room = available[domains[i].id]! - quotas[i];
       final add = math.min(room, spare);
       quotas[i] += add;
       spare -= add;

@@ -468,7 +468,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "es": [
@@ -940,7 +946,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "es_ES": [
@@ -1412,7 +1424,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "fr": [
@@ -1884,7 +1902,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "it": [
@@ -2356,7 +2380,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "ja": [
@@ -2828,7 +2858,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "pt": [
@@ -3300,7 +3336,13 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ],
 
   "zh": [
@@ -3772,6 +3814,12 @@
     "examsCorrectOption",
     "examsYourChoice",
     "examsQuestionNumber",
-    "examsMode"
+    "examsMode",
+    "examsFormatTestlets",
+    "examsFormatTestletsHelp",
+    "examsScenario",
+    "examsScenarioPart",
+    "examsByTestlet",
+    "examsTestletRounding"
   ]
 }

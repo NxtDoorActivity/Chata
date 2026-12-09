@@ -58,6 +58,8 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 
 All thresholds are initial values, documented and unit-tested, to be tuned with real use and a learning-science review.
 
+**D-018 Study recommendations.** A deterministic recommender (`Recommender`) ranks four kinds of suggestion: due reviews; strengthening an objective answered at Developing level with recent accuracy below 60% (weakest first, at most two); continuing the most recently active unfinished lesson; and starting the next lesson in curriculum order. Priorities differ by learner type, as spec §9 asks: students get weak topics (90) before continuing (85), reviews (80) and new lessons (60); professionals get reviews (100), continuing (85), weak topics (70) and new lessons (50). With a certification objective and an exam within 30 days, reviews and weak topics gain 20 and Practice shows the countdown. Practice lists up to three under "Recommended for you"; due reviews keep their own card there and are not repeated. The dashboard is unchanged, to stay minimal (§9). Lessons are now ordered by curriculum (subject order, then unit, chapter and id), so "next lesson" is the same everywhere. No AI is involved; all rules are unit-tested.
+
 ## Open questions
 
 | ID | Question | Recommendation |

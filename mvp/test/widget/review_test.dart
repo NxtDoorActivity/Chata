@@ -21,6 +21,8 @@ ReviewItem dueToday(String exerciseId) => ReviewItem(
 );
 
 void main() {
+  recommendationTests();
+
   testWidgets('due exercises are reviewed from the dashboard', (tester) async {
     final h = Harness(profile: testProfile());
     for (final id in [
@@ -118,4 +120,57 @@ extension on ReviewItem {
     lastReviewedOn: lastReviewedOn,
     recentScores: recentScores,
   );
+}
+
+void recommendationTests() {
+  testWidgets('practice recommends the first lesson to a new learner', (
+    tester,
+  ) async {
+    await Harness(profile: testProfile()).pump(tester);
+    await tapText(tester, 'Practice');
+    expect(find.text('Recommended for you'), findsOneWidget);
+    expect(find.text('Next lesson in your curriculum'), findsOneWidget);
+    expect(find.text('The Rotator Cuff'), findsOneWidget);
+  });
+
+  testWidgets('weak objectives are recommended, with the exam countdown', (
+    tester,
+  ) async {
+    final h = Harness(
+      profile: testProfile(examDate: testNow.add(const Duration(days: 20))),
+    );
+    for (final id in [
+      'ex.rc.infraspinatus_nerve',
+      'ex.rc.recall_teres_minor_nerve',
+    ]) {
+      h.progress.reviews[id] = ReviewItem(
+        exerciseId: id,
+        lessonId: _lesson,
+        objectiveIds: const ['lo.anatomy.rc.innervation'],
+        streak: 0,
+        intervalDays: 1,
+        ease: 2.3,
+        lapses: 0,
+        dueOn: LocalDay.of(testNow).addDays(1),
+        lastReviewedOn: LocalDay.of(testNow),
+        recentScores: const [0],
+      );
+    }
+    await h.pump(tester);
+    await tapText(tester, 'Practice');
+
+    expect(
+      find.text('Your exam is in 20 days. Weak topics and reviews come first.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Identify the innervation of each rotator cuff muscle.'),
+      findsOneWidget,
+    );
+    await tapText(
+      tester,
+      'Strengthen · The Rotator Cuff · recent answers were mostly incorrect',
+    );
+    expect(find.text('In this lesson'), findsOneWidget);
+  });
 }

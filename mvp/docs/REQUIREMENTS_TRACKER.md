@@ -4,7 +4,7 @@ Statuses: **Not started** · **In progress** · **Implemented** · **Tested** ·
 
 "Tested" means automated tests cover the behaviour in this repository. Nothing is **Production ready**: no clinical, translation, accessibility or security review has taken place, and the app has not run on a physical iOS or Android device. Paths are relative to `mvp/`.
 
-Last updated: spaced repetition and mastery tracking (milestone 7, started early), 2026-12-09.
+Last updated: study recommendations (milestone 7), 2026-12-09.
 
 ## Internal prototype items (spec §34)
 
@@ -32,7 +32,7 @@ Last updated: spaced repetition and mastery tracking (milestone 7, started early
 | 20 | SOAP documentation review | Not started | — | — | Milestone 4 | — |
 | 21 | BOC baseline assessment engine | In progress | `assets/content/config/exam_blueprints_v1.json`, `lib/features/exams/` | `content_test.dart` | Blueprint and Exams screen only; no question bank or session engine. Domain terms unverified | Verify against official BOC documents |
 | 22 | 50-question domain exam engine | Not started | — | — | Format defined in blueprint config only | — |
-| 23 | Adaptive study recommendations | Not started | Inputs exist: attempts, review schedule and mastery per objective | `database_test.dart` | Due reviews are surfaced; no recommendation engine yet | — |
+| 23 | Adaptive study recommendations | Tested | `lib/features/learn/domain/recommendations.dart`, Practice → Recommended for you | `recommendations_test.dart`, `review_test.dart` | Deterministic rules over mastery, due reviews, lesson progress, learner type and exam date (D-018). Inputs not yet available: exam results, simulator performance, research interests; targeted questions and scenarios need those features. Lessons are recommended whole; a lesson cannot yet be opened at one objective | Learning-science review of priorities |
 | 24 | Spaced repetition | Tested | `lib/features/learn/domain/spaced_repetition.dart`, `lib/features/practice/presentation/review_screen.dart`, `user_review_item` | `spaced_repetition_test.dart`, `database_test.dart`, `review_test.dart` | Documented simplified SM-2 per exercise, scheduled by local day (D-017). Review sessions from Practice and the dashboard; review answers do not move lesson positions. No review reminders yet (notifications not built). Intervals and thresholds are initial values to tune with real use | Learning-science review of intervals |
 | 25 | Mastery tracking | Tested | `lib/features/learn/domain/mastery.dart`, `lib/features/profile/presentation/mastery_screen.dart` | `spaced_repetition_test.dart`, `review_test.dart` | Five levels per learning objective from recent accuracy, coverage and retention across days, with decay when long overdue (D-017). Inputs so far: lesson and review answers; exam and simulator performance will feed in when those exist. Shown in Profile → Mastery | Learning-science review of thresholds |
 | 26 | Multilingual content architecture | Tested | `lib/l10n/`, `lib/app/locales.dart`, content locale fallback in `content_repository.dart` | `content_test.dart`, `app_flow_test.dart` | 9 locales wired; non-English UI strings partially drafted and unreviewed (`lib/l10n/untranslated.json`) | Translation review |
@@ -63,7 +63,7 @@ Last updated: spaced repetition and mastery tracking (milestone 7, started early
 | §7 | Typography and font licensing | Implemented | Source Serif 4 (SIL OFL 1.1) bundled with its licence; body font open (Q-05) |
 | §7 | Semantic colour tokens | Tested | WCAG AA contrast enforced by tests |
 | §8 | Onboarding 13-step sequence | Tested | Splash + 11 steps + dashboard |
-| §9 | Adaptive dashboard by learner type | In progress | Subtitle varies; recommendations need milestone 7 |
+| §9 | Adaptive dashboard by learner type | In progress | Subtitle varies; recommendations adapt to learner type in Practice (D-018); the dashboard keeps its minimal Continue Learning and Today structure |
 | §12/13 | 18 AT and 29 PT subject catalogues, shared subject reuse | Tested | Structure only; most subjects have no lessons |
 | §14 | Learning progression stages | In progress | Stage stored per lesson; not yet shown or sequenced |
 | §14 | Fill-in-the-blank exercises | Tested | `cloze_exercise_view.dart`; each blank uses the typed recall grader (spelling tolerance, synonyms, distractor feedback) |

@@ -7,7 +7,7 @@ flutter analyze
 flutter test
 ```
 
-Latest results (2026-12-08, typed recall, Flutter 3.50.2, Linux container): `flutter analyze` — no issues; `flutter test` — **156 tests passed** (2026-12-09, after spaced repetition and mastery). Milestone 1 ended at 81.
+Latest results (2026-12-08, typed recall, Flutter 3.50.2, Linux container): `flutter analyze` — no issues; `flutter test` — **166 tests passed** (2026-12-09, after study recommendations). Milestone 1 ended at 81.
 
 ## Suites
 
@@ -17,7 +17,8 @@ Latest results (2026-12-08, typed recall, Flutter 3.50.2, Linux container): `flu
 | `test/unit/structured_exercises_test.dart` | Stable shuffle, longest-run scoring, matching per-pair credit and misconceptions, sequencing partial credit and invalid orders, cloze segments, per-blank grading, abbreviations, spelling and distractors |
 | `test/widget/voice_recall_test.dart` | Voice recall with a scripted fake recognizer: processing notice, transcript fills the field, correction before checking, declined notice, declined permission, nothing recognised, unsupported language, input mode recorded, speech locale mapping |
 | `test/unit/spaced_repetition_test.dart` | Local days, review quality, scheduler intervals (good, hard, forgotten, early answers, ease floor, cap), due queue order, every mastery level, decay rules |
-| `test/widget/review_test.dart` | Review session from the dashboard (schedule advances, lesson position untouched), empty-queue explanation, lesson answers feed the queue, mastery screen |
+| `test/unit/recommendations_test.dart` | New learner, student and professional priorities, exam-date boost and its conditions, weak-objective selection and cap, most recent unfinished lesson, limit |
+| `test/widget/review_test.dart` | Practice recommendations (first lesson, weak objective with exam countdown); review session from the dashboard (schedule advances, lesson position untouched), empty-queue explanation, lesson answers feed the queue, mastery screen |
 | `test/unit/entitlement_test.dart` | Trial start, 14-day boundary, days remaining, lifetime override, trial recorded once |
 | `test/unit/content_test.dart` | Release policy (production installs only published), demo package fully labelled, 18/29 subject curricula, exercise answer-key validity, recall and blank rubric consistency, matching/sequence/cloze well-formed and solvable, case intro has no diagnosis/findings, grading, BOC blueprint, locale fallback |
 | `test/unit/database_test.dart` | Real SQLite via FFI: schema/migrations, profile round-trip, trial recorded once, versioned import, v1 to v2 upgrade keeps attempts, progress survives content deletion, restart keeps attempt history |

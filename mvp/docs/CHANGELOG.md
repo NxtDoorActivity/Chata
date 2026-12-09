@@ -3,6 +3,7 @@
 ## Unreleased
 
 Added
+- Study recommendations in Practice: weak objectives, continue, next lesson and due reviews, ordered by learner type, with an exam countdown when a certification exam is within 30 days.
 - Spaced repetition: every answered exercise is scheduled for review (documented simplified SM-2); review sessions from Practice and the dashboard's Today section.
 - Mastery tracking per learning objective (Unassessed, Developing, Proficient, Strong, Mastered) from recent accuracy and retention across days, in Profile → Mastery.
 - Schema version 4: `user_review_item`.
@@ -20,6 +21,7 @@ Fixed
 - Review screen header no longer overflows when the demo label is shown on narrow screens.
 
 Changed
+- Lessons are listed in curriculum order (subject, unit, chapter).
 - Serif headings and the logo placeholder use Regular weight (Source Serif 4 has no Medium file in the bundled set).
 
 ## 0.1.0 — Milestone 1: foundation (2026-12-08)

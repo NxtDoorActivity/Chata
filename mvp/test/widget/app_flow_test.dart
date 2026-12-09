@@ -78,6 +78,7 @@ void main() {
     expect(find.text('No verified publications yet'), findsOneWidget);
 
     await tapText(tester, 'Practice');
+    await reveal(tester, 'Clinical simulator');
     expect(find.text('Clinical simulator'), findsOneWidget);
 
     await tapText(tester, 'Profile');

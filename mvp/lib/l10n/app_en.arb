@@ -434,5 +434,24 @@
     }
   },
   "masteryOverdue": "Review overdue",
-  "masteryEmpty": "No lessons are available for your profession yet."
+  "masteryEmpty": "No lessons are available for your profession yet.",
+  "recommendedTitle": "Recommended for you",
+  "recommendedStrengthen": "Strengthen · {lesson} · recent answers were mostly incorrect",
+  "@recommendedStrengthen": {
+    "placeholders": {
+      "lesson": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendedContinue": "Continue where you left off",
+  "recommendedStart": "Next lesson in your curriculum",
+  "recommendedExamSoon": "{days, plural, =0{Your exam is today.} =1{Your exam is tomorrow. Weak topics and reviews come first.} other{Your exam is in {days} days. Weak topics and reviews come first.}}",
+  "@recommendedExamSoon": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

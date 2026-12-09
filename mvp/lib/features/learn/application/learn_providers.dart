@@ -41,16 +41,33 @@ final subjectsProvider = FutureProvider<List<Subject>>((ref) async {
   ];
 });
 
+/// The current profession's lessons in curriculum order: by subject order,
+/// then unit, chapter and id.
 final lessonsProvider = FutureProvider<List<Lesson>>((ref) async {
   await ref.watch(bootstrapProvider.future);
   final repo = ref.watch(contentRepositoryProvider);
   final locale = ref.watch(contentLocaleProvider);
   final profession = ref.watch(currentProfessionProvider);
+  final subjectOrder = {
+    for (final (i, s) in (await ref.watch(subjectsProvider.future)).indexed)
+      s.id: i,
+  };
+  int rank(Lesson l) => subjectOrder[l.subjectId] ?? subjectOrder.length;
   return [
     for (final i in await repo.itemsOfType('lesson', locale: locale))
       if ((i.payload['professions'] as List).contains(profession.wire))
         Lesson.fromContent(i),
-  ];
+  ]..sort((a, b) {
+    for (final c in [
+      rank(a).compareTo(rank(b)),
+      a.unit.compareTo(b.unit),
+      a.chapter.compareTo(b.chapter),
+      a.id.compareTo(b.id),
+    ]) {
+      if (c != 0) return c;
+    }
+    return 0;
+  });
 });
 
 final lessonProvider = FutureProvider.family<Lesson?, String>((ref, id) async {

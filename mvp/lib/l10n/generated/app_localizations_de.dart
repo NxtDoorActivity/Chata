@@ -789,4 +789,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get masteryEmpty =>
       'No lessons are available for your profession yet.';
+
+  @override
+  String get recommendedTitle => 'Recommended for you';
+
+  @override
+  String recommendedStrengthen(String lesson) {
+    return 'Strengthen · $lesson · recent answers were mostly incorrect';
+  }
+
+  @override
+  String get recommendedContinue => 'Continue where you left off';
+
+  @override
+  String get recommendedStart => 'Next lesson in your curriculum';
+
+  @override
+  String recommendedExamSoon(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your exam is in $days days. Weak topics and reviews come first.',
+      one: 'Your exam is tomorrow. Weak topics and reviews come first.',
+      zero: 'Your exam is today.',
+    );
+    return '$_temp0';
+  }
 }

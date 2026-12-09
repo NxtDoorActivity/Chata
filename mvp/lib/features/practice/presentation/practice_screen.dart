@@ -7,7 +7,11 @@ import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../learn/application/learn_providers.dart';
+import '../../../app/app_state.dart';
 import '../../learn/application/review_providers.dart';
+import '../../learn/domain/recommendations.dart';
+import '../../learn/domain/spaced_repetition.dart';
+import '../../profile/domain/user_profile.dart';
 import 'review_screen.dart';
 
 class PracticeScreen extends ConsumerWidget {
@@ -24,6 +28,7 @@ class PracticeScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
           children: [
+            ..._recommended(context, ref),
             SectionHeader(l.practiceReviewTitle),
             _ReviewCard(queue: ref.watch(reviewQueueProvider).value),
             if (daily?.clinicalCase case final c?) ...[
@@ -49,6 +54,83 @@ class PracticeScreen extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Up to three recommendations. Due reviews have their own card below, so
+/// they are not repeated here.
+List<Widget> _recommended(BuildContext context, WidgetRef ref) {
+  final l = AppLocalizations.of(context);
+  final t = context.tokens;
+  final recs = [
+    for (final r in ref.watch(recommendationsProvider).value ?? const [])
+      if (r.kind != RecommendationKind.review) r,
+  ].take(3).toList();
+  if (recs.isEmpty) return const [];
+
+  final profile = ref.watch(profileProvider).value;
+  final exam = profile?.examDate;
+  final days =
+      exam != null &&
+          (profile?.objectives.contains(LearningObjectiveKind.certification) ??
+              false)
+      ? ref.watch(todayProvider).daysUntil(LocalDay.of(exam))
+      : null;
+
+  return [
+    SectionHeader(l.recommendedTitle),
+    if (days != null && days >= 0 && days <= Recommender.examSoonDays)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(
+          l.recommendedExamSoon(days),
+          style: TextStyle(color: t.textSecondary, fontSize: 13),
+        ),
+      ),
+    Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (final (i, r) in recs.indexed) ...[
+            if (i > 0) const Divider(height: 1),
+            _RecommendationTile(r),
+          ],
+        ],
+      ),
+    ),
+  ];
+}
+
+class _RecommendationTile extends StatelessWidget {
+  const _RecommendationTile(this.r);
+
+  final Recommendation r;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lesson = r.lesson!;
+    final (icon, title, subtitle) = switch (r.kind) {
+      RecommendationKind.strengthen => (
+        Icons.fitness_center_outlined,
+        r.objective!.text,
+        l.recommendedStrengthen(lesson.title),
+      ),
+      RecommendationKind.continueLesson => (
+        Icons.play_circle_outline,
+        lesson.title,
+        l.recommendedContinue,
+      ),
+      _ => (Icons.school_outlined, lesson.title, l.recommendedStart),
+    };
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      leading: Icon(icon, color: context.tokens.selection),
+      title: Text(title),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push(Routes.lesson(lesson.id)),
     );
   }
 }

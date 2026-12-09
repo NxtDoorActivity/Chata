@@ -1451,6 +1451,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No lessons are available for your profession yet.'**
   String get masteryEmpty;
+
+  /// No description provided for @recommendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended for you'**
+  String get recommendedTitle;
+
+  /// No description provided for @recommendedStrengthen.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengthen · {lesson} · recent answers were mostly incorrect'**
+  String recommendedStrengthen(String lesson);
+
+  /// No description provided for @recommendedContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off'**
+  String get recommendedContinue;
+
+  /// No description provided for @recommendedStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson in your curriculum'**
+  String get recommendedStart;
+
+  /// No description provided for @recommendedExamSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Your exam is today.} =1{Your exam is tomorrow. Weak topics and reviews come first.} other{Your exam is in {days} days. Weak topics and reviews come first.}}'**
+  String recommendedExamSoon(int days);
 }
 
 class _AppLocalizationsDelegate

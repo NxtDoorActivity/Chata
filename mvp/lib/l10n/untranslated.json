@@ -193,7 +193,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "es": [
@@ -390,7 +395,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "es_ES": [
@@ -587,7 +597,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "fr": [
@@ -784,7 +799,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "it": [
@@ -981,7 +1001,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "ja": [
@@ -1178,7 +1203,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "pt": [
@@ -1375,7 +1405,12 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ],
 
   "zh": [
@@ -1572,6 +1607,11 @@
     "masteryMastered",
     "masteryAnswered",
     "masteryOverdue",
-    "masteryEmpty"
+    "masteryEmpty",
+    "recommendedTitle",
+    "recommendedStrengthen",
+    "recommendedContinue",
+    "recommendedStart",
+    "recommendedExamSoon"
   ]
 }

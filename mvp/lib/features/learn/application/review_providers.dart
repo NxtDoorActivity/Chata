@@ -4,7 +4,9 @@ import '../../../app/app_state.dart';
 import '../../../core/time/clock.dart';
 import '../../content/data/content_repository.dart';
 import '../domain/curriculum.dart';
+import '../../profile/domain/user_profile.dart';
 import '../domain/mastery.dart';
+import '../domain/recommendations.dart';
 import '../domain/spaced_repetition.dart';
 import 'learn_providers.dart';
 import 'progress_repository.dart';
@@ -106,4 +108,40 @@ final masteryProvider = FutureProvider<List<LessonMastery>>((ref) async {
             ),
       ]),
   ];
+});
+
+/// Study recommendations for Practice (spec §9, §23).
+final recommendationsProvider = FutureProvider<List<Recommendation>>((
+  ref,
+) async {
+  final mastery = await ref.watch(masteryProvider.future);
+  final progress = {
+    for (final p in await ref.watch(allProgressProvider.future)) p.lessonId: p,
+  };
+  final queue = await ref.watch(reviewQueueProvider.future);
+  final profile = ref.watch(profileProvider).value;
+  final exam = profile?.examDate;
+  return Recommender.recommend(
+    lessons: [
+      for (final m in mastery)
+        LessonState(
+          lesson: m.lesson,
+          started: progress.containsKey(m.lesson.id),
+          complete: progress[m.lesson.id]?.isComplete ?? false,
+          lastActivity: progress[m.lesson.id]?.updatedAt,
+          objectives: m.objectives,
+        ),
+    ],
+    dueReviews: queue.due.length,
+    learner: LearnerContext(
+      isStudent: profile?.learnerStatus.isStudent ?? true,
+      preparingForExam:
+          profile?.objectives.contains(LearningObjectiveKind.certification) ??
+          false,
+      examDate: exam == null ? null : LocalDay.of(exam),
+    ),
+    today: ref.watch(todayProvider),
+    // One more than Practice shows, since due reviews have their own card.
+    limit: 4,
+  );
 });

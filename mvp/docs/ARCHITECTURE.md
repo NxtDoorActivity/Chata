@@ -38,7 +38,8 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | `user_profile` | personal | Onboarding answers and preferences |
 | `user_entitlement` | personal | Trial start, lifetime purchase |
 | `user_lesson_progress` | personal | Resume position and completion per lesson |
-| `user_exercise_attempt` | personal | Every answer with its learning objectives (input for mastery and spaced repetition) |
+| `user_exercise_attempt` | personal | Every answer with its learning objectives, score and input mode |
+| `user_review_item` | personal | Spaced-repetition state per answered exercise: streak, interval, ease, lapses, due day, recent scores (updated in the same transaction as each answer) |
 
 ## Data model coverage (spec §31)
 
@@ -50,13 +51,15 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | Unit, Chapter | Fields on `Lesson` (promote to items when they need their own content) |
 | Lesson, LearningObjective, Exercise | `Lesson`, `LearningObjective`, `Exercise` (sealed) |
 | UserProgress | `user_lesson_progress`, `user_exercise_attempt` |
+| ReviewSchedule | `ReviewItem` / `user_review_item` |
+| MasteryRecord | `ObjectiveMastery`, computed from review items (not stored, so it can never drift from the evidence) |
 | ExaminationBlueprint | `examBlueprint` content items; `ExamBlueprint` |
 | ClinicalCase (intro only) | `clinicalCaseIntro`; `ClinicalCaseIntro` |
 | ContentVersion, ContentReview | `version`, `review_status` on items; `content_package` |
 | PurchaseEntitlement | `Entitlement` / `user_entitlement` |
 | LocalizationRecord | `locale` on content items; ARB files |
 
-All other entities in §31 (Question, AnswerRubric, Anatomy*, MasteryRecord, ReviewSchedule, Examination session/result, the clinical case finding types and rubrics, SOAPDocumentation, Research*, Bookmark, Annotation, ReadingHistory, DownloadedContent, Achievement, SynchronizationRecord) are specified in [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md), [CLINICAL_SIMULATOR.md](CLINICAL_SIMULATOR.md) and [RESEARCH_SYSTEM.md](RESEARCH_SYSTEM.md) and will be added with their milestones.
+All other entities in §31 (Question, AnswerRubric, Anatomy*, Examination session/result, the clinical case finding types and rubrics, SOAPDocumentation, Research*, Bookmark, Annotation, ReadingHistory, DownloadedContent, Achievement, SynchronizationRecord) are specified in [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md), [CLINICAL_SIMULATOR.md](CLINICAL_SIMULATOR.md) and [RESEARCH_SYSTEM.md](RESEARCH_SYSTEM.md) and will be added with their milestones.
 
 ## Errors
 

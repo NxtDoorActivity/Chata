@@ -4,7 +4,7 @@ Statuses: **Not started** · **In progress** · **Implemented** · **Tested** ·
 
 "Tested" means automated tests cover the behaviour in this repository. Nothing is **Production ready**: no clinical, translation, accessibility or security review has taken place, and the app has not run on a physical iOS or Android device. Paths are relative to `mvp/`.
 
-Last updated: voice recall (milestone 3), 2026-12-09.
+Last updated: spaced repetition and mastery tracking (milestone 7, started early), 2026-12-09.
 
 ## Internal prototype items (spec §34)
 
@@ -32,9 +32,9 @@ Last updated: voice recall (milestone 3), 2026-12-09.
 | 20 | SOAP documentation review | Not started | — | — | Milestone 4 | — |
 | 21 | BOC baseline assessment engine | In progress | `assets/content/config/exam_blueprints_v1.json`, `lib/features/exams/` | `content_test.dart` | Blueprint and Exams screen only; no question bank or session engine. Domain terms unverified | Verify against official BOC documents |
 | 22 | 50-question domain exam engine | Not started | — | — | Format defined in blueprint config only | — |
-| 23 | Adaptive study recommendations | Not started | Attempts stored per objective (`user_exercise_attempt`) | `database_test.dart` | Data captured; no algorithm yet | — |
-| 24 | Spaced repetition | Not started | — | — | Milestone 7 | — |
-| 25 | Mastery tracking | Not started | — | — | Milestone 7 | — |
+| 23 | Adaptive study recommendations | Not started | Inputs exist: attempts, review schedule and mastery per objective | `database_test.dart` | Due reviews are surfaced; no recommendation engine yet | — |
+| 24 | Spaced repetition | Tested | `lib/features/learn/domain/spaced_repetition.dart`, `lib/features/practice/presentation/review_screen.dart`, `user_review_item` | `spaced_repetition_test.dart`, `database_test.dart`, `review_test.dart` | Documented simplified SM-2 per exercise, scheduled by local day (D-017). Review sessions from Practice and the dashboard; review answers do not move lesson positions. No review reminders yet (notifications not built). Intervals and thresholds are initial values to tune with real use | Learning-science review of intervals |
+| 25 | Mastery tracking | Tested | `lib/features/learn/domain/mastery.dart`, `lib/features/profile/presentation/mastery_screen.dart` | `spaced_repetition_test.dart`, `review_test.dart` | Five levels per learning objective from recent accuracy, coverage and retention across days, with decay when long overdue (D-017). Inputs so far: lesson and review answers; exam and simulator performance will feed in when those exist. Shown in Profile → Mastery | Learning-science review of thresholds |
 | 26 | Multilingual content architecture | Tested | `lib/l10n/`, `lib/app/locales.dart`, content locale fallback in `content_repository.dart` | `content_test.dart`, `app_flow_test.dart` | 9 locales wired; non-English UI strings partially drafted and unreviewed (`lib/l10n/untranslated.json`) | Translation review |
 | 27 | Offline storage | Tested | `lib/core/database/` | `database_test.dart` | SQLite, local only. Not encrypted at rest (SECURITY.md) | Security review |
 | 28 | Download architecture | In progress | `ContentPackage` import (`lib/features/content/`) | `content_test.dart`, `database_test.dart` | Versioned package install exists; no download manager, network or storage UI | — |
@@ -68,7 +68,7 @@ Last updated: voice recall (milestone 3), 2026-12-09.
 | §14 | Learning progression stages | In progress | Stage stored per lesson; not yet shown or sequenced |
 | §14 | Fill-in-the-blank exercises | Tested | `cloze_exercise_view.dart`; each blank uses the typed recall grader (spelling tolerance, synonyms, distractor feedback) |
 | §14 | Feedback: why correct/incorrect, misconceptions, clinical application | Tested | References and related-concept links not yet supported |
-| §15 | XP distinct from mastery | In progress | Copy states it; no XP system yet |
+| §15 | XP distinct from mastery | In progress | Mastery uses demonstrated recall only (D-017); no XP system yet |
 | §18.2 | Case intro shows presenting info only | Tested | `content_test.dart` checks the intro payload has no diagnosis/findings keys |
 | §20 | Configurable BOC blueprint | In progress | Content-driven; marked unverified |
 | §24 | Nine launch locales | In progress | See LOCALIZATION.md |

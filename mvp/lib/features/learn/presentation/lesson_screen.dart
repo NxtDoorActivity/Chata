@@ -10,12 +10,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../application/learn_providers.dart';
 import '../application/progress_repository.dart';
 import '../domain/curriculum.dart';
-import '../domain/recall_grading.dart';
-import 'choice_exercise_view.dart';
-import 'cloze_exercise_view.dart';
-import 'matching_exercise_view.dart';
-import 'recall_exercise_view.dart';
-import 'sequence_exercise_view.dart';
+import 'exercise_view.dart';
 
 class LessonScreen extends ConsumerWidget {
   const LessonScreen({super.key, required this.lessonId});
@@ -157,71 +152,12 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
           child: switch (_phase) {
             _Phase.loading => const Center(child: CircularProgressIndicator()),
             _Phase.intro => _Intro(lesson: lesson, onBegin: _begin),
-            _Phase.exercise => switch (lesson.exercises[_index]) {
-              final ChoiceExercise e => ChoiceExerciseView(
-                key: ValueKey(e.id),
-                exercise: e,
-                isLast: _index + 1 == total,
-                onAnswered: (answer, correct) =>
-                    _answered(e, answer.toList()..sort(), correct),
-                onNext: _next,
-              ),
-              final RecallExercise e => RecallExerciseView(
-                key: ValueKey(e.id),
-                exercise: e,
-                isLast: _index + 1 == total,
-                onAnswered: (answer, grade, mode) => _answered(
-                  e,
-                  [answer],
-                  grade.outcome == AnswerOutcome.correct,
-                  score: grade.score,
-                  inputMode: mode,
-                ),
-                onNext: _next,
-              ),
-              final MatchingExercise e => MatchingExerciseView(
-                key: ValueKey(e.id),
-                exercise: e,
-                isLast: _index + 1 == total,
-                onAnswered: (answer, grade) => _answered(
-                  e,
-                  [
-                    for (final p in e.pairs)
-                      if (answer[p.id] case final a?) '${p.id}=$a',
-                  ],
-                  grade.outcome == AnswerOutcome.correct,
-                  score: grade.score,
-                ),
-                onNext: _next,
-              ),
-              final SequenceExercise e => SequenceExerciseView(
-                key: ValueKey(e.id),
-                exercise: e,
-                isLast: _index + 1 == total,
-                onAnswered: (order, grade) => _answered(
-                  e,
-                  order,
-                  grade.outcome == AnswerOutcome.correct,
-                  score: grade.score,
-                ),
-                onNext: _next,
-              ),
-              final ClozeExercise e => ClozeExerciseView(
-                key: ValueKey(e.id),
-                exercise: e,
-                isLast: _index + 1 == total,
-                onAnswered: (answers, grade) => _answered(
-                  e,
-                  [
-                    for (final MapEntry(:key, :value) in answers.entries)
-                      '$key=$value',
-                  ],
-                  grade.outcome == AnswerOutcome.correct,
-                  score: grade.score,
-                ),
-                onNext: _next,
-              ),
-            },
+            _Phase.exercise => ExerciseView(
+              exercise: lesson.exercises[_index],
+              isLast: _index + 1 == total,
+              onAnswered: _answered,
+              onNext: _next,
+            ),
             _Phase.complete => _Complete(
               correct: _correct,
               total: total,

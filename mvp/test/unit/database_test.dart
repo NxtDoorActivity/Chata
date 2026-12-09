@@ -8,6 +8,7 @@ import 'package:mvp_sports_medicine/features/content/domain/content.dart';
 import 'package:mvp_sports_medicine/features/entitlement/data/entitlement_repository.dart';
 import 'package:mvp_sports_medicine/features/learn/application/progress_repository.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
+import 'package:mvp_sports_medicine/features/learn/domain/spaced_repetition.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
 import 'package:path/path.dart' as p;
@@ -42,6 +43,7 @@ void main() {
         'user_entitlement',
         'user_lesson_progress',
         'user_exercise_attempt',
+        'user_review_item',
       ]),
     );
   });
@@ -129,6 +131,46 @@ void main() {
     final row = (await db.db.query('user_exercise_attempt')).single;
     expect(row['input_mode'], 'voice');
   });
+
+  test(
+    'answers schedule reviews; review answers leave lessons alone',
+    () async {
+      final repo = SqfliteProgressRepository(db);
+      ExerciseAttempt attempt(DateTime at, {bool correct = true}) =>
+          ExerciseAttempt(
+            exerciseId: 'ex.rc.infraspinatus_nerve',
+            lessonId: 'lesson.anatomy.shoulder.rotator_cuff',
+            objectiveIds: const ['lo.anatomy.rc.innervation'],
+            correct: correct,
+            answer: const ['b'],
+            answeredAt: at,
+          );
+
+      await repo.recordAttempt(
+        attempt(testNow),
+        exerciseIndex: 1,
+        exerciseCount: 7,
+      );
+      var item = (await repo.reviewItems()).single;
+      expect(item.dueOn, LocalDay.of(testNow).addDays(1));
+      expect(item.streak, 1);
+      expect(item.objectiveIds, ['lo.anatomy.rc.innervation']);
+
+      final tomorrow = testNow.add(const Duration(days: 1));
+      await repo.recordReview(attempt(tomorrow));
+      item = (await repo.reviewItems()).single;
+      expect(item.intervalDays, 3);
+      expect(item.dueOn, LocalDay.of(tomorrow).addDays(3));
+      expect(item.recentScores, [1, 1]);
+
+      final lesson = (await repo.lesson(
+        'lesson.anatomy.shoulder.rotator_cuff',
+      ))!;
+      expect(lesson.nextExerciseIndex, 2);
+      expect(lesson.correctCount, 1);
+      expect(await db.db.query('user_exercise_attempt'), hasLength(2));
+    },
+  );
 
   test('trial start is recorded once', () async {
     final repo = SqfliteEntitlementRepository(db);

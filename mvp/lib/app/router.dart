@@ -11,6 +11,8 @@ import '../features/learn/presentation/lesson_screen.dart';
 import '../features/learn/presentation/subjects_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/practice/presentation/case_intro_screen.dart';
+import '../features/practice/presentation/review_screen.dart';
+import '../features/profile/presentation/mastery_screen.dart';
 import '../features/practice/presentation/practice_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/research/presentation/research_screen.dart';
@@ -29,9 +31,11 @@ abstract final class Routes {
   static String lesson(String id) => '/learn/lesson/$id';
   static const practice = '/practice';
   static String clinicalCase(String id) => '/practice/case/$id';
+  static const review = '/practice/review';
   static const exams = '/exams';
   static const research = '/research';
   static const profile = '/profile';
+  static const mastery = '/profile/mastery';
 }
 
 /// Re-runs router redirects when startup, profile or access state changes.
@@ -127,6 +131,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (_, s) =>
                         CaseIntroScreen(caseId: s.pathParameters['caseId']!),
                   ),
+                  GoRoute(
+                    path: 'review',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, _) => const ReviewScreen(),
+                  ),
                 ],
               ),
             ],
@@ -152,6 +161,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.profile,
                 builder: (_, _) => const ProfileScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'mastery',
+                    builder: (_, _) => const MasteryScreen(),
+                  ),
+                ],
               ),
             ],
           ),

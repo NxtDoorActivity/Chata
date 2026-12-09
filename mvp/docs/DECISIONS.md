@@ -49,6 +49,15 @@ Deferred until their milestone, to avoid unused dependencies: secure storage (`f
 
 **D-016 Hotspot viewer waits for artwork.** The owner chose to wait for the original anatomical artwork rather than build the hotspot interaction on a placeholder diagram. Expected delivery: SVG per view (anterior, posterior, lateral…) and layer (superficial, deep), with each selectable structure as its own path or group whose id is the stable structure id (e.g. `struct.shoulder.ac_joint`), under `mvp/assets/anatomy/`.
 
+**D-017 Spaced repetition and mastery.** Each answered exercise gets a review schedule; mastery is computed per learning objective from those schedules.
+
+- *Scheduler* (`SpacedRepetition`, a simplified SM-2). A review's quality comes from the score: full credit is good, half or more is hard, less is forgotten. New items come back the next day. Good reviews on their due day grow the interval 1, 3, then times ease (2.5 to start). Hard reviews grow it by 20% and lower ease by 0.15. Forgetting resets to one day, lowers ease by 0.2 and counts a lapse. Ease stays within 1.3–2.5 and intervals are capped at 180 days. Answering before the due date (re-running a lesson) never lengthens an interval, but a failure still resets it. Scheduling is by local calendar day.
+- *Mastery* (`Mastery`). Unassessed with no answers. Developing until every exercise for the objective is answered with at least 60% recent accuracy (mean of the last three scores per exercise). Proficient at 60%. Strong at 80% with every exercise recalled correctly on two separate days. Mastered at 90% with every exercise at an interval of 21 days or more. A review overdue by more than its own interval drops the level one step (never below Developing) until it is reviewed. XP and time spent play no part (spec §15).
+- *Storage.* Schedules live in `user_review_item` and are updated in the same transaction as the attempt. Mastery is computed, not stored, so it cannot drift from the evidence.
+- *Review sessions.* Up to 20 due exercises, most overdue first, then lowest ease, drawn from any installed lesson. Review answers do not move lesson positions. Exercises removed by a content update are skipped but their history is kept.
+
+All thresholds are initial values, documented and unit-tested, to be tuned with real use and a learning-science review.
+
 ## Open questions
 
 | ID | Question | Recommendation |

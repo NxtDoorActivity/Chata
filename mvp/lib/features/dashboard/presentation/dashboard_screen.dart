@@ -10,6 +10,7 @@ import '../../../core/time/clock.dart';
 import '../../../core/widgets/mvp_wordmark.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../learn/application/review_providers.dart';
 import '../../learn/application/learn_providers.dart';
 
 /// Default view of the Learn tab (spec §9): header, Continue Learning and
@@ -31,6 +32,7 @@ class DashboardScreen extends ConsumerWidget {
     ).format(now);
     final cont = ref.watch(continueLearningProvider);
     final daily = ref.watch(dailyItemsProvider);
+    final review = ref.watch(reviewQueueProvider).value;
     final isStudent =
         ref.watch(profileProvider).value?.learnerStatus.isStudent ?? true;
 
@@ -87,8 +89,8 @@ class DashboardScreen extends ConsumerWidget {
                         icon: Icons.personal_injury_outlined,
                         label: l.dailyCase,
                         title: c.title,
-                        topic: c.topic,
-                        minutes: c.estimatedMinutes,
+                        subtitle:
+                            '${c.topic} · ${l.minutesShort(c.estimatedMinutes)}',
                         isDemo: c.isDemo,
                         onTap: () => context.push(Routes.clinicalCase(c.id)),
                       ),
@@ -98,11 +100,22 @@ class DashboardScreen extends ConsumerWidget {
                         icon: Icons.insights_outlined,
                         label: l.dailyEvidence,
                         title: e.title,
-                        topic: l.navResearch,
-                        minutes: e.estimatedMinutes,
+                        subtitle:
+                            '${l.navResearch} · ${l.minutesShort(e.estimatedMinutes)}',
                         isDemo: e.isDemo,
                         onTap: () => context.push(Routes.lesson(e.id)),
                       ),
+                    if (review case final q? when q.due.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      _TodayTile(
+                        icon: Icons.replay_outlined,
+                        label: l.reviewTitle,
+                        title: l.reviewDueCount(q.due.length),
+                        subtitle: l.reviewTileBody,
+                        isDemo: false,
+                        onTap: () => context.push(Routes.review),
+                      ),
+                    ],
                   ],
                 ),
                 loading: () => const _CardPlaceholder(),
@@ -204,8 +217,7 @@ class _TodayTile extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.title,
-    required this.topic,
-    required this.minutes,
+    required this.subtitle,
     required this.isDemo,
     required this.onTap,
   });
@@ -213,8 +225,7 @@ class _TodayTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final String title;
-  final String topic;
-  final int minutes;
+  final String subtitle;
   final bool isDemo;
   final VoidCallback onTap;
 
@@ -264,7 +275,7 @@ class _TodayTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '$topic · ${l.minutesShort(minutes)}',
+                      subtitle,
                       style: TextStyle(color: t.textSecondary, fontSize: 13),
                     ),
                     if (isDemo) ...[

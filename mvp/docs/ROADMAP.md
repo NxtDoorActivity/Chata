@@ -25,3 +25,4 @@ Milestones follow the ten phases of spec §35. Each milestone ends with format, 
 6. ~~Voice recall~~ Done in the app (D-015); needs device testing per locale.
 7. Anatomical hotspot viewer: on hold until the original artwork is supplied (owner's decision, D-016). No placeholder diagram will be built.
 8. Next in milestone 3: references in feedback.
+9. ~~Milestone 7 start: spaced repetition and mastery tracking~~ Done (D-017). Remaining in milestone 7: recommendations, XP, streaks, achievements.

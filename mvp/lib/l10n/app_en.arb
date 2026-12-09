@@ -368,5 +368,71 @@
   "voiceNoticeTitle": "Voice answers",
   "voiceNoticeBody": "Your device’s speech service turns what you say into text, which appears in the answer box for you to check. The app asks for on-device recognition. On some devices the system speech service (Apple or Google) may process audio online. The app does not record or keep audio. Spoken and typed answers are graded the same way, and recognition problems never count against you.",
   "voiceNoticeAccept": "Continue",
-  "voiceNoticeDecline": "Not now"
+  "voiceNoticeDecline": "Not now",
+  "reviewTitle": "Review",
+  "reviewDueCount": "{count, plural, =1{1 exercise due} other{{count} exercises due}}",
+  "@reviewDueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewTileBody": "Spaced review of what you have practised",
+  "reviewNothingDue": "Nothing is due for review today.",
+  "reviewNextDue": "Next review: {date}",
+  "@reviewNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewEmpty": "Exercises you answer in lessons come back here, spaced over days and weeks, so you remember them.",
+  "reviewStart": "Start review",
+  "reviewProgress": "Review {current} of {total}",
+  "@reviewProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewComplete": "Review complete",
+  "reviewSummary": "{correct} of {total} fully correct",
+  "@reviewSummary": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewDone": "Done",
+  "masteryTitle": "Mastery",
+  "masteryEntrySubtitle": "By learning objective",
+  "masteryIntro": "Mastery reflects what you have recalled correctly over time, not XP or time spent. Levels rise as you answer correctly on separate days and fall back when reviews are long overdue.",
+  "masteryUnassessed": "Unassessed",
+  "masteryDeveloping": "Developing",
+  "masteryProficient": "Proficient",
+  "masteryStrong": "Strong",
+  "masteryMastered": "Mastered",
+  "masteryAnswered": "{attempted} of {total} exercises answered",
+  "@masteryAnswered": {
+    "placeholders": {
+      "attempted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "masteryOverdue": "Review overdue",
+  "masteryEmpty": "No lessons are available for your profession yet."
 }

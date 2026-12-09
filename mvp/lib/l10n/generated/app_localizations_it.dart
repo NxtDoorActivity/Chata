@@ -704,4 +704,89 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get voiceNoticeDecline => 'Not now';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String reviewDueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises due',
+      one: '1 exercise due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewTileBody => 'Spaced review of what you have practised';
+
+  @override
+  String get reviewNothingDue => 'Nothing is due for review today.';
+
+  @override
+  String reviewNextDue(String date) {
+    return 'Next review: $date';
+  }
+
+  @override
+  String get reviewEmpty =>
+      'Exercises you answer in lessons come back here, spaced over days and weeks, so you remember them.';
+
+  @override
+  String get reviewStart => 'Start review';
+
+  @override
+  String reviewProgress(int current, int total) {
+    return 'Review $current of $total';
+  }
+
+  @override
+  String get reviewComplete => 'Review complete';
+
+  @override
+  String reviewSummary(int correct, int total) {
+    return '$correct of $total fully correct';
+  }
+
+  @override
+  String get reviewDone => 'Done';
+
+  @override
+  String get masteryTitle => 'Mastery';
+
+  @override
+  String get masteryEntrySubtitle => 'By learning objective';
+
+  @override
+  String get masteryIntro =>
+      'Mastery reflects what you have recalled correctly over time, not XP or time spent. Levels rise as you answer correctly on separate days and fall back when reviews are long overdue.';
+
+  @override
+  String get masteryUnassessed => 'Unassessed';
+
+  @override
+  String get masteryDeveloping => 'Developing';
+
+  @override
+  String get masteryProficient => 'Proficient';
+
+  @override
+  String get masteryStrong => 'Strong';
+
+  @override
+  String get masteryMastered => 'Mastered';
+
+  @override
+  String masteryAnswered(int attempted, int total) {
+    return '$attempted of $total exercises answered';
+  }
+
+  @override
+  String get masteryOverdue => 'Review overdue';
+
+  @override
+  String get masteryEmpty =>
+      'No lessons are available for your profession yet.';
 }

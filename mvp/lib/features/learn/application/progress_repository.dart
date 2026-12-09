@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/database/app_database.dart';
+import '../domain/spaced_repetition.dart';
 
 class LessonProgress {
   const LessonProgress({
@@ -49,6 +50,10 @@ class ExerciseAttempt {
   /// Partial-credit score (0–1) where the exercise awards one.
   final double? score;
 
+  /// The score used for scheduling and mastery: the partial-credit score,
+  /// else 1 or 0.
+  double get effectiveScore => score ?? (correct ? 1 : 0);
+
   /// How a free-text answer was given, for recognition-quality review.
   /// Grading never depends on it.
   final AnswerInputMode? inputMode;
@@ -56,18 +61,25 @@ class ExerciseAttempt {
 
 enum AnswerInputMode { typed, voice }
 
-/// Personal learning records. Attempts are kept per learning objective so
-/// mastery and spaced repetition (milestone 7) can be computed from them.
+/// Personal learning records: attempts, lesson positions and the review
+/// schedule of every answered exercise. Every answer, in a lesson or a
+/// review session, updates the exercise's schedule in the same transaction.
 abstract interface class ProgressRepository {
   Future<LessonProgress?> lesson(String lessonId);
   Future<List<LessonProgress>> all();
 
-  /// Records an answer and advances the lesson position.
+  /// Records an answer in a lesson and advances the lesson position.
   Future<void> recordAttempt(
     ExerciseAttempt attempt, {
     required int exerciseIndex,
     required int exerciseCount,
   });
+
+  /// Records an answer given in a review session. Lesson positions are not
+  /// touched.
+  Future<void> recordReview(ExerciseAttempt attempt);
+
+  Future<List<ReviewItem>> reviewItems();
 
   /// Restarts a lesson. Attempt history is kept.
   Future<void> restart(String lessonId);
@@ -98,6 +110,72 @@ class SqfliteProgressRepository implements ProgressRepository {
   }
 
   @override
+  Future<List<ReviewItem>> reviewItems() async =>
+      (await _db.db.query('user_review_item')).map(_reviewFromRow).toList();
+
+  @override
+  Future<void> recordReview(ExerciseAttempt a) =>
+      _db.db.transaction((txn) async {
+        await _insertAttempt(txn, a);
+        await _schedule(txn, a);
+      });
+
+  static Future<void> _insertAttempt(Transaction txn, ExerciseAttempt a) =>
+      txn.insert('user_exercise_attempt', {
+        'exercise_id': a.exerciseId,
+        'lesson_id': a.lessonId,
+        'objective_ids': jsonEncode(a.objectiveIds),
+        'correct': a.correct ? 1 : 0,
+        'answer': jsonEncode(a.answer),
+        'answered_at': a.answeredAt.toUtc().toIso8601String(),
+        'score': a.score,
+        'input_mode': a.inputMode?.name,
+      });
+
+  static Future<void> _schedule(Transaction txn, ExerciseAttempt a) async {
+    final rows = await txn.query(
+      'user_review_item',
+      where: 'exercise_id = ?',
+      whereArgs: [a.exerciseId],
+    );
+    final item = scheduleAfter(
+      rows.isEmpty ? null : _reviewFromRow(rows.first),
+      a,
+    );
+    await txn.insert('user_review_item', {
+      'exercise_id': item.exerciseId,
+      'lesson_id': item.lessonId,
+      'objective_ids': jsonEncode(item.objectiveIds),
+      'streak': item.streak,
+      'interval_days': item.intervalDays,
+      'ease': item.ease,
+      'lapses': item.lapses,
+      'due_on': item.dueOn.iso,
+      'last_reviewed_on': item.lastReviewedOn.iso,
+      'recent_scores': jsonEncode(item.recentScores),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  static ReviewItem _reviewFromRow(Map<String, Object?> r) => ReviewItem(
+    exerciseId: r['exercise_id']! as String,
+    lessonId: r['lesson_id']! as String,
+    objectiveIds: [
+      for (final o in jsonDecode(r['objective_ids']! as String) as List)
+        o as String,
+    ],
+    streak: r['streak']! as int,
+    intervalDays: r['interval_days']! as int,
+    ease: (r['ease']! as num).toDouble(),
+    lapses: r['lapses']! as int,
+    dueOn: LocalDay.parse(r['due_on']! as String),
+    lastReviewedOn: LocalDay.parse(r['last_reviewed_on']! as String),
+    recentScores: [
+      for (final s in jsonDecode(r['recent_scores']! as String) as List)
+        (s as num).toDouble(),
+    ],
+  );
+
+  @override
   Future<void> recordAttempt(
     ExerciseAttempt a, {
     required int exerciseIndex,
@@ -105,16 +183,8 @@ class SqfliteProgressRepository implements ProgressRepository {
   }) {
     final now = a.answeredAt.toUtc().toIso8601String();
     return _db.db.transaction((txn) async {
-      await txn.insert('user_exercise_attempt', {
-        'exercise_id': a.exerciseId,
-        'lesson_id': a.lessonId,
-        'objective_ids': jsonEncode(a.objectiveIds),
-        'correct': a.correct ? 1 : 0,
-        'answer': jsonEncode(a.answer),
-        'answered_at': now,
-        'score': a.score,
-        'input_mode': a.inputMode?.name,
-      });
+      await _insertAttempt(txn, a);
+      await _schedule(txn, a);
       final existing = await txn.query(
         'user_lesson_progress',
         where: 'lesson_id = ?',
@@ -175,6 +245,16 @@ class SqfliteProgressRepository implements ProgressRepository {
 class InMemoryProgressRepository implements ProgressRepository {
   final _progress = <String, LessonProgress>{};
   final attempts = <ExerciseAttempt>[];
+  final reviews = <String, ReviewItem>{};
+
+  @override
+  Future<List<ReviewItem>> reviewItems() async => reviews.values.toList();
+
+  @override
+  Future<void> recordReview(ExerciseAttempt a) async {
+    attempts.add(a);
+    reviews[a.exerciseId] = scheduleAfter(reviews[a.exerciseId], a);
+  }
 
   @override
   Future<LessonProgress?> lesson(String lessonId) async => _progress[lessonId];
@@ -191,6 +271,7 @@ class InMemoryProgressRepository implements ProgressRepository {
     required int exerciseCount,
   }) async {
     attempts.add(a);
+    reviews[a.exerciseId] = scheduleAfter(reviews[a.exerciseId], a);
     final prev = _progress[a.lessonId];
     final next = exerciseIndex + 1;
     _progress[a.lessonId] = LessonProgress(
@@ -217,6 +298,20 @@ class InMemoryProgressRepository implements ProgressRepository {
       updatedAt: p.updatedAt,
     );
   }
+}
+
+/// The review state after [a], scheduled on the local day it was answered.
+ReviewItem scheduleAfter(ReviewItem? item, ExerciseAttempt a) {
+  final today = LocalDay.of(a.answeredAt.toLocal());
+  return item == null
+      ? SpacedRepetition.first(
+          exerciseId: a.exerciseId,
+          lessonId: a.lessonId,
+          objectiveIds: a.objectiveIds,
+          score: a.effectiveScore,
+          today: today,
+        )
+      : SpacedRepetition.next(item, a.effectiveScore, today);
 }
 
 final progressRepositoryProvider = Provider<ProgressRepository>(

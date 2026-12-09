@@ -2,7 +2,7 @@
 /// one and bump [schemaVersion]. Tables prefixed `content_` hold published
 /// educational content (replaceable); tables prefixed `user_` hold personal
 /// data (never deleted by content updates or download removal).
-const schemaVersion = 3;
+const schemaVersion = 4;
 
 const Map<int, List<String>> migrations = {
   1: [
@@ -90,5 +90,22 @@ const Map<int, List<String>> migrations = {
   3: [
     'ALTER TABLE user_profile ADD COLUMN speech_notice_accepted_at TEXT',
     'ALTER TABLE user_exercise_attempt ADD COLUMN input_mode TEXT',
+  ],
+  4: [
+    '''
+    CREATE TABLE user_review_item (
+      exercise_id TEXT PRIMARY KEY,
+      lesson_id TEXT NOT NULL,
+      objective_ids TEXT NOT NULL,
+      streak INTEGER NOT NULL,
+      interval_days INTEGER NOT NULL,
+      ease REAL NOT NULL,
+      lapses INTEGER NOT NULL,
+      due_on TEXT NOT NULL,
+      last_reviewed_on TEXT NOT NULL,
+      recent_scores TEXT NOT NULL
+    )
+    ''',
+    'CREATE INDEX idx_review_due ON user_review_item (due_on)',
   ],
 };

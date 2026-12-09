@@ -1319,6 +1319,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get voiceNoticeDecline;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewDueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 exercise due} other{{count} exercises due}}'**
+  String reviewDueCount(int count);
+
+  /// No description provided for @reviewTileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaced review of what you have practised'**
+  String get reviewTileBody;
+
+  /// No description provided for @reviewNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due for review today.'**
+  String get reviewNothingDue;
+
+  /// No description provided for @reviewNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next review: {date}'**
+  String reviewNextDue(String date);
+
+  /// No description provided for @reviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises you answer in lessons come back here, spaced over days and weeks, so you remember them.'**
+  String get reviewEmpty;
+
+  /// No description provided for @reviewStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start review'**
+  String get reviewStart;
+
+  /// No description provided for @reviewProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Review {current} of {total}'**
+  String reviewProgress(int current, int total);
+
+  /// No description provided for @reviewComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Review complete'**
+  String get reviewComplete;
+
+  /// No description provided for @reviewSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} fully correct'**
+  String reviewSummary(int correct, int total);
+
+  /// No description provided for @reviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get reviewDone;
+
+  /// No description provided for @masteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery'**
+  String get masteryTitle;
+
+  /// No description provided for @masteryEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By learning objective'**
+  String get masteryEntrySubtitle;
+
+  /// No description provided for @masteryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastery reflects what you have recalled correctly over time, not XP or time spent. Levels rise as you answer correctly on separate days and fall back when reviews are long overdue.'**
+  String get masteryIntro;
+
+  /// No description provided for @masteryUnassessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassessed'**
+  String get masteryUnassessed;
+
+  /// No description provided for @masteryDeveloping.
+  ///
+  /// In en, this message translates to:
+  /// **'Developing'**
+  String get masteryDeveloping;
+
+  /// No description provided for @masteryProficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficient'**
+  String get masteryProficient;
+
+  /// No description provided for @masteryStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get masteryStrong;
+
+  /// No description provided for @masteryMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get masteryMastered;
+
+  /// No description provided for @masteryAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'{attempted} of {total} exercises answered'**
+  String masteryAnswered(int attempted, int total);
+
+  /// No description provided for @masteryOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Review overdue'**
+  String get masteryOverdue;
+
+  /// No description provided for @masteryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons are available for your profession yet.'**
+  String get masteryEmpty;
 }
 
 class _AppLocalizationsDelegate

@@ -7,6 +7,7 @@ import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../learn/application/achievements.dart';
 import '../../learn/application/learn_providers.dart';
 import '../../learn/application/progress_repository.dart';
 import '../../learn/application/review_providers.dart';
@@ -66,6 +67,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           ),
         );
     ref.read(progressVersionProvider.notifier).bump();
+    await ref.read(achievementsProvider.notifier).sync();
     if (correct) _correct++;
   }
 

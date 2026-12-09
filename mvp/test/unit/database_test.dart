@@ -6,8 +6,10 @@ import 'package:mvp_sports_medicine/core/database/migrations.dart';
 import 'package:mvp_sports_medicine/features/content/data/content_repository.dart';
 import 'package:mvp_sports_medicine/features/content/domain/content.dart';
 import 'package:mvp_sports_medicine/features/entitlement/data/entitlement_repository.dart';
+import 'package:mvp_sports_medicine/features/learn/application/achievements.dart';
 import 'package:mvp_sports_medicine/features/learn/application/progress_repository.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/curriculum.dart';
+import 'package:mvp_sports_medicine/features/learn/domain/engagement.dart';
 import 'package:mvp_sports_medicine/features/learn/domain/spaced_repetition.dart';
 import 'package:mvp_sports_medicine/features/profile/data/profile_repository.dart';
 import 'package:mvp_sports_medicine/features/profile/domain/user_profile.dart';
@@ -44,6 +46,7 @@ void main() {
         'user_lesson_progress',
         'user_exercise_attempt',
         'user_review_item',
+        'user_achievement',
       ]),
     );
   });
@@ -171,6 +174,33 @@ void main() {
       expect(await db.db.query('user_exercise_attempt'), hasLength(2));
     },
   );
+
+  test('activity lists attempts; achievements unlock once', () async {
+    await SqfliteProgressRepository(db).recordReview(
+      ExerciseAttempt(
+        exerciseId: 'ex.a',
+        lessonId: 'lesson.a',
+        objectiveIds: const [],
+        correct: false,
+        score: 0.5,
+        answer: const ['x'],
+        answeredAt: testNow,
+      ),
+    );
+    final record = (await SqfliteProgressRepository(db).activity()).single;
+    expect(record.exerciseId, 'ex.a');
+    expect(record.score, 0.5);
+    expect(record.answeredAt, testNow);
+
+    final repo = SqfliteAchievementRepository(db);
+    await repo.unlock([Achievement.firstAnswer], testNow);
+    final later = testNow.add(const Duration(days: 2));
+    await repo.unlock([Achievement.firstAnswer, Achievement.streak3], later);
+    expect(await repo.unlocked(), {
+      Achievement.firstAnswer: testNow,
+      Achievement.streak3: later,
+    });
+  });
 
   test('trial start is recorded once', () async {
     final repo = SqfliteEntitlementRepository(db);

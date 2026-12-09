@@ -12,6 +12,7 @@ import '../features/learn/presentation/subjects_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/practice/presentation/case_intro_screen.dart';
 import '../features/practice/presentation/review_screen.dart';
+import '../features/profile/presentation/achievements_screen.dart';
 import '../features/profile/presentation/mastery_screen.dart';
 import '../features/practice/presentation/practice_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -36,6 +37,7 @@ abstract final class Routes {
   static const research = '/research';
   static const profile = '/profile';
   static const mastery = '/profile/mastery';
+  static const achievements = '/profile/achievements';
 }
 
 /// Re-runs router redirects when startup, profile or access state changes.
@@ -165,6 +167,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'mastery',
                     builder: (_, _) => const MasteryScreen(),
+                  ),
+                  GoRoute(
+                    path: 'achievements',
+                    builder: (_, _) => const AchievementsScreen(),
                   ),
                 ],
               ),

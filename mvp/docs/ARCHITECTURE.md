@@ -40,6 +40,7 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | `user_lesson_progress` | personal | Resume position and completion per lesson |
 | `user_exercise_attempt` | personal | Every answer with its learning objectives, score and input mode |
 | `user_review_item` | personal | Spaced-repetition state per answered exercise: streak, interval, ease, lapses, due day, recent scores (updated in the same transaction as each answer) |
+| `user_achievement` | personal | Achievements unlocked, with the time each was first earned |
 
 ## Data model coverage (spec §31)
 
@@ -52,6 +53,7 @@ SQLite with explicit versioned migrations (`lib/core/database/migrations.dart`, 
 | Lesson, LearningObjective, Exercise | `Lesson`, `LearningObjective`, `Exercise` (sealed) |
 | UserProgress | `user_lesson_progress`, `user_exercise_attempt` |
 | ReviewSchedule | `ReviewItem` / `user_review_item` |
+| Achievement | `Achievement` / `user_achievement` |
 | MasteryRecord | `ObjectiveMastery`, computed from review items (not stored, so it can never drift from the evidence) |
 | ExaminationBlueprint | `examBlueprint` content items; `ExamBlueprint` |
 | ClinicalCase (intro only) | `clinicalCaseIntro`; `ClinicalCaseIntro` |

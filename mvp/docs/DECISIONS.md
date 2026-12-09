@@ -60,6 +60,14 @@ All thresholds are initial values, documented and unit-tested, to be tuned with 
 
 **D-018 Study recommendations.** A deterministic recommender (`Recommender`) ranks four kinds of suggestion: due reviews; strengthening an objective answered at Developing level with recent accuracy below 60% (weakest first, at most two); continuing the most recently active unfinished lesson; and starting the next lesson in curriculum order. Priorities differ by learner type, as spec §9 asks: students get weak topics (90) before continuing (85), reviews (80) and new lessons (60); professionals get reviews (100), continuing (85), weak topics (70) and new lessons (50). With a certification objective and an exam within 30 days, reviews and weak topics gain 20 and Practice shows the countdown. Practice lists up to three under "Recommended for you"; due reviews keep their own card there and are not repeated. The dashboard is unchanged, to stay minimal (§9). Lessons are now ordered by curriculum (subject order, then unit, chapter and id), so "next lesson" is the same everywhere. No AI is involved; all rules are unit-tested.
 
+**D-019 XP, streaks and achievements.** Engagement rewards are kept apart from demonstrated performance, as spec §15 requires: XP never implies clinical proficiency and never feeds mastery or recommendations.
+- *XP.* Each exercise earns XP at most once per local day, at that day's best answer: 2 for practising plus up to 8 for the score (2 + round(8 × score)), so guessing repeatedly earns nothing extra. XP is never taken away.
+- *Streaks.* A streak counts days with at least one answer. One rest day between practice days keeps the streak (rest days are not counted), so a single day off is never punished. The current streak stays open until two whole days pass without practice; the longest streak is kept.
+- *Achievements.* Engagement: first answer, 3-, 7- and 30-day streaks, 500 XP. Performance: complete every exercise in a lesson, answer 10 exercises again on a later day (spaced practice), reach Strong and reach Mastered on an objective. They are worked out from stored answers after each answer and saved once earned in `user_achievement`, so later mastery decay never removes one.
+- *Presentation.* Profile shows "Demonstrated performance" (lessons, mastery) above "Activity" (streak, XP, achievements), and the achievements screen lists performance first. There are no pop-ups, sounds, loss warnings, paid boosts or limits, and nothing on the dashboard (spec §9 keeps it minimal). Locked and unlocked states use an icon and text, not colour.
+
+Thresholds are initial values to review with real use.
+
 ## Open questions
 
 | ID | Question | Recommendation |

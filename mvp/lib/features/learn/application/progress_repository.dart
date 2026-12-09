@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../../core/database/app_database.dart';
+import '../domain/engagement.dart';
 import '../domain/spaced_repetition.dart';
 
 class LessonProgress {
@@ -81,6 +82,9 @@ abstract interface class ProgressRepository {
 
   Future<List<ReviewItem>> reviewItems();
 
+  /// Every answer's exercise, time and score, for XP and streaks.
+  Future<List<ActivityRecord>> activity();
+
   /// Restarts a lesson. Attempt history is kept.
   Future<void> restart(String lessonId);
 }
@@ -112,6 +116,19 @@ class SqfliteProgressRepository implements ProgressRepository {
   @override
   Future<List<ReviewItem>> reviewItems() async =>
       (await _db.db.query('user_review_item')).map(_reviewFromRow).toList();
+
+  @override
+  Future<List<ActivityRecord>> activity() async => [
+    for (final r in await _db.db.query(
+      'user_exercise_attempt',
+      columns: ['exercise_id', 'answered_at', 'correct', 'score'],
+    ))
+      ActivityRecord(
+        exerciseId: r['exercise_id']! as String,
+        answeredAt: DateTime.parse(r['answered_at']! as String).toLocal(),
+        score: (r['score'] as num?)?.toDouble() ?? (r['correct'] == 1 ? 1 : 0),
+      ),
+  ];
 
   @override
   Future<void> recordReview(ExerciseAttempt a) =>
@@ -249,6 +266,16 @@ class InMemoryProgressRepository implements ProgressRepository {
 
   @override
   Future<List<ReviewItem>> reviewItems() async => reviews.values.toList();
+
+  @override
+  Future<List<ActivityRecord>> activity() async => [
+    for (final a in attempts)
+      ActivityRecord(
+        exerciseId: a.exerciseId,
+        answeredAt: a.answeredAt,
+        score: a.effectiveScore,
+      ),
+  ];
 
   @override
   Future<void> recordReview(ExerciseAttempt a) async {

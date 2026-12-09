@@ -508,14 +508,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get accessNotStarted => 'Trial not started';
 
   @override
-  String get profileLearning => 'Learning';
-
-  @override
   String get profileLessonsCompleted => 'Lessons completed';
 
   @override
   String get profileEngagementNote =>
-      'Engagement such as XP and streaks is kept separate from demonstrated mastery.';
+      'XP, streaks and achievements reflect activity. They are kept separate from demonstrated mastery and never indicate clinical proficiency.';
 
   @override
   String get settingsTitle => 'Settings';
@@ -816,4 +813,133 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get profilePerformance => 'Demonstrated performance';
+
+  @override
+  String get profileActivity => 'Activity';
+
+  @override
+  String get streakTitle => 'Practice streak';
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakLongest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Longest: $count days',
+      one: 'Longest: 1 day',
+      zero: 'Longest: none yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get streakRestNote =>
+      'one rest day between practice days keeps a streak going';
+
+  @override
+  String get xpTitle => 'XP';
+
+  @override
+  String xpValue(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String achievementsCount(int unlocked, int total) {
+    return '$unlocked of $total unlocked';
+  }
+
+  @override
+  String get achievementsIntro =>
+      'Achievements mark milestones in your learning. Once unlocked, they stay unlocked.';
+
+  @override
+  String get achievementsPerformance => 'Learning';
+
+  @override
+  String get achievementsEngagement => 'Activity';
+
+  @override
+  String get achievementLocked => 'Not yet unlocked';
+
+  @override
+  String achievementUnlocked(String date) {
+    return 'Unlocked $date';
+  }
+
+  @override
+  String get achievementFirstAnswer => 'First answer';
+
+  @override
+  String get achievementFirstAnswerDesc => 'Answer your first exercise.';
+
+  @override
+  String get achievementStreak3 => 'Three practice days';
+
+  @override
+  String get achievementStreak3Desc => 'Practise on 3 days in a streak.';
+
+  @override
+  String get achievementStreak7 => 'Seven practice days';
+
+  @override
+  String get achievementStreak7Desc => 'Practise on 7 days in a streak.';
+
+  @override
+  String get achievementStreak30 => 'Thirty practice days';
+
+  @override
+  String get achievementStreak30Desc => 'Practise on 30 days in a streak.';
+
+  @override
+  String get achievementXp500 => '500 XP';
+
+  @override
+  String get achievementXp500Desc => 'Earn 500 XP.';
+
+  @override
+  String get achievementLessonComplete => 'Lesson complete';
+
+  @override
+  String get achievementLessonCompleteDesc =>
+      'Answer every exercise in a lesson.';
+
+  @override
+  String get achievementSpacedPractice => 'Spaced practice';
+
+  @override
+  String get achievementSpacedPracticeDesc =>
+      'Answer 10 exercises again on a later day.';
+
+  @override
+  String get achievementObjectiveStrong => 'Strong recall';
+
+  @override
+  String get achievementObjectiveStrongDesc =>
+      'Reach Strong in a learning objective.';
+
+  @override
+  String get achievementObjectiveMastered => 'Mastered';
+
+  @override
+  String get achievementObjectiveMasteredDesc =>
+      'Reach Mastered in a learning objective.';
 }

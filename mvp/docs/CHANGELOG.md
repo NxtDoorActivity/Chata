@@ -3,6 +3,8 @@
 ## Unreleased
 
 Added
+- XP, streaks and achievements, kept apart from mastery: XP once per exercise per day, streaks that allow one rest day, and nine achievements (engagement and performance) in Profile → Achievements.
+- Schema version 5: `user_achievement`.
 - Study recommendations in Practice: weak objectives, continue, next lesson and due reviews, ordered by learner type, with an exam countdown when a certification exam is within 30 days.
 - Spaced repetition: every answered exercise is scheduled for review (documented simplified SM-2); review sessions from Practice and the dashboard's Today section.
 - Mastery tracking per learning objective (Unassessed, Developing, Proficient, Strong, Mastered) from recent accuracy and retention across days, in Profile → Mastery.
@@ -18,9 +20,11 @@ Added
 - Source Serif 4 (Adobe 4.5.1, SIL OFL 1.1) bundled for headings and the logo placeholder, with its licence file.
 
 Fixed
+- Activity times read back from the database are local, matching the rest of the progress data.
 - Review screen header no longer overflows when the demo label is shown on narrow screens.
 
 Changed
+- Profile separates demonstrated performance (lessons, mastery) from activity (streak, XP, achievements).
 - Lessons are listed in curriculum order (subject, unit, chapter).
 - Serif headings and the logo placeholder use Regular weight (Source Serif 4 has no Medium file in the bundled set).
 

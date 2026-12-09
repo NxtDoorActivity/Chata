@@ -82,6 +82,7 @@ void main() {
     expect(find.text('Clinical simulator'), findsOneWidget);
 
     await tapText(tester, 'Profile');
+    await reveal(tester, 'Free trial · 14 days left');
     expect(find.text('Free trial · 14 days left'), findsOneWidget);
   });
 

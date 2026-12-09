@@ -978,12 +978,6 @@ abstract class AppLocalizations {
   /// **'Trial not started'**
   String get accessNotStarted;
 
-  /// No description provided for @profileLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Learning'**
-  String get profileLearning;
-
   /// No description provided for @profileLessonsCompleted.
   ///
   /// In en, this message translates to:
@@ -993,7 +987,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileEngagementNote.
   ///
   /// In en, this message translates to:
-  /// **'Engagement such as XP and streaks is kept separate from demonstrated mastery.'**
+  /// **'XP, streaks and achievements reflect activity. They are kept separate from demonstrated mastery and never indicate clinical proficiency.'**
   String get profileEngagementNote;
 
   /// No description provided for @settingsTitle.
@@ -1481,6 +1475,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{days, plural, =0{Your exam is today.} =1{Your exam is tomorrow. Weak topics and reviews come first.} other{Your exam is in {days} days. Weak topics and reviews come first.}}'**
   String recommendedExamSoon(int days);
+
+  /// No description provided for @profilePerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Demonstrated performance'**
+  String get profilePerformance;
+
+  /// No description provided for @profileActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get profileActivity;
+
+  /// No description provided for @streakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice streak'**
+  String get streakTitle;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None} =1{1 day} other{{count} days}}'**
+  String streakDays(int count);
+
+  /// No description provided for @streakLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Longest: none yet} =1{Longest: 1 day} other{Longest: {count} days}}'**
+  String streakLongest(int count);
+
+  /// No description provided for @streakRestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'one rest day between practice days keeps a streak going'**
+  String get streakRestNote;
+
+  /// No description provided for @xpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'XP'**
+  String get xpTitle;
+
+  /// No description provided for @xpValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String xpValue(int xp);
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @achievementsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{unlocked} of {total} unlocked'**
+  String achievementsCount(int unlocked, int total);
+
+  /// No description provided for @achievementsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements mark milestones in your learning. Once unlocked, they stay unlocked.'**
+  String get achievementsIntro;
+
+  /// No description provided for @achievementsPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get achievementsPerformance;
+
+  /// No description provided for @achievementsEngagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get achievementsEngagement;
+
+  /// No description provided for @achievementLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet unlocked'**
+  String get achievementLocked;
+
+  /// No description provided for @achievementUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked {date}'**
+  String achievementUnlocked(String date);
+
+  /// No description provided for @achievementFirstAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'First answer'**
+  String get achievementFirstAnswer;
+
+  /// No description provided for @achievementFirstAnswerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer your first exercise.'**
+  String get achievementFirstAnswerDesc;
+
+  /// No description provided for @achievementStreak3.
+  ///
+  /// In en, this message translates to:
+  /// **'Three practice days'**
+  String get achievementStreak3;
+
+  /// No description provided for @achievementStreak3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise on 3 days in a streak.'**
+  String get achievementStreak3Desc;
+
+  /// No description provided for @achievementStreak7.
+  ///
+  /// In en, this message translates to:
+  /// **'Seven practice days'**
+  String get achievementStreak7;
+
+  /// No description provided for @achievementStreak7Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise on 7 days in a streak.'**
+  String get achievementStreak7Desc;
+
+  /// No description provided for @achievementStreak30.
+  ///
+  /// In en, this message translates to:
+  /// **'Thirty practice days'**
+  String get achievementStreak30;
+
+  /// No description provided for @achievementStreak30Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise on 30 days in a streak.'**
+  String get achievementStreak30Desc;
+
+  /// No description provided for @achievementXp500.
+  ///
+  /// In en, this message translates to:
+  /// **'500 XP'**
+  String get achievementXp500;
+
+  /// No description provided for @achievementXp500Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn 500 XP.'**
+  String get achievementXp500Desc;
+
+  /// No description provided for @achievementLessonComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson complete'**
+  String get achievementLessonComplete;
+
+  /// No description provided for @achievementLessonCompleteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer every exercise in a lesson.'**
+  String get achievementLessonCompleteDesc;
+
+  /// No description provided for @achievementSpacedPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaced practice'**
+  String get achievementSpacedPractice;
+
+  /// No description provided for @achievementSpacedPracticeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer 10 exercises again on a later day.'**
+  String get achievementSpacedPracticeDesc;
+
+  /// No description provided for @achievementObjectiveStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong recall'**
+  String get achievementObjectiveStrong;
+
+  /// No description provided for @achievementObjectiveStrongDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach Strong in a learning objective.'**
+  String get achievementObjectiveStrongDesc;
+
+  /// No description provided for @achievementObjectiveMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered'**
+  String get achievementObjectiveMastered;
+
+  /// No description provided for @achievementObjectiveMasteredDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach Mastered in a learning objective.'**
+  String get achievementObjectiveMasteredDesc;
 }
 
 class _AppLocalizationsDelegate

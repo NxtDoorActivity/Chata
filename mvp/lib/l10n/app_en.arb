@@ -251,9 +251,8 @@
   "accessTrialExpired": "Trial ended",
   "accessLifetime": "Lifetime access",
   "accessNotStarted": "Trial not started",
-  "profileLearning": "Learning",
   "profileLessonsCompleted": "Lessons completed",
-  "profileEngagementNote": "Engagement such as XP and streaks is kept separate from demonstrated mastery.",
+  "profileEngagementNote": "XP, streaks and achievements reflect activity. They are kept separate from demonstrated mastery and never indicate clinical proficiency.",
   "settingsTitle": "Settings",
   "settingsAppearance": "Appearance",
   "appearanceSystem": "System",
@@ -453,5 +452,76 @@
         "type": "int"
       }
     }
-  }
+  },
+  "profilePerformance": "Demonstrated performance",
+  "profileActivity": "Activity",
+  "streakTitle": "Practice streak",
+  "streakDays": "{count, plural, =0{None} =1{1 day} other{{count} days}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakLongest": "{count, plural, =0{Longest: none yet} =1{Longest: 1 day} other{Longest: {count} days}}",
+  "@streakLongest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakRestNote": "one rest day between practice days keeps a streak going",
+  "xpTitle": "XP",
+  "xpValue": "{xp} XP",
+  "@xpValue": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementsTitle": "Achievements",
+  "achievementsCount": "{unlocked} of {total} unlocked",
+  "@achievementsCount": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "achievementsIntro": "Achievements mark milestones in your learning. Once unlocked, they stay unlocked.",
+  "achievementsPerformance": "Learning",
+  "achievementsEngagement": "Activity",
+  "achievementLocked": "Not yet unlocked",
+  "achievementUnlocked": "Unlocked {date}",
+  "@achievementUnlocked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "achievementFirstAnswer": "First answer",
+  "achievementFirstAnswerDesc": "Answer your first exercise.",
+  "achievementStreak3": "Three practice days",
+  "achievementStreak3Desc": "Practise on 3 days in a streak.",
+  "achievementStreak7": "Seven practice days",
+  "achievementStreak7Desc": "Practise on 7 days in a streak.",
+  "achievementStreak30": "Thirty practice days",
+  "achievementStreak30Desc": "Practise on 30 days in a streak.",
+  "achievementXp500": "500 XP",
+  "achievementXp500Desc": "Earn 500 XP.",
+  "achievementLessonComplete": "Lesson complete",
+  "achievementLessonCompleteDesc": "Answer every exercise in a lesson.",
+  "achievementSpacedPractice": "Spaced practice",
+  "achievementSpacedPracticeDesc": "Answer 10 exercises again on a later day.",
+  "achievementObjectiveStrong": "Strong recall",
+  "achievementObjectiveStrongDesc": "Reach Strong in a learning objective.",
+  "achievementObjectiveMastered": "Mastered",
+  "achievementObjectiveMasteredDesc": "Reach Mastered in a learning objective."
 }

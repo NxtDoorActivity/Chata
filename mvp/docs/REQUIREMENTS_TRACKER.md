@@ -4,7 +4,7 @@ Statuses: **Not started** · **In progress** · **Implemented** · **Tested** ·
 
 "Tested" means automated tests cover the behaviour in this repository. Nothing is **Production ready**: no clinical, translation, accessibility or security review has taken place, and the app has not run on a physical iOS or Android device. Paths are relative to `mvp/`.
 
-Last updated: study recommendations (milestone 7), 2026-12-09.
+Last updated: XP, streaks and achievements (milestone 7), 2026-12-09.
 
 ## Internal prototype items (spec §34)
 
@@ -68,7 +68,9 @@ Last updated: study recommendations (milestone 7), 2026-12-09.
 | §14 | Learning progression stages | In progress | Stage stored per lesson; not yet shown or sequenced |
 | §14 | Fill-in-the-blank exercises | Tested | `cloze_exercise_view.dart`; each blank uses the typed recall grader (spelling tolerance, synonyms, distractor feedback) |
 | §14 | Feedback: why correct/incorrect, misconceptions, clinical application | Tested | References and related-concept links not yet supported |
-| §15 | XP distinct from mastery | In progress | Mastery uses demonstrated recall only (D-017); no XP system yet |
+| §15 | XP distinct from mastery | Tested | XP never feeds mastery or recommendations; Profile shows performance apart from activity (D-019) |
+| §15 | XP, streaks and achievements | Tested | `engagement.dart`, `achievements.dart`, `user_achievement`; tests in `engagement_test.dart` (unit and widget), `database_test.dart`. XP once per exercise per day; one rest day keeps a streak; 9 achievements kept once earned. Daily challenges, quests, personalized goals, milestones and reminders not built |
+| §15 | No punishment for breaks, no predatory mechanics | Tested | Rest-day tolerance; XP never removed; no lives, energy, loot or paid boosts |
 | §18.2 | Case intro shows presenting info only | Tested | `content_test.dart` checks the intro payload has no diagnosis/findings keys |
 | §20 | Configurable BOC blueprint | In progress | Content-driven; marked unverified |
 | §24 | Nine launch locales | In progress | See LOCALIZATION.md |

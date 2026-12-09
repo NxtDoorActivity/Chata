@@ -11,6 +11,8 @@ import '../../../core/time/clock.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../entitlement/domain/entitlement.dart';
+import '../../learn/application/achievements.dart';
+import '../../learn/domain/engagement.dart';
 import '../../learn/application/learn_providers.dart';
 import '../../learn/domain/curriculum.dart';
 import '../../onboarding/application/onboarding_controller.dart';
@@ -63,7 +65,7 @@ class ProfileScreen extends ConsumerWidget {
                   Chip(label: Text(l.objective(o))),
               ],
             ),
-            SectionHeader(l.profileLearning),
+            SectionHeader(l.profilePerformance),
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l.profileLessonsCompleted),
@@ -80,6 +82,8 @@ class ProfileScreen extends ConsumerWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.go(Routes.mastery),
             ),
+            SectionHeader(l.profileActivity),
+            ..._activity(context, ref),
             Text(
               l.profileEngagementNote,
               style: TextStyle(color: t.textSecondary, fontSize: 13),
@@ -230,4 +234,36 @@ class ProfileScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Engagement metrics, kept apart from demonstrated performance (spec §27).
+List<Widget> _activity(BuildContext context, WidgetRef ref) {
+  final l = AppLocalizations.of(context);
+  final t = context.tokens;
+  final e = ref.watch(engagementProvider).value;
+  final unlocked = ref.watch(achievementsProvider).value?.length ?? 0;
+  final value = Theme.of(context).textTheme.titleMedium;
+  return [
+    ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(l.streakTitle),
+      subtitle: Text(
+        '${l.streakLongest(e?.streak.longest ?? 0)} · ${l.streakRestNote}',
+      ),
+      trailing: Text(l.streakDays(e?.streak.current ?? 0), style: value),
+    ),
+    ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(l.xpTitle),
+      trailing: Text(l.xpValue(e?.xp ?? 0), style: value),
+    ),
+    ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(Icons.emoji_events_outlined, color: t.selection),
+      title: Text(l.achievementsTitle),
+      subtitle: Text(l.achievementsCount(unlocked, Achievement.values.length)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.go(Routes.achievements),
+    ),
+  ];
 }

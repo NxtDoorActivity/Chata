@@ -7,6 +7,7 @@ import '../../../core/theme/mvp_tokens.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/section.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../application/achievements.dart';
 import '../application/learn_providers.dart';
 import '../application/progress_repository.dart';
 import '../domain/curriculum.dart';
@@ -109,6 +110,7 @@ class _LessonPlayerState extends ConsumerState<_LessonPlayer> {
           exerciseCount: lesson.exercises.length,
         );
     ref.read(progressVersionProvider.notifier).bump();
+    await ref.read(achievementsProvider.notifier).sync();
     if (correct) _correct++;
   }
 
